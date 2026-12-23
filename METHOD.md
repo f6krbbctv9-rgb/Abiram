@@ -1,6 +1,6 @@
-# Abiram 1.3 · Financial performance and business quality
+# Abiram 1.4 · Company research and EUR valuation multiples
 
-Open [Abiram](https://f6krbbctv9-rgb.github.io/Abiram/). Company opens on Meta's latest annual figures. Use the company selector and Annual or Quarterly. All five sections appear on the same page. Select a chart series from a menu, then a point, bar or figure to inspect it. Missing values create gaps. The data date belongs to each company and may differ between companies.
+Open [Abiram](https://f6krbbctv9-rgb.github.io/Abiram/). Company opens on Meta's revenue breakdown and business assessment. Performance has the Annual and Quarterly chart controls. All five sections appear on the same page. Select a chart series from a menu, then a point, bar or figure to inspect it. Missing values create gaps. The data date belongs to each company and may differ between companies.
 
 Watchlist searches 25 issuers and sorts eligible measures. Compare allows up to three issuers. Its small charts use independent scales. Financials and Cash flow retain evidence for blocked amounts. Data quality covers 21 core measures including total and net debt. The Changes view compares matching periods with the previous dashboard, including definition changes. An update does not establish a formal restatement.
 
@@ -26,16 +26,38 @@ Oracle gross profit and margin remain unavailable. For selected issuers gross pr
 
 ## Performance
 
-All additional measures use eligible inputs. Growth is year over year, using the corresponding quarter a year earlier. Changes across zero or negative bases use text where a percentage could mislead. Margin movements use percentage points. Revenue CAGR uses four annual observations covering three intervals. Annual ROA and ROE use average opening and closing balances. Nonpositive balances and equity including noncontrolling interests block the corresponding return. Cash conversion uses positive net income. Per-share values use weighted diluted shares. No forecast, quality score, valuation or current price is included.
+All additional measures use eligible inputs. Growth is year over year, using the corresponding quarter a year earlier. Changes across zero or negative bases use text where a percentage could mislead. Margin movements use percentage points. Revenue CAGR uses four annual observations covering three intervals. Annual ROA and ROE use average opening and closing balances. Nonpositive balances and equity including noncontrolling interests block the corresponding return. Cash conversion uses positive net income. Per-share values use weighted diluted shares. No forecast or intrinsic value is included.
+
+## Business analysis
+
+The revenue categories, optional operating profit and geography in business.json are manual selections from annual reports. Values are in whole USD. Every displayed year's group must tie to eligible consolidated revenue or operating income. Where signed eliminations exist, ring slices represent positive categories and the table retains negative amounts. Zscaler's split is by sales channel. Groups can differ from management segments.
+
+The economic moat and business phase are research judgements under the supplied rubric. They are separate from SEC facts and do not enter any calculation. Each of five advantages receives 0–5 points. Totals of 18–25 mean wide, 10–17 mean narrow and lower totals mean none. Links point to the annual report with browser text searches. A matching term is only a starting point for reading. Revisit the rationale, risks and dates after any change of 10-K or 10-Q. A new accession hides the assessment until reviewed. To refresh it, read both filings, reconcile the new annual columns, update the notes, scores, terms and accession numbers together, then rerun the tests. Do not copy an old score forward without reviewing the evidence.
+
+## Valuation and supplementary facts
+
+Trailing flows use four consecutive eligible quarters and margins use the combined numerator and sales. If a matching year-end total differs, the page discloses the difference. Differences above the lower of $2m and 0.1% of the annual amount block the total. Balance sheet amounts use the latest quarter. Each supplementary flow uses the latest full year plus current year-to-date minus the prior comparable year-to-date, or just the full year at year end. A single matching tag and period are required throughout. Unavailable inputs stay empty. Working capital components may be incomplete.
+
+Shares are the latest verified cover-page count or consolidated quarter-end outstanding count. Meta uses both class A and B on its filing cover. A difference of 20% or more from diluted shares blocks the count. One listed class price proxies all classes. Verify intervening splits and issuance before relying on market cap. Stock compensation, tax and payout data are informational.
+
+Market cap in EUR equals the price times shares outstanding. The [ECB reference rate](https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml) converts that EUR figure to USD for comparisons. P/E requires positive parent earnings. P/S and P/FCF require positive denominators. FCF yield retains negative cash flow. Simplified enterprise value adds total debt and subtracts cash and verified current marketable securities or short-term investments. No missing line is set to zero. Operating income proxies EBIT. The EBITDA proxy adds the filed combined depreciation and amortization line. Issuer definitions vary. No noncurrent investments, separate lease or minority interest adjustments are made.
+
+## Prices and schedule
+
+Xetra mappings in xetra.json were matched to the [official T7 file](https://www.cashmarket.deutsche-boerse.com/cash-en/trading/Tradable-Instruments-Xetra/xetra) dated 23 December 2026. Verify new symbols or corporate actions against that file before changing the mapping. Quotes come from [Deutsche Börse delayed Xetra post-trade files](https://mfs.deutsche-boerse.com/DETR-posttrade). The free feed is for non-commercial use under its terms. There is a 15-minute feed delay and an additional interval between checks. Prices are the latest qualifying EUR trade found in sampled minute files, including a closing window. These are neither official closes nor executable quotes. Thin trading, corrections outside the sampled window, outages and delayed jobs can affect freshness. Check the trade timestamp. Trades older than two hours are marked. Prices expire from calculations after 96 hours. Manual prices are session-only scenarios.
+
+GitHub Actions requests a price refresh at minute 23 from 07 through 21 UTC on weekdays, including exchange holidays. GitHub may delay a run. Reload an open page to see the new deployment. The lightweight job reuses the previous Pages financial payload and only replaces market data. If Pages cannot supply a valid 1.4 build, the job stops. The daily job rebuilds financials from SEC records independently. Only the previous snapshot is used for change history and to preserve last known quotes with their original timestamps.
 
 ## Rebuild and export
 
-CSV on Company, Watchlist or Compare exports eligible values, units and status for the selected companies and frequency. Data quality CSV retains raw numbers alongside eligibility and evidence links. Full JSON includes the analysis, sources and checks. The comparison feed supplies history only. Up to 30 build dates are retained if available, with a labeled local or V1.1 reference fallback.
+CSV on Company, Watchlist or Compare exports eligible values, units and status for the selected companies and frequency. Data quality CSV retains raw numbers alongside eligibility and evidence links. Full JSON includes the analysis, sources and checks. Up to 30 build dates are retained if available, with a labeled local or V1.1 reference fallback.
 
 To rebuild the 23 December 2026 snapshot with Python 3.12 from the repository root, run
 
     python -m pip install -r requirements.txt
     python build.py
     python verify.py
+    python test14.py
 
-Open public/index.html. For live refresh set SEC_EMAIL in the environment, then use python build.py --live and python verify.py. Keep credentials out of the repository. GitHub Actions uses the existing secret and schedule, Tuesday through Saturday at 05:37 UTC, plus manual runs and pushes of source changes to main. No paid feed, AI subscription or API key is required.
+Open public/index.html. The offline rebuild leaves prices and FX blank. Save the published HTML for an offline copy including its market snapshot. For live refresh set SEC_EMAIL in the environment, then use python build.py --live and python verify.py. Keep credentials out of the repository. GitHub Actions uses the existing secret and daily financial schedule, Tuesday through Saturday at 05:37 UTC, plus manual runs and pushes of source changes to main. No paid feed, AI subscription or API key is required.
+
