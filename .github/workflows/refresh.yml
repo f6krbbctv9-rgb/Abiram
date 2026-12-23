@@ -1,0 +1,45 @@
+name: Refresh Abiram
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '37 5 * * 2-6'
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency: abiram-pages
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+
+      - run: python -m pip install -r requirements.txt
+
+      - run: python build.py --live && python verify.py
+        env:
+          SEC_EMAIL: ${{ secrets.SEC_EMAIL }}
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: public
+          retention-days: 1
+
+      - uses: actions/deploy-pages@v4
+        id: deployment
