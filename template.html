@@ -55,8 +55,9 @@ dialog{max-width:min(650px,95vw);padding:24px}dialog::backdrop{background:#050a1
 .mix14{display:grid;grid-template-columns:230px minmax(0,1fr);align-items:center;gap:25px;padding:14px 0}.ring14,.ring14 div{border-radius:50%;display:grid;place-content:center;text-align:center}.ring14{width:196px;height:196px;margin:auto}.ring14 div{background:var(--card);height:160px;width:160px;gap:6px}.ring14 b{font-size:20px}.key14{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:8px}.stage14{display:flex;flex-wrap:wrap;gap:5px;margin:17px 0}.stage14 span{padding:10px 12px;border-radius:8px;background:#23334a;color:var(--dim);font-size:13px;flex:auto;text-align:center}.stage14 .selected14{background:var(--mint);color:#08241e;font-weight:650}.bar14{background:linear-gradient(to right,#25544f var(--pct),#29394d var(--pct));padding:5px 16px;display:inline-block;border-radius:5px;text-align:center}#trailing{min-width:0}#detail a{overflow-wrap:anywhere}#research .surface .scroll{max-width:100%}#research .surface th:not(:first-child),#research .surface td:not(:first-child){text-align:right}
 @media(max-width:850px){.mix14{grid-template-columns:minmax(0,1fr)}.mult14{grid-template-columns:1fr 1fr}.profile14{grid-template-columns:1fr 1fr}.profile14>div:last-child{grid-column:1/-1}.ring14{width:168px;height:168px}.ring14 div{width:136px;height:136px}.ring14 b{font-size:17px}.summary14{padding:14px}#pick{max-width:100%}}
 @media(max-width:600px){.tab{grid-template-columns:repeat(4,minmax(0,1fr))}.tab button{font-size:11px}.tab button:last-child{grid-column:span 2}.summary14 strong{font-size:19px}.summary14 small{font-size:12px}.lead14{font-size:14px}}
+.trialCards{grid-template-columns:repeat(2,minmax(0,1fr))}.trialFields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:15px 0}.trialFields label{display:grid;gap:6px;color:var(--dim);font-size:13px}.trialFields input,.trialFields select{width:100%;min-width:0}.trialChart{display:flex;align-items:end;gap:5px;margin:16px 0}.trialChart>div{flex:1;min-width:0;display:grid;justify-items:center;gap:5px;font-size:10px}.trialChart span{background:var(--mint);width:80%;border-radius:4px 4px 0 0}.trialChart small{font-size:10px}@media(max-width:600px){.trialFields{grid-template-columns:repeat(2,minmax(0,1fr))}.trialChart small{font-size:9px}}
 </style>
-<header><b><svg width=26 height=26 viewBox="0 0 30 30"><path fill="#56dfbc" d="M1 27L14 3h4L5 27zM10 27l8-15 10 15h-6l-4-7-3 7z"/></svg>ABIRAM <small>1.4</small></b><small id=stamp></small><nav><button id=csv>Export CSV</button><button id=raw title="Full JSON">JSON</button></nav></header>
+<header><b><svg width=26 height=26 viewBox="0 0 30 30"><path fill="#56dfbc" d="M1 27L14 3h4L5 27zM10 27l8-15 10 15h-6l-4-7-3 7z"/></svg>ABIRAM <small>1.5 trial</small></b><small id=stamp></small><nav><button id=csv>Export CSV</button><button id=raw title="Full JSON">JSON</button></nav></header>
 <nav class=tab><button id=profileTab>Company</button><button id=researchTab>Performance</button><button id=company>Financials</button><button id=valuationTab>Valuation</button><button id=listTab>Watchlist</button><button id=compareTab>Compare</button><button id=main>Data quality</button></nav>
 <div id=warn></div>
 <main id=research></main>
@@ -520,6 +521,61 @@ function setPrice(t){
  if(!/^\d+(\.\d{1,6})?$/.test(s)||!(v>0&&v<1e6)){$('feedback14').textContent='Enter a positive price in EUR without thousands separators.';return}
  manual[t]=v;renderView()
 }
+const trial15={
+ CRM:{acc:'0001108524-26-000260',plans:[[9.5,11],[11.2,16.4],[12.5,21]],rate:10,preferred:0,path:'software/etr-foo/salesforce-shares',note:'Moderate cash-flow growth; FY27 management FCF growth guidance provides context, not a forecast of economic cash flow.',ir:'https://investor.salesforce.com/news/news-details/2026/Salesforce-Delivers-Record-Third-Quarter-Fiscal-2027-Results/default.aspx'},
+ MRVL:{acc:'0001835632-26-000034',plans:[[1,4],[1.5,10],[2.3,20]],rate:12,preferred:21778000,path:'semiconductors/etr-9mw/marvell-technology-shares',note:'Standalone scenario only. Excludes the proposed Lumentum transaction and its future share issuance. The current preferred shares are included on an as-converted basis; review this adjustment at each new filing.',ir:'https://investor.marvell.com/news-events/press-releases/detail/1045/marvell-technology-inc-reports-third-quarter-of-fiscal-year-2027-financial-results-and-provides-update-on-lumentum-transaction'},
+ MU:{acc:'0000723125-26-000044',plans:[[95,35],[130,60],[150,90]],rate:12,preferred:0,path:'semiconductors/etr-mte/micron-technology-shares',note:'Cyclical memory business. The year-five assumption normalizes peak cash flow; it is not a permanent extrapolation of the latest quarter.',ir:'https://investors.micron.com/news/press-release/2026/Micron-Technology-Inc--Reports-Record-Results-for-the-First-Quarter-of-Fiscal-2027/'}
+};
+const state15={};
+function preset15(t,i=1){const p=trial15[t];return {scenario:i,y1:p.plans[i][0],y5:p.plans[i][1],r:p.rate,g:2.5,mos:25}}
+function ready15(t){
+ const c=stocks[t],p=trial15[t],a=calc14(t);
+ if(![c.reports['10-Q']?.acc,c.reports['10-K']?.acc].includes(p.acc)||c.Q[0].end!==(c.reports['10-Q']?.acc===p.acc?c.reports['10-Q'].end:c.reports['10-K']?.end))return 'New filing: review scenario presets and share-class adjustments before calculating.';
+ if(![c.ttm[fcf],c.extra['Stock compensation']?.[0],a.sh,a.rt].every(Number.isFinite)||a.sh<=0||a.rt<=0)return 'Missing eligible FCF, stock compensation, shares or current ECB rate. No value calculated.';
+ return '';
+}
+function dcf15(y1,y5,r,g,n,shares,fx){
+ if(![y1,y5,r,g,shares,fx].every(Number.isFinite)||y1<=0||y5<=0||r<=g||r<=0||g<=-1||shares<=0||fx<=0||![5,10].includes(n))return null;
+ const pace=Math.pow(y5/y1,1/4)-1,series=[];
+ let pv=0,cf=y1;
+ for(let y=1;y<=n;y++){
+  if(y<=5)cf=y1*Math.pow(y5/y1,(y-1)/4);
+  else cf*=1+(g+(Math.max(pace,g)-g)*(10-y)/5);
+  series.push(cf);pv+=cf/Math.pow(1+r,y)
+ }
+ const tv=cf*(1+g)/(r-g)/Math.pow(1+r,n),v=(pv+tv)*1e9/shares/fx;
+ return Number.isFinite(v)&&v>0?{v,tv,pv,series}:null;
+}
+function results15(t,s){
+ if(ready15(t))return null;
+ let a=calc14(t),sh=a.sh+trial15[t].preferred;
+ return [5,10].map(n=>dcf15(s.y1,s.y5,s.r/100,s.g/100,n,sh,a.rt));
+}
+function change15(t,k,v){
+ let s=state15[t];
+ if(k==='scenario'){state15[t]=preset15(t,Number(v));renderView();return}
+ s[k]=v===''?NaN:Number(v);update15(t);
+}
+function update15(t){
+ let s=state15[t],a=calc14(t),out=$('result15'),res=results15(t,s);
+ if(!res||res.some(x=>!x)||!Number.isFinite(s.mos)||s.mos<0||s.mos>80||s.r>50||s.r<1||s.g< -5||s.g>10||s.y1>10000||s.y5>10000){out.innerHTML='<p class=note>Enter positive cash flows, discount rate above terminal growth, and margin of safety from 0 to 80%.</p>';return}
+ out.innerHTML='<div class="kpi trialCards">'+res.map((x,i)=>box(i===0?'5-year conservative DCF':'10-year growth-fade DCF',eur(x.v),'Entry at '+fmt(s.mos,1)+'% safety: '+eur(x.v*(1-s.mos/100))+(a.price?' · '+fmt((x.v/a.price-1)*100,1)+'% value vs '+(manual[t]?'manual':'last Xetra')+' price':' · price unavailable'))).join('')+'</div><div class="trialChart">'+res[1].series.map((v,i)=>'<div title="Year '+(i+1)+': $'+fmt(v,2)+' bn"><small>'+fmt(v,1)+'</small><span style="height:'+Math.max(3,90*v/Math.max(...res[1].series))+'px"></span><small>Y'+(i+1)+'</small></div>').join('')+'</div><small>Projected economic FCF · USD billions · terminal value comprises '+res.map(x=>fmt(100*x.tv/(x.tv+x.pv),1)+'%').join(' / ')+' of the respective DCF. '+(a.stale&&!manual[t]?'Last quote is stale; compare timestamps.':'')+'</small>';
+}
+function intrinsicTrial(t){
+ if(!trial15[t])return '';
+ let p=trial15[t],c=stocks[t],a=calc14(t),s=state15[t] ||= preset15(t),err=ready15(t);
+ let h='<div class=surface><div class=cap><h2>Intrinsic value · V1.5 trial</h2><small>Independent assumptions · EUR</small></div>';
+ h+='<p class=subhead>Two equity cash-flow scenarios. Forecasts are editable assumptions, not reported figures or promises.</p>';
+ h+= '<p>'+link('https://simplywall.st/stocks/de/'+p.path+'/valuation','Compare with Simply Wall St (Xetra)')+' · '+link('https://github.com/SimplyWallSt/Company-Analysis-Model','Public model documentation')+'</p>';
+ if(err)return h+'<p class=note>'+esc(err)+'</p></div>';
+ const sb=c.extra['Stock compensation'][0],cash=c.ttm[fcf];
+ h+='<div class="kpi trialCards">'+box('Verified trailing FCF','$'+fmt(cash/1e9,3)+' bn','TTM to '+c.Q[0].end)+box('Economic FCF · after SBC','$'+fmt((cash-sb)/1e9,3)+' bn','Less $'+fmt(sb/1e9,3)+' bn stock compensation')+'</div>';
+ h+='<div class=trialFields><label>Scenario<select onchange="change15(\''+t+'\',\'scenario\',this.value)">'+['Bear','Base','Bull'].map((n,i)=>'<option value='+i+(s.scenario===i?' selected':'')+'>'+n+'</option>').join('')+'</select></label>';
+ for(const [k,n,step,min,max] of [['y1','Year 1 cash flow ($bn)',.1,.01,10000],['y5','Year 5 cash flow ($bn)',.1,.01,10000],['r','Required return (%)',.5,1,50],['g','Terminal growth (%)',.25,-5,10],['mos','Margin of safety (%)',5,0,80]])h+='<label>'+n+'<input type=number step='+step+' min='+min+' max='+max+' value="'+(Number.isFinite(s[k])?s[k]:'')+'" oninput="change15(\''+t+'\',\''+k+'\',this.value)"></label>';
+ h+='</div><div id=result15></div><p>'+esc(p.note)+' '+link(p.ir,'Company guidance')+' · '+link(c.reports['10-Q'].url,'Latest reviewed filing')+'</p><details><summary>Method and assumptions</summary><p>FCF minus stock compensation is an economic equity-cash-flow proxy, assuming no net borrowing. No extra net cash/debt adjustment or recurring dilution deduction. Shares: '+fmt((a.sh+p.preferred)/1e6,3)+'m'+(p.preferred?' (includes 21.778m preferred as-converted shares)':'')+'. USD divided by ECB USD/EUR. Years 1–5 interpolate geometrically between the two cash amounts. Years 6–10 fade growth above the terminal rate linearly; if year-five growth is below the terminal rate, the normalized cash flow grows at the terminal rate. Both models use a perpetual terminal value and end-of-year discounting. Required return is a scenario choice, not a calculated CAPM estimate. Presets need review at the next filing. Source data and valuation are separate; no external forecasts or fair values are imported. Inputs persist only within this browser tab.</p></details></div>';
+ return h
+}
+
 function valuation(){
  let t=focusTicker,c=stocks[t],a=calc14(t),m=db.market,[symbol,isin]=m.listing[t],p=a.p;
  let h=intro(t,'Valuation · EUR');
@@ -530,7 +586,7 @@ function valuation(){
  let base=c.ttm,e=c.extra,why=['Needs positive parent earnings','Needs positive eligible FCF','Needs eligible FCF','Needs positive revenue','Needs EV and positive operating profit','Needs EV and positive EBITDA'];
  let formulas=['Market cap ÷ net income','Market cap ÷ FCF','FCF ÷ market cap','Market cap ÷ revenue','EV ÷ operating income','EV ÷ (operating income + D&A)'];
  h+='<div class=surface><div class=cap><h2>Valuation multiples</h2><small>Trailing 12 months to '+c.Q[0].end+'</small></div><div class="kpi mult14">'+metrics14.map((n,i)=>box(n,multiple(t,i),a.ratios[i]!=null?formulas[i]:!a.price?'Price unavailable':!a.rt?'FX unavailable':!a.sh?'No verified share count':i>=4&&!a.ev?'Debt, cash or securities unavailable':why[i])).join('')+'</div><p class=subhead>Market cap uses the last filed outstanding shares, with one price applied across share classes. EV adds debt and deducts cash and current securities. Operating profit approximates EBIT. Noncurrent investments, minority interests and separate lease adjustments are excluded.</p><small>USD financials use one ECB rate for comparison. Prices over 96 hours old are excluded. Multiples reflect the market price. Intrinsic value remains a separate calculation.</small></div>';
- h+=inputs14(t);$('research').innerHTML=h
+ h+=intrinsicTrial(t)+inputs14(t);$('research').innerHTML=h;if($('result15'))update15(t)
 }
 function inputs14(t){
  const c=stocks[t],ex=c.extra,b=c.Q[0].eligible;
@@ -552,3 +608,4 @@ for(let n of ['profile','valuation','research','list','compare'])$(n+'Tab').oncl
 openView('profile')
 
 </script></html>
+
