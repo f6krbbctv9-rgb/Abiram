@@ -1,0 +1,94 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>Abiram • Company research</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1150px;padding:3vw;background:#f4f6f4;color:#142e31;font:15px/1.5 system-ui}header,nav,section{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{justify-content:space-between;border-bottom:1px solid #ccd7d3;padding-bottom:18px;margin-bottom:24px}b{letter-spacing:3px}button,select,input{font:inherit;background:white;border:1px solid #cad7d3;color:inherit;padding:9px 13px;border-radius:8px;max-width:100%;cursor:pointer}button:hover,select:hover{border-color:teal}h1{font:normal clamp(30px,5vw,48px) Georgia;margin:20px 0 2px}small,footer{color:#516869;font-size:13px}section{margin:20px 0;align-items:stretch}article{background:#123d3b;color:white;flex:1 1 155px;border-radius:12px;padding:18px}article span{color:#bce5d2;font-size:13px}strong{display:block;font:normal 28px Georgia;margin:9px 0}.scroll{overflow:auto;background:white;border:1px solid #dae2dd;border-radius:12px}table{width:100%;border-spacing:0;font:14px system-ui;font-variant-numeric:tabular-nums}td,th{white-space:nowrap;padding:12px;text-align:right;border-bottom:1px solid #eef0ed}th{background:#e5eee9;font-size:13px}tr>*:first-child{position:sticky;left:0;text-align:left;background:#f9fbfa}td button{border:0;padding:0;color:#05695e;background:none}td button:hover{text-decoration:underline}tr:hover td{background:#e9f4ef}dialog{border:none;border-radius:16px;max-width:min(94%,560px);overflow-wrap:anywhere;padding:24px;color:inherit}dialog::backdrop{background:#122c32aa}a{color:teal}footer{margin:18px 0}#warn{color:#944009}details{margin:18px 0}summary{cursor:pointer} @media(max-width:600px){article{padding:12px;flex-basis:42%}strong{font-size:22px}th,td{padding:10px 7px;font-size:12px}select{font-size:16px}}
+body{max-width:1260px;background:#f5f6f1}header{margin-bottom:16px}nav{gap:7px}article{background:#123d3b}article:last-child{background:#175a51}article strong{font:500 27px system-ui;letter-spacing:-.7px}td{padding:9px 13px}td button{font-variant-numeric:tabular-nums}button.active{background:#123d3b;color:white;border-color:#123d3b}dialog{max-width:min(620px,96%);max-height:88vh;width:620px}#detail{overflow-wrap:anywhere}dialog h2{font:27px Georgia}a{color:#006958}#warn:empty{display:none}.badge{display:inline-block;font-size:12px;padding:4px 9px;border-radius:20px;background:#def1e7;color:#125541;font-weight:600}.Review{background:#ffe5cb;color:#923f0a}.Calculated{background:#e2eef8;color:#284f69}.Negative{color:#a03920}.row{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid #dfe7df}.row span:last-child{text-align:right;font-weight:600}.note{background:#fff0d9;color:#75421f;padding:12px;border-radius:6px;margin:12px 0}.part{padding:10px 0}#focus{background:#fff;border:1px solid #dae2dd;padding:12px 16px;border-radius:10px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:9px}#focus p{margin:0}td button.flag{font-weight:650;color:#9a4806}#stats{margin-bottom:10px}.tab{margin-bottom:20px}#statements[hidden],#quality[hidden]{display:none}#issues{display:flex;flex-direction:column;gap:7px;margin:12px 0}#issues button{text-align:left}.scroll tr:hover td{background:#e9f4ef}h3{margin:18px 0 6px}#toolbar{margin-bottom:10px}.close{position:sticky;top:0;float:right}summary{color:#11635a;font-weight:600}.positive{color:#16584c}.muted{color:#526566}.label{font-size:12px;color:#57746a;letter-spacing:1px}#filter{margin-left:auto}#quality td:first-child button{font-weight:600}tr.main td{background:#e6f4ee}a:focus,button:focus-visible{outline:2px solid #b96927}
+@media(max-width:600px){header{gap:6px}article strong{font-size:20px}article{min-width:125px}#filter{margin-left:0}dialog{padding:16px}#focus{font-size:14px}td{padding:10px 8px}article{flex-basis:44%}nav select{min-width:0}#stock{max-width:100%}.tab button{padding:9px 10px}}
+</style>
+<header><b>◩ ABIRAM <small>1.1</small></b><small id=stamp></small><nav><button id=csv>Export CSV</button><button id=raw>Full JSON</button></nav></header>
+<nav class=tab><button id=overview>Data quality</button><button id=company>Financials</button></nav>
+<div id=warn></div>
+<div id=quality>
+<div class=label>RESEARCH &nbsp; / &nbsp; SOURCE CHECKS</div>
+<h1>Cash flow coverage</h1>
+<p class=muted>Five fiscal years and eight quarters per company. Select a ticker for its statements or an amount for its sources.</p>
+<section id=stats></section>
+<p><span class="badge Reconciled">Reconciled</span> matches a separately published company FCF. <span class="badge Calculated">Calculated</span> uses filed inputs. <span class="badge Review">Review</span> needs investigation. No valuation inputs are approved.</p>
+<div id=issues></div>
+<nav id=toolbar><select aria-label="Period" id=range><option value=Q>Latest quarter</option><option value=FY>Latest year</option></select><select id=filter aria-label="Show companies"><option value=all>All companies</option><option value=r>Any review</option><option value=s>Split corrections</option><option value=n>Negative latest FCF</option></select><button id=qc>Quality CSV</button></nav>
+<div class=scroll><table id=watch></table></div>
+<p><small>USD millions. Coverage, release checks, reviews and split adjustments count all 13 periods. A release check may cover cash inputs only. The table shows the latest period in the selected frequency.</small></p>
+</div>
+<div id=statements hidden>
+<nav><select id=stock aria-label=Company></select><select id=mode aria-label=Frequency><option value=Q>Quarterly</option><option value=FY>Annual</option></select></nav>
+<h1 id=title></h1><small id=sub></small><section id=cards></section><div id=focus></div>
+<p>Financial statements &nbsp; <small>USD millions unless indicated · Select a figure to trace it</small></p>
+<div class=scroll><table id=grid></table></div>
+<p><small>FCF uses the stated company-specific rule. The basic calculation subtracts the disclosed spending line from operating cash flow. A dash means unavailable. An asterisk marks split conversions. The triangle identifies cash flows under review.</small></p>
+</div>
+<details><summary>What the checks cover</summary><p>EDGAR Company Facts supplies the underlying US GAAP data. The build re-reads operating cash flow, spending, revenue, EPS and diluted shares against their tagged filings. Missing Q4 per-share data may be filled directly from an earnings release. Other statement lines have narrower checks. Filing links for those figures point to the submission index.</p><p>Basic FCF uses the spending line shown in each calculation. That line can combine equipment, intangible or other assets. Amazon adds proceeds and incentives. NVIDIA subtracts principal repayments. Fortinet removes disclosed exceptional proceeds where supported. Adjusted FCF stays separate. Q4 values often come from annual less nine-month totals. Each definition needs review before comparing issuers.</p><p>EPS and weighted diluted shares are converted for documented stock splits by source filing date. Conversions use rounded filed data and are approximate. New jumps trigger a check. Cash history is descriptive. Model-specific cash flow remains empty until a valuation method is agreed.</p></details>
+<footer>Public filings · USD · No live prices. Check the build date and reporting period before use.</footer>
+<dialog id=proof><form method=dialog><button class=close>Close</button></form><div id=detail></div></dialog>
+<script>
+const db=__DATA__, $=x=>document.getElementById(x), stocks=db.stocks, tickers=Object.keys(stocks);
+const keys=Object.keys(stocks.MSFT.Q[0].values), fmt=(n,d=3)=>n.toLocaleString('de-DE',{maximumFractionDigits:d}),money=n=>n==null?'—':fmt(n/1e6),all=c=>[...c.Q,...c.FY];
+const esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const unit=k=>k.includes('%')?' %':k=='Current ratio'?'×':k=='Diluted EPS'?' USD':k=='Diluted shares'?' m shares':'';
+const show=(k,v)=>v==null?'—':(unit(k)&&k!='Diluted shares'?fmt(v,4):money(v))+unit(k);
+const badge=r=>'<span class="badge '+r.status+'">'+r.status+'</span>',pair=(k,v)=>'<div class=row><span>'+k+'</span><span>'+v+'</span></div>',link=(url,txt)=>'<a target=_blank rel=noopener href="'+esc(url)+'">'+esc(txt)+'</a>';
+const count=(rows,p)=>rows.filter(p).length, hasReview=r=>r.status=='Review', hasCash=r=>!!r.values['Free cash flow'], hasSplit=r=>!!r.split;
+let rows,c;
+for(let t of tickers)$('stock').add(new Option(t+'  ·  '+stocks[t].name,t));
+$('stamp').textContent=tickers.length+' companies  /  Built '+db.date;
+if(Date.now()-Date.parse(db.date)>14*86400000)$('warn').textContent='Snapshot over two weeks old. Check for newer filings.';
+function page(quality){$('quality').hidden=!quality;$('statements').hidden=quality;$('overview').classList.toggle('active',quality);$('company').classList.toggle('active',!quality);if(!quality)draw();else board()}
+function choose(t){$('stock').value=t;$('mode').value=$('range').value;page(false);window.scrollTo(0,0)}
+function board(){
+ const f=$('range').value, filter=$('filter').value, data=tickers.flatMap(t=>all(stocks[t]));
+ $('stats').innerHTML=[['FCF available',db.covered+' / '+data.length,'periods with a figure'],['Reconciled',count(data,r=>r.status=='Reconciled'),'company FCF matches'],['Calculated',count(data,r=>r.status=='Calculated'),'filing-based values'],['Review',count(data,hasReview),'periods with exceptions']].map(([k,v,h])=>'<article>'+k+'<strong>'+v+'</strong><span>'+h+'</span></article>').join('');
+ $('issues').innerHTML='<details><summary>Review queue · '+count(data,hasReview)+' periods</summary>'+tickers.map(t=>['Q','FY'].map(freq=>stocks[t][freq].map((r,i)=>hasReview(r)?'<button onclick="cash(\''+t+'\',\''+freq+'\','+i+')">'+t+' · '+freq+' '+r.end+' · '+esc(r.issues.join(', '))+'</button>':'').join('')).join('')).join('')+'</details>';
+ let h='<tr><th>Company</th><th>Ended</th><th>FCF ($m)</th><th>Latest status</th><th>Coverage</th><th>Release checks</th><th>Reviews</th><th>Splits</th></tr>';
+ for(let t of tickers){let c=stocks[t],a=all(c),r=c[f][0],v=r.values['Free cash flow']?.[0],x=count(a,hasReview),s=count(a,hasSplit);
+ if(filter=='s'&&!s||filter=='r'&&!x||filter=='n'&&!(v<0))continue;
+ h+='<tr><td><button onclick="choose(\''+t+'\')">'+t+'</button></td><td>'+r.end+'</td><td><button onclick="cash(\''+t+'\',\''+f+'\',0)">'+money(v)+'</button></td><td>'+badge(r)+'</td><td>'+count(a,hasCash)+'/13</td><td>'+count(a,r=>r.release)+'</td><td>'+x+'</td><td>'+s+'</td></tr>'}
+ $('watch').innerHTML=h;
+}
+function draw(){
+ c=stocks[$('stock').value];let q=$('mode').value=='Q';rows=c[$('mode').value];let r=rows[0],last=rows[q?4:1];
+ $('title').textContent=c.name;$('sub').textContent=(q?'Quarter':'Year')+' ended '+r.end+'  ·  '+Object.keys(r.values).length+' of '+keys.length+' measures available  ·  '+c.issuer;
+ $('cards').innerHTML=['Revenue','Operating income','Net income','Free cash flow'].map(k=>{let v=r.values[k]?.[0],p=last.values[k]?.[0],d=v!=null&&p>0?(v/p-1)*100:null;return '<article>'+k+'<strong>'+(v==null?'—':'$'+fmt(v/1e9)+' bn')+'</strong><span>'+(k=='Free cash flow'&&(hasReview(r)||hasReview(last))?'Under review':d==null?'No comparison':(d>0?'+':'')+fmt(d,1)+'% YoY')+'</span></article>'}).join('');
+ $('focus').innerHTML='<p>'+badge(r)+' &nbsp; '+esc(r.definition)+'</p><button onclick="cashCurrent(0)">Trace latest FCF</button>';
+ let list=[...keys,'Basic FCF','Reported FCF','Adjusted FCF','FCF checks'];
+ $('grid').innerHTML='<tr><th>Period end</th>'+rows.map(r=>'<th>'+r.end+'</th>').join('')+'</tr>'+list.map((k,i)=>'<tr class="'+(k=='Free cash flow'?'main':'')+'"><td>'+k+'</td>'+rows.map((r,j)=>{let extra=i>=keys.length,v=extra?({'Basic FCF':r.base,'Reported FCF':r.release?.reported,'Adjusted FCF':r.release?.adjusted})[k]:r.values[k]?.[0],flag=hasReview(r)&&['Operating cash flow','CapEx','Free cash flow','FCF margin %'].includes(k),split=r.split?.original[k]!=null;return '<td>'+(v!=null||k=='FCF checks'?'<button class="'+(flag?'flag':'')+'" onclick="'+(extra?'cashCurrent('+j+')':'source('+i+','+j+')')+'">'+(k=='FCF checks'?badge(r):show(k,v)+(split?' *':'')+(flag?' △':''))+'</button>':'—')+'</td>'}).join('')+'</tr>').join('');
+ $('grid').parentElement.scrollLeft=0
+}
+function refs(c,r,k){let a=r.values[k]?.[2]||[];return a.map(([id,date,s,e,val],j)=>{let l=r.links[k]?.find(z=>z[0]==j),url=l?.[1]||'https://www.sec.gov/Archives/edgar/data/'+c.cik+'/'+id.replaceAll('-','')+'/'+id+'-index.html';return '<div class=part>'+link(url,id=='release'?'Earnings release':'SEC filing · '+date)+'<br><small>'+(s?s+' → ':'')+e+' · raw '+fmt(val,5)+'</small>'+(l?'<br><small>'+esc(l[2])+'</small>':'')+'</div>'}).join('')}
+function modal(h){$('detail').innerHTML=h;$('proof').showModal();$('proof').scrollTop=0}
+function cashCurrent(j){cash($('stock').value,$('mode').value,j)}
+function cash(t,f,j){
+ let c=stocks[t],r=c[f][j],a=r.values,b=r.release||{},raw=r.filingBridge;
+ let h='<h2>'+t+' · Free cash flow</h2>'+badge(r)+' &nbsp; '+f+' '+r.end+'<p>USD millions · '+esc(r.definition)+'</p>';
+ h+=pair('Operating cash flow',money(a['Operating cash flow'][0]))+pair('Less expenditure',money(a.CapEx[0]))+pair('Basic FCF',money(r.base));
+ if(r.plus!=null)h+=pair('Add proceeds and incentives',money(r.plus));
+ if(b.principal!=null)h+=pair('Less principal repayments',money(b.principal));
+ if(b.deduction)h+=pair('Less exceptional proceeds',money(b.deduction));
+ h+=pair('Dashboard FCF',money(a['Free cash flow']?.[0]))+pair('Revenue',money(a.Revenue[0]))+pair('FCF margin',show('FCF margin %',a['FCF margin %']?.[0]));
+ if(b.reported!=null)h+=pair('Company-reported FCF',money(b.reported));
+ if(b.adjusted!=null)h+=pair('Company-adjusted FCF',money(b.adjusted));
+ if(b.url)h+='<p>'+link(b.url,'Earnings release')+' · '+(b.reported!=null?'company figure':'input check')+'</p>';
+ if(b.reported!=null)h+=pair('Difference vs company FCF',money(a['Free cash flow']?a['Free cash flow'][0]-b.reported:null));for(let n of [...r.issues,...r.notes])h+='<div class=note>'+esc(n)+'</div>';
+ h+='<h3>Underlying calculation</h3>'+pair('Operating cash flow',money(raw.ocf))+pair('Spending',money(raw.cap));
+ for(let k of ['Operating cash flow','CapEx','Revenue'])h+='<details><summary>'+k+' · source inputs</summary>'+esc(a[k][1])+refs(c,r,k)+'</details>';
+ if(r.proceeds)h+='<details><summary>Proceeds and incentives</summary>'+r.proceeds.sort().map(([i,v,id,label,url])=>'<p>'+(i?'Less ':'')+money(v)+' · '+link(url+'#'+id,label)+'</p>').join('')+'</details>';
+ modal(h+'<small>Valuation cash flow is unassigned. No automatic transfer to DCF.</small>')
+}
+function source(i,j){let k=keys[i],r=rows[j],[v,f]=r.values[k];if(['Free cash flow','FCF margin %','Operating cash flow','CapEx'].includes(k))return cashCurrent(j);
+ let h='<h2>'+esc(k)+'</h2>'+r.end+' · Raw output '+fmt(v,6)+'<p>'+esc(f)+'</p>';
+ if(r.split?.original[k]!=null)h+='<div class=note>'+link(r.split.url,r.split.factor+' for 1 split')+' · '+r.split.day+'<br>Original '+fmt(r.split.original[k],5)+' → comparable '+fmt(v,5)+'. Converted from rounded filing data.</div>';
+ if(f.includes('Direct fourth'))h+=link(r.release.url,'Earnings release');modal(h+refs(c,r,k))}
+function download(name,str){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([str],{type:'application/octet-stream'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)}
+const de=x=>typeof x=='number'?String(x).replace('.',','):x??'';
+function exportRows(){let h=['Ticker;Frequency;End;Status;Basic USD;Dashboard USD;Reported USD;Adjusted USD;Split factor;Issues;Release;OCF source;CapEx source'];for(let t of tickers)for(let f of ['FY','Q'])for(let r of stocks[t][f])h.push([t,f,r.end,r.status,r.base,r.values['Free cash flow']?.[0],r.release?.reported,r.release?.adjusted,r.split?.factor,r.issues.join(', '),r.release?.url,...['Operating cash flow','CapEx'].map(k=>r.links[k].map(a=>a[1]).join(' | '))].map(de).join(';'));download('Abiram-quality.csv','\ufeff'+h.join('\r\n'))}
+$('qc').onclick=exportRows;$('raw').onclick=()=>download('Abiram-1.1.json',JSON.stringify(db));
+$('csv').onclick=()=>{if(!$('quality').hidden)return exportRows();download($('stock').value+'-'+$('mode').value+'.csv','\ufeffMetric;'+rows.map(r=>r.end).join(';')+'\n'+keys.map(k=>k+';'+rows.map(r=>de(r.values[k]?.[0])).join(';')).join('\n')+'\nFCF status;'+rows.map(r=>r.status).join(';'))};
+$('overview').onclick=()=>page(true);$('company').onclick=()=>page(false);$('range').onchange=$('filter').onchange=board;$('stock').onchange=$('mode').onchange=draw;page(true)
+</script></html>

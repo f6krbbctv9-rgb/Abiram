@@ -1,0 +1,8 @@
+{
+"NVDA":{"news":"https://investor.nvidia.com/news/press-releases/","pages":{"2026-10-25":["https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Announces-Financial-Results-for-Third-Quarter-Fiscal-2027/"]}},
+"AMZN":{"news":"https://ir.aboutamazon.com/news-release/default.aspx","pages":{"2026-09-30":["https://ir.aboutamazon.com/news-release/news-release-details/2026/Amazon-com-Announces-Third-Quarter-Results/default.aspx"]}},
+"PANW":{"news":"https://investors.paloaltonetworks.com/news-releases","pages":{"2026-10-31":["https://investors.paloaltonetworks.com/news-releases/news-release-details/palo-alto-networks-reports-fiscal-first-quarter-2027-financial"]}},
+"QCOM":{"news":"https://investor.qualcomm.com/financial-information","pages":{}},
+"LRCX":{"news":"https://investor.lamresearch.com/news-releases","pages":{}},
+"FTNT":{"news":"https://investor.fortinet.com/news-releases","pages":{}}
+}

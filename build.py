@@ -1,0 +1,56 @@
+"""Offline rebuild by default. Pass --live to request a fresh SEC snapshot."""
+import json,gzip,sys,csv,datetime as dt,random,copy,os
+from pathlib import Path
+from base import extract
+from evidence import download,check,audit
+from releases import capture,recover_spending
+from quality import quality,validate
+def oldrows(c):
+    return {(f,r['end']):r for f in ('Q','FY') for r in c.get(f,[])}
+def live(original):
+    out={}
+    for t,name,c in csv.reader(Path('companies.csv').read_text(encoding='utf8').splitlines()):
+        print('Checking',t,flush=True)
+        data=json.loads(download(f'https://data.sec.gov/api/xbrl/companyfacts/CIK{int(c):010d}.json',t+'-facts.json'))
+        rr=json.loads(download(f'https://data.sec.gov/submissions/CIK{int(c):010d}.json',t+'.json'))['filings']['recent']
+        rows=extract(data,c,t)
+        latest=max(rr['reportDate'][i] for i,m in enumerate(rr['form']) if m in ['10-Q','10-K'])
+        check(rows['Q'][0]['end']==latest,t+' newer filing detected')
+        recover_spending(t,c,rr,rows)
+        past=oldrows(original.get(t,{}))
+        # Re-read changed filings and a rotating spot sample. Preserve references
+        # only when every underlying fact, accession and date still agrees.
+        todo={'Q':[],'FY':[]}
+        rng=random.Random(t+str(dt.date.today()))
+        for f in todo:
+            sample=rng.randrange(len(rows[f]))
+            for i,r in enumerate(rows[f]):
+                ref=past.get((f,r['end']))
+                if i==sample or not ref or any(r[k]!=ref[k] for k in ('start','values')):todo[f].append(r)
+                else:
+                    for key in ('links','proceeds'):
+                        if key in ref:r[key]=ref[key]
+        audit(t,c,rr,todo)
+        capture(t,c,rr,rows,past)
+        out[t]=dict(name=name,issuer=data['entityName'],cik=c,**rows)
+    check(set(out)==set(original),'Watchlist changed. Review mappings before onboarding.')
+    return out
+def render(data,stamp):
+    db={t:quality(t,copy.deepcopy(c)) for t,c in data.items()}
+    n=validate(db)
+    return dict(date=stamp,stocks=db,covered=n,version='1.1')
+def publish(data,stamp):
+    result=render(data,stamp)
+    payload=json.dumps(result,separators=(',',':'),allow_nan=False).replace('<',r'\u003c')
+    doc=Path('template.html').read_text(encoding='utf8')
+    check(doc.count('__DATA__')==1,'Template error')
+    folder=Path('public');folder.mkdir(exist_ok=True)
+    for k,body in [('data.json',payload),('index.html',doc.replace('__DATA__',payload))]:
+        dest=folder/k
+        tmp=dest.with_suffix('.tmp')
+        tmp.write_text(body,encoding='utf8');os.replace(tmp,dest)
+    print(result['covered'],'FCF values. Dashboard ready.')
+if __name__=='__main__':
+    original=json.load(gzip.open('inputs.json.gz'))
+    online='--live' in sys.argv
+    publish(live(original) if online else original,str(dt.date.today()) if online else '2026-12-23')
