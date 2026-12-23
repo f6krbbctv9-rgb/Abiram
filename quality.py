@@ -22,6 +22,8 @@ def normalize(t,r):
 def quality(t,c):
     for f in ('Q','FY'):
         for r in c[f]:
+            from quarters import apply_pair
+            apply_pair(t,r)
             normalize(t,r)
             a=r['values'];b=r.get('release',{})
             oc=a['Operating cash flow'][0];cap=a['CapEx'][0]

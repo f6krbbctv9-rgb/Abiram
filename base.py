@@ -15,7 +15,13 @@ def extract(data,cik,t):
         tags['CapEx']='PaymentsToAcquireProductiveAssets'
         if t=='FTNT': tags['CapEx']+=' PaymentsToAcquirePropertyPlantAndEquipment'
 
-    assert int(data['cik'])==int(cik)
+    if t in ('AVGO','QCOM'):tags['Equity']='StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest'
+    if t=='INTC':tags['Cash']+=' CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents'
+    tags.update({'_cost':'CostOfRevenue CostOfGoodsAndServicesSold','_liab':'Liabilities','_total':'LiabilitiesAndStockholdersEquity','_allEquity':'StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest','_op':'CostsAndExpenses','_cashTotal':'CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents','_movement':'CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalentsPeriodIncreaseDecreaseIncludingExchangeRateEffect'})
+    if t=='KLAC':
+        tags.update({'_pretax':'IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest','_other':'OtherNonoperatingIncomeExpense','_interest':'InterestExpenseNonoperating','_debtGain':'GainsLossesOnExtinguishmentOfDebt','_rd':'ResearchAndDevelopmentExpense','_sga':'SellingGeneralAndAdministrativeExpense','_impair':'GoodwillAndIntangibleAssetImpairment AssetImpairmentCharges'})
+    if int(data['cik'])!=int(cik):raise ValueError('Issuer mismatch')
+    instant={'Cash','Assets','Equity','Current assets','Current liabilities','_liab','_total','_allEquity','_cashTotal'}
     facts=data['facts']['us-gaap']
     index={}
     for i,(name,choices) in enumerate(tags.items()):
@@ -26,7 +32,8 @@ def extract(data,cik,t):
                 end=x['end']; start=x.get('start','')
                 if t=='FTNT' and name=='CapEx':
                     if (start<'2026-01-01') != (tag=='PaymentsToAcquireProductiveAssets'):continue
-                if bool(start)!=(i<8):continue
+                if name=='Cash' and tag.startswith('CashCash') and end not in ('2021-12-25','2022-12-31','2023-12-30','2024-12-28','2025-03-29'):continue
+                if bool(start)==(name in instant):continue
                 key=(end,start)
                 old=index[name].get(key)
                 if not old or x['filed']>old['filed']:index[name][key]=dict(x,tag=tag)
@@ -43,9 +50,9 @@ def extract(data,cik,t):
     def row(p,e):
         s=periods[p,e]; out={}
         for i,(name,idx) in enumerate(index.items()):
-            x=idx.get((e,s if i<8 else ''))
+            x=idx.get((e,s if name not in instant else ''))
             parts=[x] if x else []
-            if not x and p=='Q' and i<6:
+            if not x and p=='Q' and name not in instant and i not in (6,7):
                 d=str(day(s)-dt.timedelta(days=1))
                 for end,b in idx:
                     if end==e and (d,b) in idx and 150<=span(e,b)<=380 and idx[e,b]['tag']==idx[d,b]['tag']:

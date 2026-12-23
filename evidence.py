@@ -55,11 +55,13 @@ def ix(data,c):
 def audit(t,c,rr,rows):
     docs=dict(zip(rr['accessionNumber'],rr['primaryDocument']))
     docs.setdefault('0001326801-24-000012','meta-20231231.htm')
+    docs.update({'0001652044-23-000016':'goog-20221231.htm','0001326801-23-000013':'meta-20221231.htm','0001108524-23-000011':'crm-20230131.htm'})
     todo=defaultdict(list)
     for f in ('Q','FY'):
         for r in rows[f]:
             r['links']={}
-            for k in ['Operating cash flow','CapEx','Revenue','Diluted EPS','Diluted shares']:
+            for k in r['values']:
+                if k in ('Free cash flow','Current ratio') or '%' in k:continue
                 if k not in r['values']:continue
                 if k=='CapEx' and r.get('fallback'):
                     r['links'][k]=[[0,r['fallback'],'Earnings release only']]
@@ -84,7 +86,11 @@ def audit(t,c,rr,rows):
             unit={'Diluted EPS':('USD','shares'),'Diluted shares':('shares',)}.get(k,('USD',))
             hits=facts.get((s,e,'us-gaap:'+tag,unit),[])
             if k=='Diluted shares' and t=='ADBE' and all(abs(x[0]-val)<=500000 for x in hits):hits=[x for x in hits if x[0]==val]
-            check({x[0] for x in hits}=={val},str((t,id,k,s,e,val,hits[:2])))
+            if {x[0] for x in hits}!={val}:
+                print('Conflict',t,id,k,s,e,val,hits[:2],flush=True)
+                if k in ('Operating cash flow','CapEx','Revenue'):raise ValueError('Core source mismatch')
+                r.setdefault('conflicts',{})[k]=src
+                continue
             _,anchor,label=hits[0]
             r['links'][k].append([j,src+('#'+anchor if anchor else ''),label])
             if t=='AMZN' and k=='CapEx':

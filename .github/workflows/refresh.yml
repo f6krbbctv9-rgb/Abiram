@@ -1,6 +1,16 @@
 name: Refresh Abiram
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - '*.py'
+      - 'template.html'
+      - 'inputs.json.gz'
+      - 'baseline.json.gz'
+      - 'companies.csv'
+      - 'ir.json'
+      - 'requirements.txt'
   workflow_dispatch:
   schedule:
     - cron: '37 5 * * 2-6'

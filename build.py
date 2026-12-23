@@ -28,19 +28,26 @@ def live(original):
                 ref=past.get((f,r['end']))
                 if i==sample or not ref or any(r[k]!=ref[k] for k in ('start','values')):todo[f].append(r)
                 else:
-                    for key in ('links','proceeds'):
+                    for key in ('links','proceeds','conflicts'):
                         if key in ref:r[key]=ref[key]
         audit(t,c,rr,todo)
         capture(t,c,rr,rows,past)
+        from quarters import q4,comparative
+        comparative(t,rows,past)
+        q4(t,c,rr,rows,past)
         out[t]=dict(name=name,issuer=data['entityName'],cik=c,**rows)
     check(set(out)==set(original),'Watchlist changed. Review mappings before onboarding.')
     return out
 def render(data,stamp):
     db={t:quality(t,copy.deepcopy(c)) for t,c in data.items()}
     n=validate(db)
-    return dict(date=stamp,stocks=db,covered=n,version='1.1')
-def publish(data,stamp):
+    from checks import universal
+    audit=universal(db)
+    return dict(date=stamp,stocks=db,covered=n,version='1.2.1',**audit)
+def publish(data,stamp,online=False):
     result=render(data,stamp)
+    from history import compare,previous
+    compare(result,*previous(online))
     payload=json.dumps(result,separators=(',',':'),allow_nan=False).replace('<',r'\u003c')
     doc=Path('template.html').read_text(encoding='utf8')
     check(doc.count('__DATA__')==1,'Template error')
@@ -53,4 +60,4 @@ def publish(data,stamp):
 if __name__=='__main__':
     original=json.load(gzip.open('inputs.json.gz'))
     online='--live' in sys.argv
-    publish(live(original) if online else original,str(dt.date.today()) if online else '2026-12-23')
+    publish(live(original) if online else original,str(dt.date.today()) if online else '2026-12-23',online)
