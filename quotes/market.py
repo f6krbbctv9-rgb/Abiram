@@ -58,24 +58,29 @@ def update(prior=None):
         # Check recent files first, then include the closing auction for thin listings.
         files=minute_files()
         berlin=ZoneInfo('Europe/Berlin')
-        candidates=[];close=[]
+        recent=[];closing=[];earlier=[]
         for f in files:
             minute=datetime.strptime(f[15:31],'%Y-%m-%dT%H_%M').replace(tzinfo=timezone.utc)
             local=minute.astimezone(berlin)
-            if local.hour==17 and local.minute<=39:close.append(f)
-            if 8<=local.hour<22 and now-minute<timedelta(hours=2):candidates.append(f)
-
-        for f in sorted(set(candidates[:32]+close[:40]),reverse=True):
+            if 8<=local.hour<22 and now-minute<timedelta(hours=2):recent.append(f)
+            if local.hour==17 and local.minute in (35,36,37):closing.append(f)
+            if local.hour==17 and local.minute<30 or local.hour==16 and local.minute%2==0:earlier.append(f)
+        # Keep requests below 30/min. Sample auction minutes before a longer
+        # backfill. Never discard newer verified trades on sparse instruments.
+        plan=list(dict.fromkeys(recent[:3]+closing[:3]+recent[3:18]+earlier[:60]+closing[3:]))
+        for f in plan:
+            if f in earlier and f not in recent and len(quotes)==len(listing) and all(utc(p['time']).strftime('%Y-%m-%dT%H_%M')>=f[15:31] for p in quotes.values()):
+                continue
             try:
-                try:rows=trades(f)
-                except OSError:
-                    time.sleep(.2)
-                    rows=trades(f)
+                rows=trades(f)
                 select(rows,now,quotes,blocked)
                 count+=1
-                if len(quotes)==len(listing) and all(utc(p['time']).strftime('%Y-%m-%dT%H_%M')>=f[15:31] for p in quotes.values()):break
-            except Exception as e:print('Skipped',f,type(e).__name__)
-            time.sleep(.15)
+                if len(quotes)==len(listing) and all(now-utc(p['time'])<timedelta(hours=1) for p in quotes.values()) and f in recent:break
+            except Exception as e:
+                code=getattr(e,'code',None)
+                print('Skipped',f,code or type(e).__name__)
+                if code==429:break
+            time.sleep(2.1)
     except Exception as e:print('Feed unavailable',type(e).__name__)
     fresh=sum(now-utc(p['time'])<timedelta(hours=2) for p in quotes.values())
     print('Xetra files',count,'quotes',len(quotes),'within 2h',fresh,'missing',sorted(set(listing)-set(quotes)),'ECB',fx)

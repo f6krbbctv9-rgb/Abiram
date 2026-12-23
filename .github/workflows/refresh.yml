@@ -47,10 +47,10 @@ jobs:
       - run: python -m pip install -r requirements.txt
 
       - name: Refresh delayed prices from the last published financial build
-        if: github.event.schedule == '23 7-21 * * 1-5'
+        if: github.event.schedule == '23 7-21 * * 1-5' || (github.event_name == 'push' && startsWith(github.event.head_commit.message, '[prices]'))
         run: python build.py --prices
       - name: Rebuild financials and refresh prices
-        if: github.event.schedule != '23 7-21 * * 1-5'
+        if: github.event.schedule != '23 7-21 * * 1-5' && !(github.event_name == 'push' && startsWith(github.event.head_commit.message, '[prices]'))
         run: python build.py --live
         env:
           SEC_EMAIL: ${{ secrets.SEC_EMAIL }}
