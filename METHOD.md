@@ -1,4 +1,4 @@
-# Abiram 1.4 · Company research and EUR valuation multiples
+# Abiram · Company research and EUR valuation
 
 Open [Abiram](https://f6krbbctv9-rgb.github.io/Abiram/). Company opens on Meta's revenue breakdown and business assessment. Performance has the Annual and Quarterly chart controls. All five sections appear on the same page. Select a chart series from a menu, then a point, bar or figure to inspect it. Missing values create gaps. The data date belongs to each company and may differ between companies.
 
@@ -26,7 +26,7 @@ Oracle gross profit and margin remain unavailable. For selected issuers gross pr
 
 ## Performance
 
-All additional measures use eligible inputs. Growth is year over year, using the corresponding quarter a year earlier. Changes across zero or negative bases use text where a percentage could mislead. Margin movements use percentage points. Revenue CAGR uses four annual observations covering three intervals. Annual ROA and ROE use average opening and closing balances. Nonpositive balances and equity including noncontrolling interests block the corresponding return. Cash conversion uses positive net income. Per-share values use weighted diluted shares. No forecast or intrinsic value is included.
+All additional measures use eligible inputs. Growth is year over year, using the corresponding quarter a year earlier. Changes across zero or negative bases use text where a percentage could mislead. Margin movements use percentage points. Revenue CAGR uses four annual observations covering three intervals. Annual ROA and ROE use average opening and closing balances. Nonpositive balances and equity including noncontrolling interests block the corresponding return. Cash conversion uses positive net income. Per-share values use weighted diluted shares. The financial data and multiples do not include forecasts. V1.5 adds an independent three-company intrinsic valuation trial below.
 
 ## Business analysis
 
@@ -61,3 +61,15 @@ To rebuild the 23 December 2026 snapshot with Python 3.12 from the repository ro
 
 Open public/index.html. The offline rebuild leaves prices and FX blank. Save the published HTML for an offline copy including its market snapshot. For live refresh set SEC_EMAIL in the environment, then use python build.py --live and python verify.py. Keep credentials out of the repository. GitHub Actions uses the existing secret and daily financial schedule, Tuesday through Saturday at 05:37 UTC, plus manual runs and pushes of source changes to main. No paid feed, AI subscription or API key is required.
 
+
+
+
+## V1.5 intrinsic value trial
+
+The underlying financial snapshot remains schema 1.4. The UI adds a separate 5-year and 10-year equity cash-flow valuation for CRM, MRVL and MU only. The other 22 companies retain existing functionality.
+
+- Historical eligible free cash flow less verified stock compensation is shown as an economic cash-flow reference, not a standardized FCFE measure. Future cash flows are explicit editable assumptions by scenario, not consensus or automatic estimates. No external fair values are stored.
+- Years 1–5 use geometric interpolation. Years 6–10 taper the year-five growth rate toward terminal growth linearly, with stable growth after year five when the endpoint has already normalized declining cash flows (e.g. Micron). The 5-year version transitions immediately to terminal growth. Both discount annual cash flows and Gordon terminal value to the present using the user's required return.
+- The calculation approximates equity cash flow assuming no net borrowing. It has no additional net cash/debt adjustment or ongoing dilution deduction. It divides by outstanding common shares (plus 21,778,000 potential common shares from Marvell's Series A preferred, per its reviewed 2026-10-31 10-Q) and ECB USD per EUR. Marvell is valued standalone, excluding the proposed Lumentum transaction. New filings require manual review of the trial assumptions; missing inputs suppress values.
+- The presets are illustrative judgments tied to the reviewed filings, not company guidance for those amounts. Guidance links are contextual evidence. Browser-local control values are not persisted between reloads. Required returns and terminal growth are assumptions, not CAPM estimates.
+- Method reference: [Simply Wall St public documentation](https://github.com/SimplyWallSt/Company-Analysis-Model) (CC BY-NC-SA 4.0 for their published model documentation) and [valuation help center](https://support.simplywall.st/hc/en-us/articles/4751563581071-Understanding-the-Valuation-section-in-the-company-report). The original implementation uses standard DCF mathematics, not SWS code, report contents, or data feeds. Xetra SWS links are for independent manual comparison.
