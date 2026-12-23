@@ -1,0 +1,14 @@
+name: Check delayed market feed
+on:
+  push:
+    paths: ['quotes/market.py', 'xetra.json']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v5
+      - run: python quotes/market.py
