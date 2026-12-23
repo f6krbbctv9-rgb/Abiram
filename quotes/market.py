@@ -58,18 +58,24 @@ def update(prior=None):
         # Check recent files first, then include the closing auction for thin listings.
         files=minute_files()
         berlin=ZoneInfo('Europe/Berlin')
-        recent=[];closing=[];earlier=[]
+        recent=[];closing=[];earlier=[];opening=[];sample=[]
         for f in files:
             minute=datetime.strptime(f[15:31],'%Y-%m-%dT%H_%M').replace(tzinfo=timezone.utc)
             local=minute.astimezone(berlin)
             if 8<=local.hour<22 and now-minute<timedelta(hours=2):recent.append(f)
             if local.hour==17 and local.minute in (35,36,37):closing.append(f)
-            if local.hour==17 and local.minute<30 or local.hour==16 and local.minute%2==0:earlier.append(f)
+            if local.hour==17 and local.minute in (29,28,27,26,25,24,23,22):earlier.append(f)
+            if local.hour==9 and local.minute<=5 or local.hour==13 and 0<=local.minute<=5:opening.append(f)
+            # Vary historical minutes across runs for infrequently traded shares.
+            if 9<=local.hour<=16 and local.minute%10==now.hour%10:sample.append(f)
         # Keep requests below 30/min. Sample auction minutes before a longer
         # backfill. Never discard newer verified trades on sparse instruments.
-        plan=list(dict.fromkeys(recent[:3]+closing[:3]+recent[3:18]+earlier[:60]+closing[3:]))
+        offhours=now.astimezone(berlin).hour not in range(8,22)
+        plan=list(dict.fromkeys(recent[:3]+closing[:3]+recent[3:6 if offhours else 18]+earlier[:8]+opening[:12]+sample[:48]+closing[3:]+opening[12:]))
         for f in plan:
-            if f in earlier and f not in recent and len(quotes)==len(listing) and all(utc(p['time']).strftime('%Y-%m-%dT%H_%M')>=f[15:31] for p in quotes.values()):
+            if f not in recent and f not in closing and len(quotes)==len(listing) and all(utc(p['time']).strftime('%Y-%m-%dT%H_%M')>=f[15:31] for p in quotes.values()):
+                continue
+            if (f in sample or f in opening) and len(quotes)==len(listing) and f not in recent and all(p['time'][:10]>=f[15:25] for p in quotes.values()):
                 continue
             try:
                 rows=trades(f)
