@@ -20,11 +20,61 @@ def rate():
     doc=ET.fromstring(fetch(FX))
     day=doc.find('.//{*}Cube[@time]')
     return dict(day=day.attrib['time'],usd=float(day.find('{*}Cube[@currency="USD"]').attrib['rate']))
+from zoneinfo import ZoneInfo
+from math import isfinite
+by_isin={v[1]:k for k,v in listing.items()}
+def valid(n):return type(n) in (int,float) and isfinite(n) and n>0
+def utc(s):return datetime.fromisoformat(s.replace('Z','+00:00'))
+def select(rows,now,prices,blocked):
+    for r in rows:
+        t=by_isin.get(r.get('instrumentIdentificationCode'))
+        if not t or t in blocked:continue
+        flags=str(r.get('flags',''))
+        if 'CANC' in flags or 'AMND' in flags:
+            prices.pop(t,None);blocked.add(t);continue
+        if r.get('priceCurrency')!='EUR' or r.get('priceNotation')!='MONE' or r.get('venueOfExecution') not in ('XETA','XETB') or r.get('tradingSystem')!='CLOB':continue
+        if not valid(r.get('price')) or not valid(r.get('quantity')) or flags.strip() not in ('','ALGO','None'):continue
+        stamp=r.get('tradingDateAndTime','')
+        if not stamp.endswith('Z'):continue
+        try:d=utc(stamp)
+        except ValueError:continue
+        if not timedelta(minutes=14,seconds=55)<=now-d<timedelta(days=5):continue
+        old=prices.get(t)
+        if old and utc(old['time'])==d and r['price']!=old['eur'] and stamp==old['time']:
+            prices.pop(t);blocked.add(t);continue
+        if not old or stamp>old['time']:
+            prices[t]=dict(time=stamp,eur=r['price'],venue=r['venueOfExecution'],isin=listing[t][1])
+def update(prior=None):
+    now=datetime.now(timezone.utc)
+    past=prior or {};quotes={};blocked=set();fx=None
+    for t,p in past.get('prices',{}).items():
+        if t in listing and p.get('isin')==listing[t][1] and valid(p.get('eur')) and p.get('venue') in ('XETA','XETB') and timedelta(minutes=15)<=now-utc(p['time'])<timedelta(days=5):quotes[t]=p
+    try:fx=rate()
+    except Exception as e:
+        print('ECB unavailable',type(e).__name__);fx=past.get('fx')
+    if fx and (not valid(fx.get('usd')) or not 0<=(now.date()-datetime.fromisoformat(fx['day']).date()).days<=5):fx=None
+    count=0
+    try:
+        # Check recent files first, then include the closing auction for thin listings.
+        files=minute_files()
+        berlin=ZoneInfo('Europe/Berlin')
+        candidates=[]
+        for f in files:
+            minute=datetime.strptime(f[15:31],'%Y-%m-%dT%H_%M').replace(tzinfo=timezone.utc)
+            local=minute.astimezone(berlin)
+            if 8<=local.hour<22 and now-minute<timedelta(hours=2):candidates.append(f)
+            elif (local.hour,local.minute) in [(17,35),(17,36),(17,37)]:candidates.append(f)
+        for f in sorted(set(candidates[:24]+[x for x in candidates if x[28:31] in ('_35','_36','_37')]),reverse=True):
+            try:
+                select(trades(f),now,quotes,blocked)
+                count+=1
+                if len(quotes)==len(listing) and all(utc(p['time'])>=now-timedelta(hours=1) for p in quotes.values()):break
+            except Exception as e:print('Skipped',f,type(e).__name__)
+            time.sleep(.15)
+    except Exception as e:print('Feed unavailable',type(e).__name__)
+    fresh=sum(now-utc(p['time'])<timedelta(hours=2) for p in quotes.values())
+    print('Xetra files',count,'quotes',len(quotes),'within 2h',fresh,'missing',sorted(set(listing)-set(quotes)),'ECB',fx)
+    return dict(asof=now.isoformat(),prices=quotes,fx=fx,files=count,listing=listing)
 if __name__=='__main__':
-    print('ECB',rate())
-    files=minute_files()
-    for f in [n for n in files if n[26:31] in ('16_35','16_36','14_00','14_01')][:4] or files[:4]:
-        try:
-            rows=trades(f)
-            print(f,len(rows),str(rows[:1])[:900])
-        except Exception as e: print(f,type(e).__name__)
+    m=update()
+    if not m['files'] or not m['fx']:raise SystemExit('Check feed availability')
