@@ -51,14 +51,18 @@ dialog{max-width:min(650px,95vw);padding:24px}dialog::backdrop{background:#050a1
 .metric .mini{display:none}
 #detail .row{flex-wrap:wrap}
 }
+.summary14 strong{font-size:clamp(20px,2vw,27px);display:block;margin:7px 0 4px;line-height:1.2}.summary14 small{display:block;white-space:normal;line-height:1.5}.lead14{font-size:16px;line-height:1.55;color:#c5d5ea}.profile14,.mult14{grid-template-columns:repeat(3,minmax(0,1fr))}.profile14 .summary14:nth-child(2) strong,.mult14 strong{color:var(--mint)}
+.mix14{display:grid;grid-template-columns:230px minmax(0,1fr);align-items:center;gap:25px;padding:14px 0}.ring14,.ring14 div{border-radius:50%;display:grid;place-content:center;text-align:center}.ring14{width:196px;height:196px;margin:auto}.ring14 div{background:var(--card);height:160px;width:160px;gap:6px}.ring14 b{font-size:20px}.key14{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:8px}.stage14{display:flex;flex-wrap:wrap;gap:5px;margin:17px 0}.stage14 span{padding:10px 12px;border-radius:8px;background:#23334a;color:var(--dim);font-size:13px;flex:auto;text-align:center}.stage14 .selected14{background:var(--mint);color:#08241e;font-weight:650}.bar14{background:linear-gradient(to right,#25544f var(--pct),#29394d var(--pct));padding:5px 16px;display:inline-block;border-radius:5px;text-align:center}#trailing{min-width:0}#detail a{overflow-wrap:anywhere}#research .surface .scroll{max-width:100%}#research .surface th:not(:first-child),#research .surface td:not(:first-child){text-align:right}
+@media(max-width:850px){.mix14{grid-template-columns:minmax(0,1fr)}.mult14{grid-template-columns:1fr 1fr}.profile14{grid-template-columns:1fr 1fr}.profile14>div:last-child{grid-column:1/-1}.ring14{width:168px;height:168px}.ring14 div{width:136px;height:136px}.ring14 b{font-size:17px}.summary14{padding:14px}#pick{max-width:100%}}
+@media(max-width:600px){.tab{grid-template-columns:repeat(4,minmax(0,1fr))}.tab button{font-size:11px}.tab button:last-child{grid-column:span 2}.summary14 strong{font-size:19px}.summary14 small{font-size:12px}.lead14{font-size:14px}}
 </style>
-<header><b><svg width=26 height=26 viewBox="0 0 30 30"><path fill="#56dfbc" d="M1 27L14 3h4L5 27zM10 27l8-15 10 15h-6l-4-7-3 7z"/></svg>ABIRAM <small>1.3</small></b><small id=stamp></small><nav><button id=csv>Export CSV</button><button id=raw title="Full JSON">JSON</button></nav></header>
-<nav class=tab><button id=researchTab>Company</button><button id=listTab>Watchlist</button><button id=compareTab>Compare</button><button id=company>Financials</button><button id=overview>Cash flow</button><button id=main>Data quality</button></nav>
+<header><b><svg width=26 height=26 viewBox="0 0 30 30"><path fill="#56dfbc" d="M1 27L14 3h4L5 27zM10 27l8-15 10 15h-6l-4-7-3 7z"/></svg>ABIRAM <small>1.4</small></b><small id=stamp></small><nav><button id=csv>Export CSV</button><button id=raw title="Full JSON">JSON</button></nav></header>
+<nav class=tab><button id=profileTab>Company</button><button id=researchTab>Performance</button><button id=company>Financials</button><button id=valuationTab>Valuation</button><button id=listTab>Watchlist</button><button id=compareTab>Compare</button><button id=main>Data quality</button></nav>
 <div id=warn></div>
 <main id=research></main>
 <div id=universe hidden>
 <div class=label>RESEARCH &nbsp; / &nbsp; 25 COMPANIES &nbsp; / &nbsp; 21 CORE MEASURES</div>
-<h1>Financial data quality</h1>
+<div class=spread><h1>Financial data quality</h1><button id=overview>Cash flow checks →</button></div><details><summary>Supplementary inputs and market coverage</summary><div id=extq></div></details>
 <section id=summary></section>
 <div id=notices></div>
 <nav id=tabs><button id=matrix>Companies</button><button id=metrics>By metric</button><button id=queue>Exceptions</button><button id=changes>Changes</button></nav>
@@ -68,7 +72,7 @@ dialog{max-width:min(650px,95vw);padding:24px}dialog::backdrop{background:#050a1
 <details id=trend></details>
 <details><summary>How to read these results</summary><p>Verified means matched to a direct filing or earnings disclosure. Calculated &amp; Reconciled also agrees with a separate earnings exhibit at published precision. Calculated includes cumulative subtraction, split conversion and ratios. These checks use company disclosures and cannot establish that the issuer’s own statements are accurate.</p><p>Review flags a discrepancy, Unverified means insufficient evidence, Failed means a rule failed and Unavailable means there is no usable value. All four are excluded from analysis. Audit exports retain the original value alongside eligibility. Financials CSV includes eligible numbers only.</p><h3>Checks performed where comparable inputs exist</h3><div id=method></div></details>
 </div>
-<div id=quality hidden>
+<div id=quality hidden><button onclick="home()">← All data checks</button>
 <div class=label>RESEARCH &nbsp; / &nbsp; SOURCE CHECKS</div>
 <h1>Cash flow coverage</h1>
 <p class=muted>Five fiscal years and eight quarters per company. Select a ticker for its statements or an amount for its sources.</p>
@@ -81,13 +85,13 @@ dialog{max-width:min(650px,95vw);padding:24px}dialog::backdrop{background:#050a1
 </div>
 <div id=statements hidden>
 <nav><select id=stock aria-label=Company></select><select id=mode aria-label=Frequency><option value=Q>Quarterly</option><option value=FY>Annual</option></select></nav>
-<h1 id=title></h1><small id=sub></small><section id=cards></section><div id=focus></div>
+<h1 id=title></h1><small id=sub></small><div id=focus></div><details id=ttm14><summary>Trailing 12 months and supplementary inputs</summary><div id=trailing></div></details>
 <p>Financial statements &nbsp; <small>USD millions unless indicated · Select a figure to trace it</small></p>
 <div class=scroll><table id=grid></table></div>
 <p><small>FCF uses the stated company-specific rule. The basic calculation subtracts the disclosed spending line from operating cash flow. A dash means unavailable. An asterisk marks split conversions. The triangle marks excluded values.</small></p>
 </div>
 <details><summary>What the checks cover</summary><p>EDGAR Company Facts supplies the underlying US GAAP data. The build re-reads the available consolidated filing facts for the underlying inputs against their tagged filings. Missing Q4 per-share data may be filled directly from an earnings release. Unchanged evidence is reused with a rotating sample. Every build checks all 21 core measures and recomputes eligibility.</p><p>Basic FCF uses the spending line shown in each calculation. That line can combine equipment, intangible or other assets. Meta deducts finance lease principal. Amazon adds proceeds and incentives. NVIDIA subtracts principal repayments. Fortinet removes disclosed exceptional proceeds where supported. Adjusted FCF stays separate. Q4 values often come from annual less nine-month totals. Each definition needs review before comparing issuers.</p><p>EPS and weighted diluted shares are converted for documented stock splits by source filing date. Conversions use rounded filed data and are approximate. New jumps trigger a check. Cash history is descriptive. Model-specific cash flow remains empty until a valuation method is agreed.</p></details>
-<details><summary>Debt and return definitions</summary><p>Total debt uses the carrying amounts of borrowing lines in the same filing. Combined borrowing lines may include finance leases. The calculation does not add separate operating lease liabilities. Net debt subtracts cash and equivalents, excluding marketable securities. Missing breakdowns stay blank. Use the source links to check comparability.</p><p>Annual ROA and ROE use average opening and closing balances. ROE is withheld where equity includes noncontrolling interests or either balance is nonpositive. Growth compares the same fiscal period one year earlier. Three-year CAGR needs four fiscal year observations. FCF per share uses weighted diluted shares.</p><p>Company, Watchlist and Compare use eligible figures. The quality matrix covers the 21 core measures, including both debt measures. Additional indicators depend on these inputs. Financials and Cash flow retain excluded amounts for inspection. Select any measure for its status or inputs.</p></details><footer>Public filings · USD · No live prices. Check the build date and reporting period before use.</footer>
+<details><summary>Debt and return definitions</summary><p>Total debt uses the carrying amounts of borrowing lines in the same filing. Combined borrowing lines may include finance leases. The calculation does not add separate operating lease liabilities. Net debt subtracts cash and equivalents, excluding marketable securities. Missing breakdowns stay blank. Use the source links to check comparability.</p><p>Annual ROA and ROE use average opening and closing balances. ROE is withheld where equity includes noncontrolling interests or either balance is nonpositive. Growth compares the same fiscal period one year earlier. Three-year CAGR needs four fiscal year observations. FCF per share uses weighted diluted shares.</p><p>Company, Watchlist and Compare use eligible figures. The quality matrix covers the 21 core measures, including both debt measures. Additional indicators depend on these inputs. Financials and Cash flow retain excluded amounts for inspection. Select any measure for its status or inputs.</p></details><footer>Public filings · USD · Delayed Xetra trades · EUR estimates · Non-commercial use. Check the build date and reporting period before use.</footer>
 <dialog id=proof><form method=dialog><button class=close>Close</button></form><div id=detail></div></dialog>
 <script>
 const db=__DATA__, $=x=>document.getElementById(x), stocks=db.stocks, tickers=Object.keys(stocks);
@@ -116,7 +120,8 @@ function board(){
 function draw(){
  c=stocks[$('stock').value];let q=$('mode').value=='Q';rows=c[$('mode').value];let r=rows[0],last=rows[q?4:1];
  $('title').textContent=c.name;$('sub').textContent=(q?'Quarter':'Year')+' ended '+r.end+'  ·  '+keys.filter(k=>r.values[k]).length+' of '+keys.length+' measures available  ·  '+c.issuer;
- $('cards').innerHTML=['Revenue','Operating income','Net income','Free cash flow'].map(k=>{let v=r.eligible[k],p=last.eligible[k],d=v!=null&&p>0?(v/p-1)*100:null;return '<article>'+k+'<strong>'+(v==null?'—':'$'+fmt(v/1e9)+' bn')+'</strong><span>'+(!(k in r.eligible)||!(k in last.eligible)?'Under review':d==null?'No comparison':(d>0?'+':'')+fmt(d,1)+'% YoY')+'</span></article>'}).join('');
+ focusTicker=$('stock').value;freq=$('mode').value;
+ $('trailing').innerHTML=inputs14(focusTicker);
  $('focus').innerHTML='<p>'+badge(r)+' &nbsp; '+esc(r.definition)+'</p><button onclick="cashCurrent(0)">Trace latest FCF</button>';
  let list=[...keys,'Basic FCF','Reported FCF','Adjusted FCF','FCF checks'];
  $('grid').innerHTML='<tr><th>Period end</th>'+rows.map(r=>'<th>'+r.end+'</th>').join('')+'</tr>'+list.map((k,i)=>'<tr class="'+(k=='Free cash flow'?'main':'')+'"><td>'+k+'</td>'+rows.map((r,j)=>{let extra=i>=keys.length,v=extra?({'Basic FCF':r.base,'Reported FCF':r.release?.reported,'Adjusted FCF':r.release?.adjusted})[k]:r.values[k]?.[0],flag=!extra&&!(k in r.eligible),split=r.split?.original[k]!=null;return '<td>'+(!extra||v!=null||k=='FCF checks'?'<button class="'+(flag?'flag':'')+'" onclick="'+(extra?'cashCurrent('+j+')':'source('+i+','+j+')')+'">'+(k=='FCF checks'?badge(r):show(k,v)+(split?' *':'')+(flag?' △':'')+(extra?'':'<small>'+r.checks[k].state+'</small>'))+'</button>':'—')+'</td>'}).join('')+'</tr>').join('');
@@ -239,7 +244,7 @@ for(let id of ['ticker','metric','state','severity'])$(id).onchange=()=>report($
 function download(name,str){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([str],{type:'application/octet-stream'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)}
 const de=x=>typeof x=='number'?String(x).replace('.',','):x??'';
 function exportRows(){let h=['Ticker;Frequency;End;Status;Basic USD;Dashboard USD;Reported USD;Adjusted USD;Split factor;Issues;Release;OCF source;CapEx source'];for(let t of tickers)for(let f of ['FY','Q'])for(let r of stocks[t][f])h.push([t,f,r.end,r.status,r.base,r.values['Free cash flow']?.[0],r.release?.reported,r.release?.adjusted,r.split?.factor,r.issues.join(', '),r.release?.url,...['Operating cash flow','CapEx'].map(k=>r.links[k].map(a=>a[1]).join(' | '))].map(de).join(';'));download('Abiram-quality.csv','\ufeff'+h.join('\r\n'))}
-$('qc').onclick=exportRows;$('raw').onclick=()=>download('Abiram-1.3.json',JSON.stringify(db));
+$('qc').onclick=exportRows;$('raw').onclick=()=>download('Abiram-1.4.json',JSON.stringify(db));
 $('csv').onclick=()=>{if(!$('research').hidden)return exportAnalysis();if(!$('universe').hidden)return auditCSV();if(!$('quality').hidden)return exportRows();download($('stock').value+'-'+$('mode').value+'.csv','\ufeffMetric;'+rows.map(r=>r.end).join(';')+'\n'+keys.map(k=>k+';'+rows.map(r=>de(r.eligible[k])).join(';')).join('\n')+'\nFCF status;'+rows.map(r=>r.status).join(';'))};
 $('overview').onclick=()=>page(true);$('company').onclick=()=>page(false);$('range').onchange=$('filter').onchange=board;$('stock').onchange=$('mode').onchange=draw;
 // Analysis pages use only eligible inputs. Raw figures stay in the evidence views.
@@ -405,14 +410,14 @@ function measureButton(t,k){return '<button'+attrs(t,k)+'>'+metricText(current(t
 function listRows(){
  const a=rankings(),k=watchColumn;
  let measures=watchKeys.includes(k)?watchKeys:[k,...watchKeys];
- $('watchTable').innerHTML=table(['Ticker',...measures].map(z=>'<button data-sort="'+(z==='Ticker'?'ticker':allKeys.indexOf(z))+'">'+brief(z)+(z===sortBy?descending?' ↓':' ↑':' ↕')+'</button>').toSpliced(1,0,'Period end'),a.map(t=>['<button data-go="'+t+'"><strong style="font:600 14px system-ui;margin:0">'+t+'</strong></button>',current(t).end,...measures.map(k=>measureButton(t,k))]));
+ $('watchTable').innerHTML=table(['Ticker',...measures].map(z=>'<button data-sort="'+(z==='Ticker'?'ticker':allKeys.indexOf(z))+'">'+brief(z)+(z===sortBy?descending?' ↓':' ↑':' ↕')+'</button>').toSpliced(1,0,'Period end','EUR','P/E','P/FCF','FCF yield'),a.map(t=>['<button data-go="'+t+'"><strong style="font:600 14px system-ui;margin:0">'+t+'</strong></button>',current(t).end,...[-1,0,1,2].map(i=>marketCell(t,i)),...measures.map(k=>measureButton(t,k))]));
  $('shown').textContent=a.length+' companies';
 }
 function availableKeys(){return allKeys.filter(k=>freq==='FY'||![roc,roa,cagr].includes(k))}
 function metricOptions(k){return availableKeys().map(x=>'<option value="'+x+'" '+(x===k?'selected':'')+'>'+label(x)+'</option>').join('')}
 function portfolio(){
  if(!availableKeys().includes(watchColumn)){watchColumn=yoy(rev);sortBy=watchColumn}
- $('research').innerHTML='<div id=portfolio><div class=spread><h1>Watchlist</h1>'+switcher()+'</div><p class=subhead>Latest fiscal periods · USD billions unless indicated. Select a ticker to open the full analysis or a value to check its source.</p><div class=hrow><input id=find type=search placeholder="Search by ticker or name" aria-label="Company search" value="'+esc(filterText)+'"><select id=rank aria-label="Sort by metric">'+metricOptions(watchColumn)+'</select><small id=shown></small></div><div class=scroll><table id=watchTable></table></div></div>';
+ $('research').innerHTML='<div id=portfolio><div class=spread><h1>Watchlist</h1>'+switcher()+'</div><p class=subhead>Price and multiples use delayed EUR quotes and trailing 12 months. † Trade over 2h old. Other columns use the selected period in USD billions unless indicated. Select a ticker to open the full analysis or a value to check its source.</p><div class=hrow><input id=find type=search placeholder="Search by ticker or name" aria-label="Company search" value="'+esc(filterText)+'"><select id=rank aria-label="Sort by metric">'+metricOptions(watchColumn)+'</select><small id=shown></small></div><div class=scroll><table id=watchTable></table></div></div>';
  $('find').oninput=e=>{filterText=e.target.value;listRows()};
  $('rank').onchange=e=>{watchColumn=sortBy=e.target.value;descending=true;listRows()};listRows()
 }
@@ -423,6 +428,7 @@ function comparison(){
  h+='<div class=compareGrid>'+peers.map((t,j)=>'<div class=surface><select aria-label="Company '+(j+1)+'" onchange="peerChange('+j+',this.value)">'+options(t,j>0)+'</select>'+(t?'<small>'+current(t).end+' · '+metricText(current(t),k)+'</small><div class=plot>'+chart(t,[k],true,true)+'</div>':'')+'</div>').join('')+'</div>';
  let groups=sections.map((_,i)=>listMetrics(i));groups[0].push(...[rev,op,net,eps,fcf].map(yoy));
  h+=groups.map((arr,i)=>'<div class=surface><h2>'+sections[i][0]+'</h2><div class=scroll><table>'+table(['Measure',...ts.map(t=>'<button data-go="'+t+'">'+t+' ↗</button>')],arr.map(k=>[label(k),...ts.map(t=>measureButton(t,k))]))+'</table></div></div>').join('');
+ h+='<div class=surface><h2>Valuation · TTM</h2>'+sheet(['Measure',...ts],['Xetra · EUR',...metrics14].map((k,i)=>[k,...ts.map(t=>marketCell(t,i-1))]))+'<small>† Trade over 2h old. Select a multiple for its inputs.</small></div>';
  $('research').innerHTML=h;for(let [i,s] of [...document.querySelectorAll('.compareGrid select')].entries())for(let opt of s.options)opt.disabled=!!opt.value&&peers.includes(opt.value)&&peers[i]!==opt.value
 }
 function hideResearch(){
@@ -435,19 +441,114 @@ function openView(name){
 }
 function renderView(){
  $('research').classList.toggle('quarter',freq==='Q');
- if(view==='research')companyPage();else if(view==='list')portfolio();else comparison();
+ if(view==='profile')profile();else if(view==='valuation')valuation();else if(view==='research')companyPage();else if(view==='list')portfolio();else comparison();
  $('stock').value=focusTicker;$('range').value=$('mode').value=freq;alignPlots()
 }
 function exportAnalysis(){
- const ts=view==='research'?[focusTicker]:view==='list'?rankings():peers.filter(Boolean);
+ const ts=['profile','valuation','research'].includes(view)?[focusTicker]:view==='list'?rankings():peers.filter(Boolean);
  let a=[['Ticker','Frequency','End','Measure','Eligible value','Unit','Status','Formula or note']];
  for(let t of ts)for(let r of series(t))for(let k of availableKeys()){
   let m=r.analysis[k],p=r.checks[k];
   a.push([t,freq,r.end,k,de(value(r,k)),divisor(k)===1?unitFor(k):k===shares?'shares':'USD',p?.state||(m.value!=null?'Calculated':'Unavailable'),p?.reason||m.why||m.formula])
  }
+ if(view==='valuation'||view==='list'||view==='compare')for(let t of ts){
+  let m=calc14(t);for(let [k,v] of [['Price EUR',m.price],...metrics14.map((n,i)=>[n,m.ratios[i]])])a.push([t,'TTM',stocks[t].Q[0].end,k,de(v),k==='Price EUR'?'EUR':k==='FCF yield'?'%':'x',manual[t]?'Manual':'Xetra',manual[t]?'':m.p?.time||''])
+ }
  download('Abiram-'+(view==='research'?focusTicker:view)+'-'+freq+'.csv','\ufeff'+a.map(row=>row.map(x=>'"'+String(x).replaceAll('"','""')+'"').join(';')).join('\r\n'))
 }
-for(let n of ['research','list','compare'])$(n+'Tab').onclick=()=>openView(n);
-openView('research')
+const stages=['','Startup','Hypergrowth','Break-even','Operating leverage','Capital return','Decline'];
+const sources=['Intangible assets','Switching costs','Network effects','Cost advantage','Efficient scale'];
+const shades=[...palette,'#e78d99','#55c3dd','#9ec878','#af90ce','#d3ac93','#7592b4'];
+const scoreName=['No evidence of a moat','Weak','Emerging','Moderate','Strong','Exceptional'];
+const metrics14=['P/E','P/FCF','FCF yield','P/S','EV/EBIT','EV/EBITDA'];
+const eur=x=>x==null?'—':fmt(x,3)+' €',bn=x=>x==null?'—':fmt(x/1e9,2)+' bn €';
+const box=(n,x,note='')=>'<div class="metric summary14"><small>'+n+'</small><strong>'+x+'</strong><small>'+note+'</small></div>';
+const sheet=(heads,lines)=>'<div class=scroll><table>'+table(heads,lines)+'</table></div>';
+function intro(t,name){
+ return '<div class=spread><div class=companyTitle><div class=monogram>'+t.slice(0,2)+'</div><div><div class=eyebrow>'+t+' &nbsp; / &nbsp; '+name+'</div><h1>'+esc(stocks[t].name)+'</h1></div></div><select id=pick aria-label="Select company" onchange="focusTicker=this.value;renderView()">'+options(t)+'</select></div>'
+}
+function mixView(c,rows,title,ring=false){
+ let total=rows.reduce((s,r)=>s+r[1],0),base=rows.reduce((s,r)=>s+Math.max(0,r[1]),0),arc=0;
+ let parts=rows.map((r,i)=>{let start=arc;arc+=Math.max(0,r[1])*100/base;return shades[i%10]+' '+start+'% '+arc+'%'}).join(',');
+ let body=sheet([title,...rows[0].slice(1).map((_,i)=>'FY '+c.FY[i].end.slice(0,4)),'YoY',...(ring?['Share']:[])],rows.map(([name,v,...vs],i)=>['<span class=key14 style="background:'+shades[i%10]+'"></span>'+esc(name),...[v,...vs].map(x=>fmt(x/1e9,3)),vs[0]>0?fmt((v/vs[0]-1)*100,1)+'%':'—',...(ring?[fmt(v*100/total,1)+'%']:[])]));
+ if(!ring)return body;
+ return '<div class=mix14><div class=ring14 style="background:conic-gradient('+parts+')"><div><small>FY revenue</small><b>$'+fmt(total/1e9,2)+' bn</b><small>'+c.FY[0].end+'</small></div></div>'+body+'</div>'+(base!==total?'<small>Ring shows positive components only. Percentages include the signed reconciliation.</small>':'')
+}
+function profile(){
+ const t=focusTicker,c=stocks[t],p=c.business;
+ let h=intro(t,'Business model');
+ h+='<p class=subhead>'+Object.entries(c.reports).map(([k,d])=>link(d.url,k+' · filed '+d.day)+' · period ended '+d.end).join(' &nbsp; / &nbsp; ')+'</p>';
+ if(!p){$('research').innerHTML=h+'<div class=surface>Business analysis pending filing review. Financial statements and available price data remain accessible.</div>';return}
+ let sum=p.scores.reduce((a,b)=>a+b),top=Math.max(...p.scores),driver=sources.filter((_,i)=>p.scores[i]===top).join(' & '),tier=sum>=18?'Wide':sum>=10?'Narrow':'None';
+ let lead=p.mix[0],margin=c.FY.slice(0,3).reverse().map(r=>figure(om,r.eligible[om])).join(' → ');
+ let stage=t==='INTC'?'Turnaround · uncertain':stages[p.stage];
+ h+='<p class=lead14>'+esc(p.what)+'</p><div class="kpi profile14">'+box(t==='ZS'?'Main sales channel':'Largest revenue source',fmt(lead[1]/c.FY[0].eligible[rev]*100,1)+'%',esc(lead[0]))+box('Economic moat · assessment',tier+' · '+sum+'/25',driver)+box('Business phase · assessment',stage,t==='INTC'?'No confident phase assignment':'Phase '+p.stage+' of 6')+'</div>';
+ h+='<div class=surface><div class=cap><h2>Revenue sources</h2><small>USD billions · 10-K</small></div>'+mixView(c,p.mix,t==='ZS'?'Sales channel':'Reported category',true)+'<p class=lead14>'+esc(p.how)+'</p>';
+ if(p.profit)h+='<details><summary>Operating profit by segment</summary>'+mixView(c,p.profit,'USD billions')+'</details>';
+ h+=p.geo?'<details><summary>Geographic revenue</summary><p>Reporting locations can reflect billing or delivery rather than end demand.</p>'+mixView(c,p.geo,'USD billions',true)+'</details>':'<small>Geographic split unavailable for reconciliation.</small>';
+ h+='</div><div class=surface><div class=cap><h2>What protects profits?</h2><span class="mov rise">'+tier+' · '+sum+' / 25</span></div><p class=subhead>Analyst judgement using your five-factor rubric. The company reports the business facts. Scores and risks are interpretations.</p>';
+ h+=sheet(['Advantage','Score','Basis in annual filing','Durability estimate','What could erode it'],p.factors.map((s,i)=>{
+  let [why,risk]=s.split(' / '),score=p.scores[i],u=c.reports['10-K'].url+'#:~:text='+encodeURIComponent(p.terms[i]);
+  return [sources[i],'<span class=bar14 style="--pct:'+score*20+'%">'+score+' / 5</span>',link(u,why+' ↗'),scoreName[score],esc(risk)]
+ }));
+ h+='<p><small>Primary advantage · '+driver+' &nbsp; / &nbsp; Wide 18–25 · Narrow 10–17 · None 0–9. No score enters the multiples.</small></p></div>';
+ h+='<div class=surface><div class=cap><h2>Business life cycle</h2><small>Feroldi framework · estimate</small></div><div class=stage14>'+stages.slice(1).map((n,i)=>'<span class="'+(p.stage===i+1&&t!=='INTC'?'selected14':'')+'">'+(i+1)+' · '+n+'</span>').join('')+'</div><p>Annual operating margin, oldest first &nbsp; '+margin+'. '+(t==='INTC'?'Losses during restructuring make a single phase misleading.':p.stage===5&&!['Cash dividends','Buybacks'].some(k=>c.extra[k])?'Current capital return figures await verification.':p.stage===5?'Capital returned over the last four quarters includes '+['Cash dividends','Buybacks'].filter(k=>c.extra[k]).map(k=>k.toLowerCase()+' of $'+figure(rev,c.extra[k][0])).join(' and ')+'.':p.stage===4?'The business earns operating profits. Future margin expansion depends on revenue outgrowing costs.':'Operating losses make sustained profitability the key test.')+'</p><small>Phase and moat assessments are held for review when either linked filing changes.</small></div>';
+ $('research').innerHTML=h
+}
+const manual={};
+const age=stamp=>(Date.now()-Date.parse(stamp.replace(/(\.\d{3})\d+Z$/,'$1Z')))/36e5;
+const localTime=stamp=>new Date(stamp.replace(/(\.\d{3})\d+Z$/,'$1Z')).toLocaleString('de-DE',{timeZone:'Europe/Berlin',dateStyle:'medium',timeStyle:'short'});
+function calc14(t){
+ const c=stocks[t],m=db.market,p=m.prices[t],fx=m.fx,a=c.ttm,b=c.Q[0].eligible,e=c.extra;
+ const stale=p&&age(p.time)>2,rt=fx&&age(fx.day)<144&&age(fx.day)>-24?fx.usd:null;
+ const price=manual[t]??(p&&age(p.time)>=0&&age(p.time)<96?p.eur:null);
+ const x=k=>e[k]?.[0],sh=x('Shares outstanding'),cap=price&&sh?price*sh:null,usd=cap&&rt?cap*rt:null;
+ const ev=usd&&b[nd]!=null&&x('Current securities')!=null?usd+b[nd]-x('Current securities'):null;
+ const div=(v,d)=>v>0&&d>0?v/d:null,da=x('D&A');
+ const ratios=[c.Q.slice(0,4).some(q=>q.values[net]?.[1]?.includes('ProfitLoss'))?null:div(usd,a[net]),div(usd,a[fcf]),usd&&a[fcf]!=null?100*a[fcf]/usd:null,div(usd,a[rev]),div(ev,a[op]),div(ev,a[op]!=null&&da!=null?a[op]+da:null)];
+ return {price,p,cap,ev:ev==null?null:ev/rt,rt,ratios,stale,sh}
+}
+function multiple(t,i){
+ let v=calc14(t).ratios[i];return v==null?'—':fmt(v,2)+(i===2?' %':'×')
+}
+function marketCell(t,i){
+ const a=calc14(t);
+ return '<button onclick="focusTicker=\''+t+'\';openView(\'valuation\')">'+(i<0?eur(a.price):multiple(t,i))+(manual[t]?' · manual':a.stale&&a.price?' †':'')+'</button>'
+}
+function setPrice(t){
+ const s=$('eurPrice').value.trim().replace(',','.'),v=Number(s);
+ if(!/^\d+(\.\d{1,6})?$/.test(s)||!(v>0&&v<1e6)){$('feedback14').textContent='Enter a positive price in EUR without thousands separators.';return}
+ manual[t]=v;renderView()
+}
+function valuation(){
+ let t=focusTicker,c=stocks[t],a=calc14(t),m=db.market,[symbol,isin]=m.listing[t],p=a.p;
+ let h=intro(t,'Valuation · EUR');
+ if(!m.files&&m.asof)h+='<p class=note>Feed unavailable during the last check. Any retained trades show their original time.</p>';
+ h+='<div class=kpi>'+box(manual[t]?'Manual scenario':'Xetra · delayed',eur(a.price),symbol+' · '+isin)+box('Market capitalization',bn(a.cap),a.sh?fmt(a.sh/1e6,3)+' m shares':'Shares unavailable')+box('Enterprise value',bn(a.ev),'Includes current securities offset')+box('ECB · USD per euro',a.rt?fmt(a.rt,5):'—',m.fx?.day||'Rate unavailable')+'</div>';
+ h+='<div class=readout><div>'+link('https://mfs.deutsche-boerse.com/DETR-posttrade','Deutsche Börse')+' · '+(p?esc(p.venue)+' · '+eur(p.eur)+' on '+localTime(p.time)+' Berlin time'+(a.stale?' · Over 2h old †':''):'No verified Xetra trade')+'<br><small>15-minute feed delay · Hourly checks on weekdays · '+(m.asof?'Last check '+localTime(m.asof)+' Berlin':'Offline snapshot')+' · '+link('https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml','ECB rate')+'</small></div></div>';
+ h+='<details '+(!a.price||manual[t]?'open':'')+'><summary>Try a manual EUR price</summary><div class=hrow><input aria-label="Price per share in EUR" inputmode=decimal id=eurPrice placeholder="EUR per share" value="'+(manual[t]||'')+'"><button onclick="setPrice(\''+t+'\')">Apply</button><button onclick="delete manual[focusTicker];renderView()">Reset</button><small id=feedback14>Only this browser tab. Watchlist and Compare will mark the scenario.</small></div></details>';
+ let base=c.ttm,e=c.extra,why=['Needs positive parent earnings','Needs positive eligible FCF','Needs eligible FCF','Needs positive revenue','Needs EV and positive operating profit','Needs EV and positive EBITDA'];
+ let formulas=['Market cap ÷ net income','Market cap ÷ FCF','FCF ÷ market cap','Market cap ÷ revenue','EV ÷ operating income','EV ÷ (operating income + D&A)'];
+ h+='<div class=surface><div class=cap><h2>Valuation multiples</h2><small>Trailing 12 months to '+c.Q[0].end+'</small></div><div class="kpi mult14">'+metrics14.map((n,i)=>box(n,multiple(t,i),a.ratios[i]!=null?formulas[i]:!a.price?'Price unavailable':!a.rt?'FX unavailable':!a.sh?'No verified share count':i>=4&&!a.ev?'Debt, cash or securities unavailable':why[i])).join('')+'</div><p class=subhead>Market cap uses the last filed outstanding shares, with one price applied across share classes. EV adds debt and deducts cash and current securities. Operating profit approximates EBIT. Noncurrent investments, minority interests and separate lease adjustments are excluded.</p><small>USD financials use one ECB rate for comparison. Prices over 96 hours old are excluded. Multiples reflect the market price. Intrinsic value remains a separate calculation.</small></div>';
+ h+=inputs14(t);$('research').innerHTML=h
+}
+function inputs14(t){
+ const c=stocks[t],ex=c.extra,b=c.Q[0].eligible;
+ const extra=extraKeys;
+ const differences=Object.entries(c.ttmCheck||{}).map(([k,d])=>'<p class=note>'+k+' · four quarters minus reported FY = '+money(d.difference)+' million USD. '+(k in c.ttm?'Within the reconciliation limit. Multiples use the four-quarter sum.':'Outside the reconciliation limit. Excluded.')+'</p>').join('');
+ const proof=(k,i)=>ex[k]?'<button onclick="extraProof(\''+t+'\','+i+')">'+(i===0?fmt(ex[k][0],0):money(ex[k][0]))+' ↗</button>':'—';
+ return '<div class=surface><div class=cap><h2>Financial inputs</h2><small>USD millions except shares</small></div><p>Trailing 12 months · '+c.Q[3].start+' to '+c.Q[0].end+'</p>'+differences+sheet(['Measure','TTM',...c.Q.slice(0,4).map(q=>q.end)],[rev,'Gross profit',op,net,ocf,capex,fcf,gm,om,nm,fm].map(k=>[k,show(k,c.ttm[k]),...c.Q.slice(0,4).map((q,i)=>'<button onclick="inspect(\''+t+'\',\'Q\','+i+','+keys.indexOf(k)+')">'+show(k,q.eligible[k])+' ↗</button>')]))+'<small>Only four consecutive eligible quarters count. Margins use the combined totals. Shares and earnings per share are never added together.</small>'+
+ sheet(['Balance or cash flow','Period','Value · evidence'],[cashBal,debt,nd].map(k=>[k,c.Q[0].end,'<button onclick="inspect(\''+t+'\',\'Q\',0,'+keys.indexOf(k)+')">'+money(b[k])+' ↗</button>']).concat(extra.map((k,i)=>[k,i<3?ex[k]?.[1][0][2]||'Latest':'TTM',proof(k,i)])))+
+ '<p><small>Each additional amount links to the filing. Missing values are excluded. Receivables, inventory and payables are individual movements. They may omit other operating working capital items.</small></p></div>'
+}
+const extraKeys=['Shares outstanding','Current securities','Noncurrent securities','D&A','Stock compensation','Pre-tax income','Income tax expense','Cash dividends','Buybacks','Operating capital increase','Receivables increase','Inventory increase','Payables increase'];
+function extraProof(t,i){
+ let k=extraKeys[i],[v,refs]=stocks[t].extra[k];
+ modal('<h2>'+t+' · '+k+'</h2><p>'+fmt(v)+' '+(i?'USD':'shares')+'</p>'+refs.map(([val,s,e,tag,u,l],j)=>'<div class=part><small>'+(s?s+' to ':'')+e+'</small><h3>'+(j===2?'− ':j?'+ ':'')+fmt(val)+'</h3>'+link(u,tag+' ↗')+'<p>'+esc(l)+'</p></div>').join('')+'<small>'+(refs.length===2?'Both share classes checked directly on the filing cover.':'Consolidated SEC Company Facts matched to the inline filing by tag, unit, period, accession and value.')+'</small>')
+}
+
+$('extq').innerHTML=sheet(['Company','Shares','Current securities','D&A','Stock compensation','TTM FCF','Xetra · Berlin time'],tickers.map(t=>[t,...extraKeys.filter((_,i)=>[0,1,3,4].includes(i)).map(k=>stocks[t].extra[k]?'<button onclick="extraProof(\''+t+'\','+extraKeys.indexOf(k)+')">Verified ↗</button>':'Unavailable'),stocks[t].ttm[fcf]!=null?'Eligible':'Excluded',db.market.prices[t]?localTime(db.market.prices[t].time):'Unavailable']));
+for(let n of ['profile','valuation','research','list','compare'])$(n+'Tab').onclick=()=>openView(n);
+openView('profile')
 
 </script></html>

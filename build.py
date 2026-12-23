@@ -7,7 +7,7 @@ from releases import capture,recover_spending
 from quality import quality,validate
 def oldrows(c):
     return {(f,r['end']):r for f in ('Q','FY') for r in c.get(f,[])}
-def live(original):
+def live(original,extras):
     out={}
     for t,name,c in csv.reader(Path('companies.csv').read_text(encoding='utf8').splitlines()):
         print('Checking',t,flush=True)
@@ -37,6 +37,12 @@ def live(original):
         q4(t,c,rr,rows,past)
         from sampling import sample
         sample(t,c,rr,rows,past)
+        from extension import supplement
+        try:
+            extras[t]=supplement(t,c,rr,data,rows)
+        except Exception as exc:
+            extras.pop(t,None)
+            print('Excluded supplementary inputs',t,type(exc).__name__)
         out[t]=dict(name=name,issuer=data['entityName'],cik=c,**rows)
     check(set(out)==set(original),'Watchlist changed. Review mappings before onboarding.')
     return out
@@ -47,11 +53,21 @@ def render(data,stamp):
     audit=universal(db)
     from analysis import enrich
     enrich(db)
-    return dict(date=stamp,stocks=db,covered=n,version='1.3',**audit)
-def publish(data,stamp,online=False):
+    return dict(date=stamp,stocks=db,covered=n,version='1.4',**audit)
+def publish(data,stamp,extras=None,online=False):
     result=render(data,stamp)
     from history import compare,previous
-    compare(result,*previous(online))
+    from extension import extend
+    extend(result['stocks'],extras or {})
+    prior,label=previous(online)
+    compare(result,prior,label)
+    markets(result,prior,online)
+
+def markets(result,prior,online):
+    from quotes.market import update,listing
+    result['market']=update(prior.get('market')) if online else dict(listing=listing,prices={},fx=None,files=0)
+    write(result)
+def write(result):
     payload=json.dumps(result,separators=(',',':'),allow_nan=False).replace('<',r'\u003c')
     doc=Path('template.html').read_text(encoding='utf8')
     check(doc.count('__DATA__')==1,'Template error')
@@ -62,6 +78,14 @@ def publish(data,stamp,online=False):
         tmp.write_text(body,encoding='utf8');os.replace(tmp,dest)
     print(result['covered'],'FCF values. Dashboard ready.')
 if __name__=='__main__':
+    if '--prices' in sys.argv:
+        from history import previous
+        result,label=previous(True)
+        check(label=='Previous Pages build' and result['version']=='1.4','No current verified build to refresh')
+        validate(result['stocks'])
+        markets(result,result,True)
+        sys.exit(0)
     original=json.load(gzip.open('inputs.json.gz'))
+    extras=json.load(gzip.open('extra.json.gz'))
     online='--live' in sys.argv
-    publish(live(original) if online else original,str(dt.date.today()) if online else '2026-12-23',online)
+    publish(live(original,extras) if online else original,str(dt.date.today()) if online else '2026-12-23',extras,online)

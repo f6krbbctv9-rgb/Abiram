@@ -38,7 +38,7 @@ def select(rows,now,prices,blocked):
         if not stamp.endswith('Z'):continue
         try:d=utc(stamp)
         except ValueError:continue
-        if not timedelta(minutes=14,seconds=55)<=now-d<timedelta(days=5):continue
+        if not timedelta(minutes=15)<=now-d<timedelta(days=5):continue
         old=prices.get(t)
         if old and utc(old['time'])==d and r['price']!=old['eur'] and stamp==old['time']:
             prices.pop(t);blocked.add(t);continue
@@ -58,17 +58,22 @@ def update(prior=None):
         # Check recent files first, then include the closing auction for thin listings.
         files=minute_files()
         berlin=ZoneInfo('Europe/Berlin')
-        candidates=[]
+        candidates=[];close=[]
         for f in files:
             minute=datetime.strptime(f[15:31],'%Y-%m-%dT%H_%M').replace(tzinfo=timezone.utc)
             local=minute.astimezone(berlin)
+            if local.hour==17 and local.minute<=39:close.append(f)
             if 8<=local.hour<22 and now-minute<timedelta(hours=2):candidates.append(f)
-            elif (local.hour,local.minute) in [(17,35),(17,36),(17,37)]:candidates.append(f)
-        for f in sorted(set(candidates[:24]+[x for x in candidates if x[28:31] in ('_35','_36','_37')]),reverse=True):
+
+        for f in sorted(set(candidates[:32]+close[:40]),reverse=True):
             try:
-                select(trades(f),now,quotes,blocked)
+                try:rows=trades(f)
+                except OSError:
+                    time.sleep(.2)
+                    rows=trades(f)
+                select(rows,now,quotes,blocked)
                 count+=1
-                if len(quotes)==len(listing) and all(utc(p['time'])>=now-timedelta(hours=1) for p in quotes.values()):break
+                if len(quotes)==len(listing) and all(utc(p['time']).strftime('%Y-%m-%dT%H_%M')>=f[15:31] for p in quotes.values()):break
             except Exception as e:print('Skipped',f,type(e).__name__)
             time.sleep(.15)
     except Exception as e:print('Feed unavailable',type(e).__name__)

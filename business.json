@@ -1,0 +1,2253 @@
+{
+ "MSFT": {
+  "reports": {
+   "10-K": "0001193125-26-323660",
+   "10-Q": "0001193125-26-436133"
+  },
+  "mix": [
+   [
+    "Server products and cloud services",
+    129425000000,
+    98435000000,
+    79828000000
+   ],
+   [
+    "Microsoft 365 Commercial products and cloud services",
+    101997000000,
+    87767000000,
+    76969000000
+   ],
+   [
+    "XBOX",
+    21790000000,
+    23455000000,
+    21503000000
+   ],
+   [
+    "LinkedIn",
+    19817000000,
+    17812000000,
+    16372000000
+   ],
+   [
+    "Windows and Devices",
+    17084000000,
+    17314000000,
+    17026000000
+   ],
+   [
+    "Search advertising",
+    15176000000,
+    13878000000,
+    12306000000
+   ],
+   [
+    "Microsoft 365 Consumer products and cloud services",
+    9175000000,
+    7404000000,
+    6648000000
+   ],
+   [
+    "Dynamics products and cloud services",
+    9006000000,
+    7827000000,
+    6831000000
+   ],
+   [
+    "Enterprise and partner services",
+    8260000000,
+    7760000000,
+    7594000000
+   ],
+   [
+    "Other",
+    109000000,
+    72000000,
+    45000000
+   ]
+  ],
+  "geo": [
+   [
+    "United States (a)",
+    170794000000,
+    144546000000,
+    124704000000
+   ],
+   [
+    "Other countries",
+    161045000000,
+    137178000000,
+    120418000000
+   ]
+  ],
+  "profit": [
+   [
+    "Productivity & Business Processes",
+    83879000000,
+    69773000000,
+    59661000000
+   ],
+   [
+    "Intelligent Cloud",
+    56972000000,
+    44589000000,
+    37813000000
+   ],
+   [
+    "More Personal Computing",
+    14386000000,
+    14166000000,
+    11959000000
+   ]
+  ],
+  "stage": 5,
+  "scores": [
+   5,
+   5,
+   4,
+   4,
+   2
+  ],
+  "what": "Microsoft sells cloud capacity, enterprise applications, Windows and gaming products.",
+  "how": "Renewals and Azure usage support recurring sales. Bundling can defend pricing, while IT cuts slow consumption.",
+  "factors": [
+   "Microsoft 365 familiarity / competing suites",
+   "Azure integrations / portable workloads",
+   "Windows developers and users / browser apps",
+   "Shared cloud infrastructure / heavy GPU spending",
+   "Global data centers / other hyperscalers"
+  ],
+  "terms": [
+   "Microsoft 365",
+   "Azure",
+   "Windows",
+   "datacenters",
+   "competition"
+  ]
+ },
+ "GOOGL": {
+  "reports": {
+   "10-K": "0001652044-26-000018",
+   "10-Q": "0001652044-26-000084"
+  },
+  "mix": [
+   [
+    "Google Search & other",
+    224532000000,
+    198084000000,
+    175033000000
+   ],
+   [
+    "Google Cloud",
+    58705000000,
+    43229000000,
+    33088000000
+   ],
+   [
+    "Google subscriptions, platforms, and devices",
+    48030000000,
+    40340000000,
+    34688000000
+   ],
+   [
+    "YouTube ads",
+    40367000000,
+    36147000000,
+    31510000000
+   ],
+   [
+    "Google Network",
+    29792000000,
+    30359000000,
+    31312000000
+   ],
+   [
+    "Other Bets",
+    1537000000,
+    1648000000,
+    1527000000
+   ],
+   [
+    "Hedging gains (losses)",
+    -127000000,
+    211000000,
+    236000000
+   ]
+  ],
+  "geo": [
+   [
+    "United States",
+    194229000000,
+    170447000000,
+    146286000000
+   ],
+   [
+    "EMEA",
+    117152000000,
+    102127000000,
+    91038000000
+   ],
+   [
+    "APAC",
+    67680000000,
+    56815000000,
+    51514000000
+   ],
+   [
+    "Other Americas",
+    23902000000,
+    20418000000,
+    18320000000
+   ],
+   [
+    "Hedging gains (losses)",
+    -127000000,
+    211000000,
+    236000000
+   ]
+  ],
+  "profit": [
+   [
+    "Google Services",
+    139404000000,
+    121263000000,
+    95858000000
+   ],
+   [
+    "Google Cloud",
+    13910000000,
+    6112000000,
+    1716000000
+   ],
+   [
+    "Other Bets",
+    -7515000000,
+    -4444000000,
+    -4095000000
+   ],
+   [
+    "Alphabet-level activities",
+    -16760000000,
+    -10541000000,
+    -9186000000
+   ]
+  ],
+  "stage": 5,
+  "scores": [
+   5,
+   3,
+   4,
+   4,
+   2
+  ],
+  "what": "Alphabet earns advertising revenue from Search and YouTube, alongside cloud services and subscriptions.",
+  "how": "Advertisers bid repeatedly. Better targeting may lift bids, but weak demand can cut budgets quickly.",
+  "factors": [
+   "Search brand and technology / AI substitutes",
+   "Cloud integrations / customers using several providers",
+   "YouTube creators and viewers / multi-platform posting",
+   "Search infrastructure / AI inference cost",
+   "Compute capacity / well-funded rivals"
+  ],
+  "terms": [
+   "Google Search",
+   "Google Cloud",
+   "YouTube",
+   "infrastructure",
+   "competition"
+  ]
+ },
+ "AMZN": {
+  "reports": {
+   "10-K": "0001018724-26-000004",
+   "10-Q": "0001018724-26-000040"
+  },
+  "mix": [
+   [
+    "Online stores",
+    269287000000,
+    247029000000,
+    231872000000
+   ],
+   [
+    "Third-party seller services",
+    172162000000,
+    156146000000,
+    140053000000
+   ],
+   [
+    "AWS",
+    128725000000,
+    107556000000,
+    90757000000
+   ],
+   [
+    "Advertising services",
+    68635000000,
+    56214000000,
+    46906000000
+   ],
+   [
+    "Subscription services",
+    49619000000,
+    44374000000,
+    40209000000
+   ],
+   [
+    "Physical stores",
+    22561000000,
+    21215000000,
+    20030000000
+   ],
+   [
+    "Other",
+    5935000000,
+    5425000000,
+    4958000000
+   ]
+  ],
+  "geo": [
+   [
+    "United States",
+    489657000000,
+    438015000000,
+    395637000000
+   ],
+   [
+    "Rest of world",
+    107467000000,
+    93832000000,
+    81967000000
+   ],
+   [
+    "Germany",
+    45900000000,
+    40856000000,
+    37588000000
+   ],
+   [
+    "United Kingdom",
+    43212000000,
+    37855000000,
+    33591000000
+   ],
+   [
+    "Japan",
+    30688000000,
+    27401000000,
+    26002000000
+   ]
+  ],
+  "profit": [
+   [
+    "AWS",
+    45606000000,
+    39834000000,
+    24631000000
+   ],
+   [
+    "North America",
+    29619000000,
+    24967000000,
+    14877000000
+   ],
+   [
+    "International",
+    4750000000,
+    3792000000,
+    -2656000000
+   ]
+  ],
+  "stage": 4,
+  "scores": [
+   4,
+   4,
+   5,
+   4,
+   2
+  ],
+  "what": "Amazon sells goods, charges marketplace sellers, delivers cloud computing and sells advertising.",
+  "how": "Prime renewals and AWS usage complement retail orders. Fast delivery helps conversion, but consumers can trade down.",
+  "factors": [
+   "Prime trust / discount retailers",
+   "AWS services and stored data / open tools",
+   "Sellers attract shoppers / merchants list elsewhere",
+   "Fulfillment density / excess facilities",
+   "Regional distribution / existing chains"
+  ],
+  "terms": [
+   "Prime",
+   "AWS",
+   "third-party sellers",
+   "fulfillment",
+   "Competition"
+  ]
+ },
+ "NVDA": {
+  "reports": {
+   "10-K": "0001045810-26-000021",
+   "10-Q": "0001045810-26-000101"
+  },
+  "mix": [
+   [
+    "Data Center",
+    193737000000,
+    115186000000,
+    47525000000
+   ],
+   [
+    "Gaming",
+    16042000000,
+    11350000000,
+    10447000000
+   ],
+   [
+    "Professional Visualization",
+    3191000000,
+    1878000000,
+    1553000000
+   ],
+   [
+    "Automotive",
+    2349000000,
+    1694000000,
+    1091000000
+   ],
+   [
+    "OEM and Other",
+    619000000,
+    389000000,
+    306000000
+   ]
+  ],
+  "geo": [
+   [
+    "United States",
+    149617000000,
+    77482000000,
+    31533000000
+   ],
+   [
+    "Taiwan",
+    42345000000,
+    23600000000,
+    14912000000
+   ],
+   [
+    "China (including Hong Kong)",
+    19677000000,
+    25048000000,
+    12330000000
+   ],
+   [
+    "Other",
+    4299000000,
+    4367000000,
+    2147000000
+   ]
+  ],
+  "stage": 5,
+  "scores": [
+   5,
+   5,
+   4,
+   3,
+   2
+  ],
+  "what": "NVIDIA designs accelerated computing platforms, networking products and gaming GPUs.",
+  "how": "Large system orders follow investment cycles. Performance supports premium pricing until alternative chips catch up.",
+  "factors": [
+   "GPU architecture / custom accelerators",
+   "CUDA code and training / portability tools",
+   "Developer libraries and users / rival ecosystems",
+   "Shared platform R&D / external foundry prices",
+   "Large design budgets / hyperscaler entry"
+  ],
+  "terms": [
+   "GPU",
+   "CUDA",
+   "developers",
+   "manufacturing",
+   "competition"
+  ]
+ },
+ "AVGO": {
+  "reports": {
+   "10-K": "0001730168-26-000094",
+   "10-Q": "0001730168-26-000080"
+  },
+  "mix": [
+   [
+    "Semiconductor solutions",
+    74897000000,
+    36858000000,
+    30096000000
+   ],
+   [
+    "Infrastructure software",
+    31634000000,
+    27029000000,
+    21478000000
+   ]
+  ],
+  "stage": 5,
+  "scores": [
+   5,
+   4,
+   1,
+   3,
+   3
+  ],
+  "what": "Broadcom supplies networking and custom silicon plus enterprise infrastructure software.",
+  "how": "Design wins and software renewals repeat. Critical workloads support pricing, but large customers can redesign or consolidate.",
+  "factors": [
+   "Networking IP / competing designs",
+   "VMware deployments / migration projects",
+   "Partner tools / limited direct user benefit",
+   "Shared engineering / bespoke chip costs",
+   "Specialist silicon markets / in-house designs"
+  ],
+  "terms": [
+   "networking",
+   "VMware",
+   "partners",
+   "research and development",
+   "competition"
+  ]
+ },
+ "META": {
+  "reports": {
+   "10-K": "0001628280-26-003942",
+   "10-Q": "0001628280-26-066773"
+  },
+  "mix": [
+   [
+    "Advertising",
+    196175000000,
+    160633000000,
+    131948000000
+   ],
+   [
+    "Other revenue",
+    2584000000,
+    1722000000,
+    1058000000
+   ],
+   [
+    "Reality Labs",
+    2207000000,
+    2146000000,
+    1896000000
+   ]
+  ],
+  "geo": [
+   [
+    "United States and Canada",
+    78866000000,
+    63207000000,
+    52888000000
+   ],
+   [
+    "Asia-Pacific",
+    53817000000,
+    45009000000,
+    36154000000
+   ],
+   [
+    "Europe",
+    46569000000,
+    38361000000,
+    31210000000
+   ],
+   [
+    "Rest of World",
+    21714000000,
+    17924000000,
+    14650000000
+   ]
+  ],
+  "profit": [
+   [
+    "Family of Apps",
+    102469000000,
+    87109000000,
+    62871000000
+   ],
+   [
+    "Reality Labs",
+    -19193000000,
+    -17729000000,
+    -16120000000
+   ]
+  ],
+  "stage": 5,
+  "scores": [
+   5,
+   2,
+   5,
+   4,
+   2
+  ],
+  "what": "Meta sells ads across its family of apps and develops virtual and augmented reality devices.",
+  "how": "Advertisers buy repeatedly through auctions. Better conversion can raise bids, while a recession can depress ad demand.",
+  "factors": [
+   "Instagram and Facebook brands / changing tastes",
+   "Campaign tools and histories / easy budget shifts",
+   "Friends, creators and audiences / competing feeds",
+   "Ad delivery across apps / AI infrastructure bills",
+   "Global reach / niche platforms can enter"
+  ],
+  "terms": [
+   "Instagram",
+   "advertisers",
+   "people",
+   "infrastructure",
+   "competition"
+  ]
+ },
+ "AAPL": {
+  "reports": {
+   "10-K": "0000320193-26-000026",
+   "10-Q": "0000320193-26-000020"
+  },
+  "mix": [
+   [
+    "iPhone",
+    254098000000,
+    209586000000,
+    201183000000
+   ],
+   [
+    "Services",
+    123301000000,
+    109158000000,
+    96169000000
+   ],
+   [
+    "Mac",
+    37929000000,
+    33708000000,
+    29984000000
+   ],
+   [
+    "Wearables, Home and Accessories",
+    35577000000,
+    35686000000,
+    37005000000
+   ],
+   [
+    "iPad",
+    27929000000,
+    28023000000,
+    26694000000
+   ]
+  ],
+  "geo": [
+   [
+    "Other countries",
+    228710000000,
+    199994000000,
+    181887000000
+   ],
+   [
+    "U.S.",
+    167746000000,
+    151790000000,
+    142196000000
+   ],
+   [
+    "China",
+    82378000000,
+    64377000000,
+    66952000000
+   ]
+  ],
+  "stage": 5,
+  "scores": [
+   5,
+   5,
+   4,
+   3,
+   2
+  ],
+  "what": "Apple sells devices and earns service revenue from its installed base.",
+  "how": "Device replacements are periodic. Subscriptions renew. Integration supports premium prices, but upgrades can wait.",
+  "factors": [
+   "Apple brand and designs / rival innovation",
+   "Linked devices and services / interoperability rules",
+   "App Store developers and users / alternative distribution",
+   "Component purchasing / supply constraints",
+   "Device ecosystem / competing mobile platforms"
+  ],
+  "terms": [
+   "brand",
+   "ecosystem",
+   "App Store",
+   "suppliers",
+   "competition"
+  ]
+ },
+ "AMD": {
+  "reports": {
+   "10-K": "0000002488-26-000018",
+   "10-Q": "0000002488-26-000191"
+  },
+  "mix": [
+   [
+    "Data Center",
+    16635000000,
+    12579000000,
+    6496000000
+   ],
+   [
+    "Client",
+    10640000000,
+    7054000000,
+    4651000000
+   ],
+   [
+    "Gaming",
+    3910000000,
+    2595000000,
+    6212000000
+   ],
+   [
+    "Embedded",
+    3454000000,
+    3557000000,
+    5321000000
+   ]
+  ],
+  "geo": [
+   [
+    "United States",
+    11363000000,
+    8693000000,
+    7837000000
+   ],
+   [
+    "China (including Hong Kong)",
+    7751000000,
+    6231000000,
+    3417000000
+   ],
+   [
+    "Other regions",
+    6055000000,
+    3946000000,
+    7354000000
+   ],
+   [
+    "Taiwan",
+    5186000000,
+    3301000000,
+    1841000000
+   ],
+   [
+    "Singapore",
+    4284000000,
+    3614000000,
+    2231000000
+   ]
+  ],
+  "profit": [
+   [
+    "Data Center",
+    3603000000,
+    3482000000,
+    1267000000
+   ],
+   [
+    "Client and Gaming",
+    2855000000,
+    1187000000,
+    925000000
+   ],
+   [
+    "Embedded",
+    1243000000,
+    1421000000,
+    2628000000
+   ],
+   [
+    "All Other",
+    -4007000000,
+    -4190000000,
+    -4419000000
+   ]
+  ],
+  "stage": 4,
+  "scores": [
+   4,
+   3,
+   2,
+   2,
+   2
+  ],
+  "what": "AMD designs processors and graphics chips for servers, PCs, games and embedded systems.",
+  "how": "Design wins drive repeat orders. Performance affects pricing and weak PC demand can trigger inventory cuts.",
+  "factors": [
+   "Processor designs / fast product cycles",
+   "Validated platforms / compatible alternatives",
+   "Software support / larger competing platforms",
+   "Shared architectures / foundry dependence",
+   "Complex chip development / custom designs"
+  ],
+  "terms": [
+   "processors",
+   "customers",
+   "software",
+   "manufacturing",
+   "Competition"
+  ]
+ },
+ "MRVL": {
+  "reports": {
+   "10-K": "0001835632-26-000011",
+   "10-Q": "0001835632-26-000034"
+  },
+  "mix": [
+   [
+    "Data center",
+    6100300000,
+    4164200000,
+    2216700000
+   ],
+   [
+    "Communications and other",
+    2094300000,
+    1603100000,
+    3291000000
+   ]
+  ],
+  "geo": [
+   [
+    "China",
+    2969900000,
+    2507600000,
+    2371000000
+   ],
+   [
+    "Other",
+    2393300000,
+    1742100000,
+    2179200000
+   ],
+   [
+    "Taiwan",
+    1657300000,
+    560700000,
+    161900000
+   ],
+   [
+    "United States",
+    1174100000,
+    956900000,
+    795600000
+   ]
+  ],
+  "stage": 4,
+  "scores": [
+   4,
+   4,
+   0,
+   2,
+   2
+  ],
+  "what": "Marvell supplies custom chips and connectivity for data centers and communications systems.",
+  "how": "Orders follow customer deployments. Custom engineering can protect prices until a redesign or capex pause.",
+  "factors": [
+   "Connectivity IP / new standards",
+   "Custom silicon qualification / next design cycle",
+   "Bilateral design wins / no clear user loop",
+   "Reuse of chip designs / low-volume contracts",
+   "Specialist engineering / customers can insource"
+  ],
+  "terms": [
+   "intellectual property",
+   "custom",
+   "customers",
+   "development",
+   "competition"
+  ]
+ },
+ "MU": {
+  "reports": {
+   "10-K": "0000723125-26-000023",
+   "10-Q": "0000723125-26-000044"
+  },
+  "mix": [
+   [
+    "Cloud memory",
+    43085000000,
+    13524000000,
+    3792000000
+   ],
+   [
+    "Core data center",
+    37592000000,
+    7229000000,
+    4984000000
+   ],
+   [
+    "Mobile & client",
+    36601000000,
+    11859000000,
+    11667000000
+   ],
+   [
+    "Automotive & embedded",
+    15886000000,
+    4753000000,
+    4631000000
+   ],
+   [
+    "Other",
+    24000000,
+    13000000,
+    37000000
+   ]
+  ],
+  "geo": [
+   [
+    "U.S.",
+    91323000000,
+    24113000000,
+    13168000000
+   ],
+   [
+    "Taiwan",
+    16950000000,
+    5672000000,
+    4708000000
+   ],
+   [
+    "Mainland China (excluding Hong Kong)",
+    8338000000,
+    2639000000,
+    3045000000
+   ],
+   [
+    "Hong Kong",
+    6289000000,
+    1138000000,
+    1071000000
+   ],
+   [
+    "Other Asia Pacific",
+    5777000000,
+    1913000000,
+    1330000000
+   ],
+   [
+    "Japan",
+    2066000000,
+    895000000,
+    840000000
+   ],
+   [
+    "Europe",
+    1716000000,
+    625000000,
+    818000000
+   ],
+   [
+    "Other",
+    729000000,
+    383000000,
+    131000000
+   ]
+  ],
+  "stage": 5,
+  "scores": [
+   3,
+   3,
+   0,
+   4,
+   3
+  ],
+  "what": "Micron manufactures DRAM, NAND and other memory products for cloud, mobile and industrial uses.",
+  "how": "Buyers reorder memory, but supply swings move prices. Excess inventory can compress margins rapidly.",
+  "factors": [
+   "Memory process know-how / technology transitions",
+   "Product qualification / standardized alternatives",
+   "Component shipments / no user loop",
+   "Fab scale and yields / underutilization",
+   "Capital-intensive fabs / subsidized capacity"
+  ],
+  "terms": [
+   "DRAM",
+   "qualification",
+   "customers",
+   "manufacturing",
+   "competition"
+  ]
+ },
+ "QCOM": {
+  "reports": {
+   "10-K": "0000804328-26-000128",
+   "10-Q": "0000804328-26-000086"
+  },
+  "mix": [
+   [
+    "Equipment and services",
+    36895000000,
+    37869000000,
+    32791000000
+   ],
+   [
+    "Licensing",
+    6225000000,
+    6415000000,
+    6171000000
+   ]
+  ],
+  "geo": [
+   [
+    "China (including Hong Kong)",
+    18079000000,
+    20340000000,
+    17826000000
+   ],
+   [
+    "United States",
+    10792000000,
+    10515000000,
+    9686000000
+   ],
+   [
+    "South Korea",
+    9467000000,
+    9542000000,
+    7995000000
+   ],
+   [
+    "Other foreign",
+    4782000000,
+    3887000000,
+    3455000000
+   ]
+  ],
+  "stage": 5,
+  "scores": [
+   5,
+   4,
+   1,
+   3,
+   2
+  ],
+  "what": "Qualcomm sells chips for handsets, cars and connected devices and licenses wireless patents.",
+  "how": "Device shipments drive sales and royalties. Licensing terms support revenue, but handset downturns and disputes matter.",
+  "factors": [
+   "Wireless patents / legal challenges",
+   "Modem integration / in-house designs",
+   "Standards adoption / rivals share standards",
+   "Reusable chip platforms / foundry charges",
+   "Modem complexity / new entrants"
+  ],
+  "terms": [
+   "patents",
+   "modem",
+   "standards",
+   "manufacturing",
+   "competition"
+  ]
+ },
+ "TXN": {
+  "reports": {
+   "10-K": "0000097476-26-000059",
+   "10-Q": "0000097476-26-000169"
+  },
+  "geo": [
+   [
+    "United States",
+    6763000000,
+    5957000000,
+    5814000000
+   ],
+   [
+    "China",
+    3781000000,
+    3012000000,
+    3293000000
+   ],
+   [
+    "Europe, Middle East and Africa (a)",
+    3747000000,
+    3519000000,
+    4642000000
+   ],
+   [
+    "Rest of Asia",
+    1887000000,
+    1681000000,
+    1721000000
+   ],
+   [
+    "Japan",
+    1173000000,
+    1212000000,
+    1782000000
+   ],
+   [
+    "Rest of world",
+    331000000,
+    260000000,
+    267000000
+   ]
+  ],
+  "mix": [
+   [
+    "Analog",
+    14006000000,
+    12161000000,
+    13040000000
+   ],
+   [
+    "Embedded processing",
+    2697000000,
+    2533000000,
+    3368000000
+   ],
+   [
+    "Other",
+    979000000,
+    947000000,
+    1111000000
+   ]
+  ],
+  "profit": [
+   [
+    "Analog",
+    5412000000,
+    4608000000,
+    5821000000
+   ],
+   [
+    "Other",
+    307000000,
+    505000000,
+    502000000
+   ],
+   [
+    "Embedded processing",
+    304000000,
+    352000000,
+    1008000000
+   ]
+  ],
+  "stage": 5,
+  "scores": [
+   4,
+   4,
+   0,
+   4,
+   3
+  ],
+  "what": "Texas Instruments manufactures analog and embedded chips for industrial and other equipment.",
+  "how": "Qualified parts can sell over many years. Redesign costs support pricing, but factory utilization falls in downturns.",
+  "factors": [
+   "Analog design expertise / substitutes",
+   "Long equipment designs / pin-compatible parts",
+   "Catalog sales / no direct user loop",
+   "Large wafer fabrication / idle capacity",
+   "Small product niches / broad competitors"
+  ],
+  "terms": [
+   "Analog",
+   "design",
+   "customers",
+   "300mm",
+   "competition"
+  ]
+ },
+ "INTC": {
+  "reports": {
+   "10-K": "0000050863-26-000011",
+   "10-Q": "0000050863-26-000191"
+  },
+  "geo": [
+   [
+    "United States",
+    15757000000,
+    12994000000,
+    13958000000
+   ],
+   [
+    "China",
+    12694000000,
+    15532000000,
+    14854000000
+   ],
+   [
+    "Singapore",
+    9535000000,
+    10187000000,
+    8602000000
+   ],
+   [
+    "Taiwan",
+    7672000000,
+    7804000000,
+    6867000000
+   ],
+   [
+    "Other regions",
+    7195000000,
+    6584000000,
+    9947000000
+   ]
+  ],
+  "mix": [
+   [
+    "Client computing",
+    32228000000,
+    33346000000,
+    32305000000
+   ],
+   [
+    "Intel Foundry",
+    17826000000,
+    17317000000,
+    18504000000
+   ],
+   [
+    "Data center & AI",
+    16919000000,
+    16125000000,
+    15980000000
+   ],
+   [
+    "Other",
+    3563000000,
+    3601000000,
+    5463000000
+   ],
+   [
+    "Corporate",
+    0,
+    0,
+    0
+   ],
+   [
+    "Intersegment eliminations",
+    -17683000000,
+    -17288000000,
+    -18024000000
+   ]
+  ],
+  "profit": [
+   [
+    "Client computing",
+    9317000000,
+    11594000000,
+    10128000000
+   ],
+   [
+    "Data center & AI",
+    3422000000,
+    1414000000,
+    945000000
+   ],
+   [
+    "Intersegment eliminations",
+    619000000,
+    -161000000,
+    -205000000
+   ],
+   [
+    "Other",
+    264000000,
+    -57000000,
+    1507000000
+   ],
+   [
+    "Corporate",
+    -5518000000,
+    -11177000000,
+    -5199000000
+   ],
+   [
+    "Intel Foundry",
+    -10318000000,
+    -13291000000,
+    -7083000000
+   ]
+  ],
+  "stage": 3,
+  "scores": [
+   4,
+   3,
+   1,
+   2,
+   2
+  ],
+  "what": "Intel develops PC and server processors and operates semiconductor foundries.",
+  "how": "Purchases track PC and server refreshes. Competition limits pricing and idle plants weigh on downturn results.",
+  "factors": [
+   "Processor architecture / rival designs",
+   "Existing PC software / alternative architectures",
+   "Application ecosystem / cross-platform tools",
+   "Owned fabs / low utilization",
+   "Fab investment / competing foundries"
+  ],
+  "terms": [
+   "processors",
+   "software",
+   "ecosystem",
+   "manufacturing",
+   "competition"
+  ]
+ },
+ "AMAT": {
+  "reports": {
+   "10-K": "0001628280-26-078645",
+   "10-Q": "0001628280-26-058235"
+  },
+  "geo": [
+   [
+    "China",
+    9330000000,
+    8529000000,
+    10117000000
+   ],
+   [
+    "Taiwan",
+    8818000000,
+    6857000000,
+    4010000000
+   ],
+   [
+    "Korea",
+    6362000000,
+    5608000000,
+    4493000000
+   ],
+   [
+    "United States",
+    4284000000,
+    3063000000,
+    3818000000
+   ],
+   [
+    "Japan",
+    2606000000,
+    2273000000,
+    2154000000
+   ],
+   [
+    "Europe",
+    1571000000,
+    962000000,
+    1443000000
+   ],
+   [
+    "Southeast Asia",
+    1475000000,
+    1076000000,
+    1141000000
+   ]
+  ],
+  "mix": [
+   [
+    "Semiconductor Systems",
+    26142000000,
+    21441000000,
+    21014000000
+   ],
+   [
+    "Applied Global Services",
+    6901000000,
+    5742000000,
+    5122000000
+   ],
+   [
+    "Other",
+    1403000000,
+    1185000000,
+    1040000000
+   ]
+  ],
+  "stage": 5,
+  "scores": [
+   4,
+   4,
+   0,
+   3,
+   4
+  ],
+  "what": "Applied Materials sells semiconductor manufacturing equipment and services installed tools.",
+  "how": "Fab projects are cyclical. Process performance helps pricing and servicing offers repeat business when orders slow.",
+  "factors": [
+   "Process technology / alternative methods",
+   "Qualified tools / new production nodes",
+   "Tool sales / no user network",
+   "Shared service infrastructure / field costs",
+   "Specialist process tools / rival investment"
+  ],
+  "terms": [
+   "technology",
+   "customers",
+   "equipment",
+   "Service",
+   "competition"
+  ]
+ },
+ "LRCX": {
+  "reports": {
+   "10-K": "0000707549-26-000037",
+   "10-Q": "0000707549-26-000054"
+  },
+  "mix": [
+   [
+    "Systems Revenue",
+    14885488000,
+    11491280000,
+    8921643000
+   ],
+   [
+    "Customer support-related revenue and other",
+    8347202000,
+    6944311000,
+    5983743000
+   ]
+  ],
+  "geo": [
+   [
+    "China",
+    7859811000,
+    6205062000,
+    6293990000
+   ],
+   [
+    "Taiwan",
+    5222915000,
+    3445220000,
+    1671815000
+   ],
+   [
+    "Korea",
+    4505327000,
+    4127766000,
+    2874015000
+   ],
+   [
+    "Japan",
+    2171088000,
+    1880882000,
+    1460429000
+   ],
+   [
+    "United States",
+    1528912000,
+    1376857000,
+    1104087000
+   ],
+   [
+    "Southeast Asia",
+    1245931000,
+    837242000,
+    794054000
+   ],
+   [
+    "Europe",
+    698706000,
+    562562000,
+    706996000
+   ]
+  ],
+  "stage": 5,
+  "scores": [
+   4,
+   5,
+   0,
+   3,
+   4
+  ],
+  "what": "Lam supplies wafer fabrication systems and supports installed chipmaking equipment.",
+  "how": "Etch and deposition wins support repeat service and pricing. Fab spending pauses can delay shipments.",
+  "factors": [
+   "Etch technology / process shifts",
+   "Fab recipes and qualification / new nodes",
+   "Equipment customers / no user feedback loop",
+   "Installed service base / support expense",
+   "Specialized tools / rival equipment makers"
+  ],
+  "terms": [
+   "etch",
+   "customers",
+   "systems",
+   "installed base",
+   "competition"
+  ]
+ },
+ "KLAC": {
+  "reports": {
+   "10-K": "0000319201-26-000027",
+   "10-Q": "0000319201-26-000034"
+  },
+  "mix": [
+   [
+    "Wafer Inspection",
+    6630813000,
+    6198815000,
+    4333296000
+   ],
+   [
+    "Services",
+    3125939000,
+    2683308000,
+    2329568000
+   ],
+   [
+    "Patterning",
+    2706763000,
+    2196347000,
+    2054442000
+   ],
+   [
+    "Specialty Semiconductor Process",
+    502519000,
+    517201000,
+    470565000
+   ],
+   [
+    "PCB and Component Inspection",
+    460320000,
+    355891000,
+    291161000
+   ],
+   [
+    "Other",
+    153122000,
+    204600000,
+    333215000
+   ]
+  ],
+  "geo": [
+   [
+    "China",
+    4048358000,
+    4042567000,
+    4196727000
+   ],
+   [
+    "Taiwan",
+    3643742000,
+    3205392000,
+    1738065000
+   ],
+   [
+    "Korea",
+    1833836000,
+    1452826000,
+    906924000
+   ],
+   [
+    "North America",
+    1757337000,
+    1362311000,
+    1070791000
+   ],
+   [
+    "Japan",
+    915111000,
+    1133002000,
+    963203000
+   ],
+   [
+    "Europe and Israel",
+    726693000,
+    574197000,
+    540263000
+   ],
+   [
+    "Rest of Asia",
+    654399000,
+    385867000,
+    396274000
+   ]
+  ],
+  "stage": 5,
+  "scores": [
+   5,
+   5,
+   0,
+   3,
+   4
+  ],
+  "what": "KLA supplies inspection, measurement and process control systems to electronics manufacturers.",
+  "how": "Yield improvements can justify premium tools. Service repeats, but fabs can defer equipment purchases.",
+  "factors": [
+   "Inspection technology / alternative methods",
+   "Integrated control processes / requalification",
+   "Tool deployments / no direct network",
+   "Service footprint / development costs",
+   "Specialized inspection / new competition"
+  ],
+  "terms": [
+   "Inspection",
+   "process control",
+   "customers",
+   "service",
+   "competition"
+  ]
+ },
+ "ADI": {
+  "reports": {
+   "10-K": "0000006281-26-000089",
+   "10-Q": "0000006281-26-000073"
+  },
+  "mix": [
+   [
+    "Industrial",
+    7453059000,
+    4929618000,
+    4299640000
+   ],
+   [
+    "Automotive",
+    3724729000,
+    3315710000,
+    2857099000
+   ],
+   [
+    "Communications",
+    2374003000,
+    1361587000,
+    1067351000
+   ],
+   [
+    "Consumer",
+    1627256000,
+    1412792000,
+    1203067000
+   ]
+  ],
+  "geo": [
+   [
+    "United States",
+    4408975000,
+    3238145000,
+    2840426000
+   ],
+   [
+    "China",
+    4017469000,
+    2858286000,
+    2128840000
+   ],
+   [
+    "Europe",
+    3201421000,
+    2285598000,
+    2109529000
+   ],
+   [
+    "Rest of Asia",
+    2030048000,
+    1485292000,
+    1200413000
+   ],
+   [
+    "Japan",
+    1234361000,
+    989916000,
+    1085631000
+   ],
+   [
+    "Rest of North and South America",
+    286773000,
+    162470000,
+    62318000
+   ]
+  ],
+  "stage": 5,
+  "scores": [
+   4,
+   4,
+   0,
+   3,
+   3
+  ],
+  "what": "Analog Devices sells signal processing, conversion and power products into industrial and other systems.",
+  "how": "Design-ins can last for years. Precision supports prices, while industrial inventory corrections reduce orders.",
+  "factors": [
+   "Precision design IP / competing products",
+   "Validated circuits / board redesign",
+   "Component demand / no direct network",
+   "Broad catalog / manufacturing costs",
+   "Specialized analog niches / alternative vendors"
+  ],
+  "terms": [
+   "Analog",
+   "design",
+   "customers",
+   "manufacturing",
+   "competition"
+  ]
+ },
+ "ORCL": {
+  "reports": {
+   "10-K": "0001193125-26-277521",
+   "10-Q": "0001193125-26-497485"
+  },
+  "mix": [
+   [
+    "Cloud",
+    33989000000,
+    24506000000,
+    19774000000
+   ],
+   [
+    "Software",
+    24541000000,
+    24724000000,
+    24690000000
+   ],
+   [
+    "Services",
+    5743000000,
+    5233000000,
+    5431000000
+   ],
+   [
+    "Hardware",
+    3084000000,
+    2936000000,
+    3066000000
+   ]
+  ],
+  "geo": [
+   [
+    "Americas",
+    44478000000,
+    36339000000,
+    33122000000
+   ],
+   [
+    "EMEA",
+    15297000000,
+    14025000000,
+    13030000000
+   ],
+   [
+    "Asia Pacific",
+    7582000000,
+    7035000000,
+    6809000000
+   ]
+  ],
+  "stage": 5,
+  "scores": [
+   4,
+   5,
+   1,
+   3,
+   2
+  ],
+  "what": "Oracle sells database and application software, cloud infrastructure, support and hardware.",
+  "how": "Support renewals and usage repeat. Migration cost helps pricing, but customers can defer deployments.",
+  "factors": [
+   "Database software / open alternatives",
+   "Mission-critical applications / cloud migrations",
+   "Developer community / portable software",
+   "Shared infrastructure / new capacity costs",
+   "Enterprise databases / competing clouds"
+  ],
+  "terms": [
+   "Database",
+   "applications",
+   "developers",
+   "infrastructure",
+   "competition"
+  ]
+ },
+ "CRM": {
+  "reports": {
+   "10-K": "0001108524-26-000060",
+   "10-Q": "0001108524-26-000260"
+  },
+  "mix": [
+   [
+    "Subscription and support",
+    39388000000,
+    35679000000,
+    32537000000
+   ],
+   [
+    "Professional services and other",
+    2137000000,
+    2216000000,
+    2320000000
+   ]
+  ],
+  "geo": [
+   [
+    "Americas",
+    27193000000,
+    25143000000
+   ],
+   [
+    "Europe",
+    10017000000,
+    8891000000
+   ],
+   [
+    "Asia Pacific",
+    4315000000,
+    3861000000
+   ]
+  ],
+  "stage": 5,
+  "scores": [
+   4,
+   5,
+   3,
+   2,
+   2
+  ],
+  "what": "Salesforce provides cloud software for sales, customer service, marketing and analytics.",
+  "how": "Subscriptions renew. Integrated workflows can support expansion, while weaker hiring reduces demand for new seats.",
+  "factors": [
+   "CRM reputation / bundled rivals",
+   "Customer data and workflows / migration tools",
+   "Implementation partners / competing ecosystems",
+   "Shared software delivery / sales costs",
+   "CRM platforms / multiple viable suppliers"
+  ],
+  "terms": [
+   "Sales",
+   "customer data",
+   "partners",
+   "cloud",
+   "competition"
+  ]
+ },
+ "ADBE": {
+  "reports": {
+   "10-K": "0000796343-26-000003",
+   "10-Q": "0000796343-26-000156"
+  },
+  "mix": [
+   [
+    "Digital Media",
+    17649000000,
+    15864000000,
+    14216000000
+   ],
+   [
+    "Digital Experience",
+    5864000000,
+    5366000000,
+    4893000000
+   ],
+   [
+    "Publishing and Advertising",
+    256000000,
+    275000000,
+    300000000
+   ]
+  ],
+  "geo": [
+   [
+    "Americas",
+    14120000000,
+    12891000000,
+    11654000000
+   ],
+   [
+    "EMEA",
+    6289000000,
+    5554000000,
+    4881000000
+   ],
+   [
+    "APAC",
+    3360000000,
+    3060000000,
+    2874000000
+   ]
+  ],
+  "stage": 5,
+  "scores": [
+   5,
+   5,
+   2,
+   3,
+   2
+  ],
+  "what": "Adobe sells creative applications, document tools and digital marketing software.",
+  "how": "Subscriptions recur. Established workflows help pricing, but inexpensive AI tools can attract budget-conscious users.",
+  "factors": [
+   "Creative applications and formats / generative tools",
+   "Trained teams and files / import compatibility",
+   "Shared documents / open formats",
+   "Reusable software / inference costs",
+   "Creative suites / niche alternatives"
+  ],
+  "terms": [
+   "Creative Cloud",
+   "Photoshop",
+   "PDF",
+   "software",
+   "competition"
+  ]
+ },
+ "NOW": {
+  "reports": {
+   "10-K": "0001373715-26-000007",
+   "10-Q": "0001373715-26-000096"
+  },
+  "mix": [
+   [
+    "Subscription",
+    12883000000,
+    10646000000,
+    8680000000
+   ],
+   [
+    "Professional services and other",
+    395000000,
+    338000000,
+    291000000
+   ]
+  ],
+  "geo": [
+   [
+    "North America",
+    8348000000,
+    6909000000,
+    5702000000
+   ],
+   [
+    "EMEA",
+    3402000000,
+    2834000000,
+    2298000000
+   ],
+   [
+    "Asia Pacific and other",
+    1528000000,
+    1241000000,
+    971000000
+   ]
+  ],
+  "stage": 4,
+  "scores": [
+   4,
+   5,
+   2,
+   2,
+   2
+  ],
+  "what": "ServiceNow sells subscriptions that automate IT and business workflows.",
+  "how": "Renewals and new workflows expand contracts. Process integration supports pricing, but large projects can be postponed.",
+  "factors": [
+   "Workflow platform / rival suites",
+   "Configured workflows / replacement projects",
+   "Partner extensions / multi-platform developers",
+   "Shared platform / implementation cost",
+   "Enterprise deployments / suite competitors"
+  ],
+  "terms": [
+   "Platform",
+   "workflows",
+   "partners",
+   "subscription",
+   "competition"
+  ]
+ },
+ "CRWD": {
+  "reports": {
+   "10-K": "0001535527-26-000010",
+   "10-Q": "0001535527-26-000038"
+  },
+  "mix": [
+   [
+    "Subscription",
+    4564683000,
+    3761480000,
+    2870557000
+   ],
+   [
+    "Professional services",
+    247322000,
+    192144000,
+    184998000
+   ]
+  ],
+  "geo": [
+   [
+    "United States",
+    3216654000,
+    2682942000,
+    2088054000
+   ],
+   [
+    "Europe, Middle East, and Africa",
+    782666000,
+    619483000,
+    467928000
+   ],
+   [
+    "Asia Pacific",
+    495701000,
+    402453000,
+    315524000
+   ],
+   [
+    "Other",
+    316984000,
+    248746000,
+    184049000
+   ]
+  ],
+  "stage": 3,
+  "scores": [
+   4,
+   4,
+   2,
+   2,
+   2
+  ],
+  "what": "CrowdStrike sells cloud security subscriptions through the Falcon platform.",
+  "how": "Modules and renewals drive sales. Consolidation can support contract size, while outages or tighter budgets hurt expansions.",
+  "factors": [
+   "Threat expertise / loss of trust",
+   "Endpoint deployment / agent replacement",
+   "Threat data feedback / rival telemetry",
+   "Shared cloud analysis / compute expense",
+   "Security platforms / large software rivals"
+  ],
+  "terms": [
+   "Falcon",
+   "endpoint",
+   "Data",
+   "cloud",
+   "competition"
+  ]
+ },
+ "PANW": {
+  "reports": {
+   "10-K": "0001327567-26-000023",
+   "10-Q": "0001327567-26-000033"
+  },
+  "mix": [
+   [
+    "Subscription",
+    6239000000,
+    4974000000,
+    4188000000
+   ],
+   [
+    "Support",
+    2961000000,
+    2445000000,
+    2236000000
+   ],
+   [
+    "Product",
+    2280000000,
+    1802000000,
+    1603000000
+   ]
+  ],
+  "geo": [
+   [
+    "United States",
+    7108000000,
+    5786000000,
+    5134000000
+   ],
+   [
+    "Europe, the Middle East, and Africa (“EMEA”)",
+    2428000000,
+    1917000000,
+    1602000000
+   ],
+   [
+    "Asia Pacific and Japan (“APAC”)",
+    1373000000,
+    1099000000,
+    942000000
+   ],
+   [
+    "Other Americas",
+    571000000,
+    419000000,
+    349000000
+   ]
+  ],
+  "stage": 4,
+  "scores": [
+   4,
+   4,
+   2,
+   2,
+   2
+  ],
+  "what": "Palo Alto Networks sells security hardware, subscriptions and support for networks and cloud workloads.",
+  "how": "Support and security renewals repeat. Bundling can expand deployments, though discounting and slower orders weigh on pricing.",
+  "factors": [
+   "Security capabilities / fast-moving threats",
+   "Installed policies / vendor consolidation",
+   "Threat intelligence / similar data from peers",
+   "Integrated products / integration expense",
+   "Broad security platform / many rivals"
+  ],
+  "terms": [
+   "security",
+   "Firewall",
+   "threat",
+   "platform",
+   "competition"
+  ]
+ },
+ "FTNT": {
+  "reports": {
+   "10-K": "0001262039-26-000007",
+   "10-Q": "0001262039-26-000027"
+  },
+  "mix": [
+   [
+    "Security subscription",
+    2633200000,
+    2316700000,
+    1898100000
+   ],
+   [
+    "Product",
+    2218400000,
+    1908700000,
+    1927300000
+   ],
+   [
+    "Technical support and other",
+    1948000000,
+    1730400000,
+    1479400000
+   ]
+  ],
+  "geo": [
+   [
+    "EMEA",
+    2834300000,
+    2396200000,
+    2072900000
+   ],
+   [
+    "United States",
+    1929500000,
+    1778900000,
+    1605900000
+   ],
+   [
+    "APAC",
+    1264900000,
+    1117400000,
+    1056700000
+   ],
+   [
+    "Other Americas",
+    770900000,
+    663300000,
+    569300000
+   ]
+  ],
+  "stage": 5,
+  "scores": [
+   4,
+   4,
+   0,
+   3,
+   2
+  ],
+  "what": "Fortinet supplies network security appliances, security subscriptions and technical support.",
+  "how": "Service renewals recur. Hardware performance can defend pricing, but customers can extend replacement cycles.",
+  "factors": [
+   "Security processors / rival architectures",
+   "Deployed appliances / next refresh",
+   "Appliance sales / no direct user loop",
+   "Custom chips / volume risk",
+   "Security appliances / competing platforms"
+  ],
+  "terms": [
+   "ASIC",
+   "FortiGate",
+   "customers",
+   "hardware",
+   "competition"
+  ]
+ },
+ "ZS": {
+  "reports": {
+   "10-K": "0001713683-26-000157",
+   "10-Q": "0001713683-26-000257"
+  },
+  "mix": [
+   [
+    "Channel partners",
+    2835257000,
+    2360224000,
+    1967908000
+   ],
+   [
+    "Direct customers",
+    517266000,
+    312891000,
+    199863000
+   ]
+  ],
+  "geo": [
+   [
+    "United States",
+    1791807000,
+    1359325000,
+    1092304000
+   ],
+   [
+    "Europe, Middle East and Africa",
+    923395000,
+    792823000,
+    672421000
+   ],
+   [
+    "Asia Pacific",
+    519189000,
+    423811000,
+    327816000
+   ],
+   [
+    "Other",
+    118132000,
+    97156000,
+    75230000
+   ]
+  ],
+  "stage": 3,
+  "scores": [
+   3,
+   4,
+   2,
+   2,
+   2
+  ],
+  "what": "Zscaler sells subscription access to cloud security and private application services.",
+  "how": "Renewals support revenue. Embedded policies can help pricing, but budget pressure can slow seat expansions.",
+  "factors": [
+   "Cloud security expertise / bundled products",
+   "Access policies / competing migrations",
+   "Traffic insights / rival data pools",
+   "Shared infrastructure / capacity expense",
+   "Cloud security network / large rivals"
+  ],
+  "terms": [
+   "cloud",
+   "access",
+   "Data",
+   "infrastructure",
+   "competition"
+  ]
+ }
+}
