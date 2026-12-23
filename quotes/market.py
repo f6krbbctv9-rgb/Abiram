@@ -72,6 +72,10 @@ def update(prior=None):
         # backfill. Never discard newer verified trades on sparse instruments.
         offhours=now.astimezone(berlin).hour not in range(8,22)
         plan=list(dict.fromkeys(recent[:3]+closing[:3]+recent[3:6 if offhours else 18]+earlier[:8]+opening[:12]+sample[:48]+closing[3:]+opening[12:]))
+        # Do not keep downloading full historical windows after the session.
+        # Rotate a small batch while a symbol still lacks a qualifying trade.
+        if offhours and quotes:
+            plan=list(dict.fromkeys(recent[:2]+closing[:3]+sample[1::6][:8]))
         for f in plan:
             if f not in recent and f not in closing and len(quotes)==len(listing) and all(utc(p['time']).strftime('%Y-%m-%dT%H_%M')>=f[15:31] for p in quotes.values()):
                 continue

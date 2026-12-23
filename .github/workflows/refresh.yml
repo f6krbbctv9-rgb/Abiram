@@ -64,5 +64,7 @@ jobs:
           path: public
           retention-days: 1
 
+      - name: Allow the Pages artifact metadata to become visible
+        run: sleep 10
       - uses: actions/deploy-pages@v4
         id: deployment
