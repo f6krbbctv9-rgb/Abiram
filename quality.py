@@ -31,6 +31,18 @@ def quality(t,c):
             r['filingBridge']={'ocf':oc,'cap':cap}
             notes=[];issues=[]
             if r.get('fallback'):issues.append('Release only')
+            if t=='META':
+                if r.get('sample',{}).get('cash'):
+                    b=r['release']=r['sample']['cash']
+                r['definition']='Property and equipment purchases plus finance lease principal'
+                if '_leasePrincipal' not in a:
+                    issues.append('Missing lease payments')
+                else:
+                    principal=a['_leasePrincipal'][0]
+                    r['principal']=principal
+                    if principal<0 or b.get('principal',principal)!=principal:issues.append('Lease conflict')
+                    if 'reported' in b and oc-cap-principal!=b['reported']:
+                        notes.append('Cumulative inputs produce FCF of '+str((oc-cap-principal)/1e6)+'m USD. Direct release differs. Both held for review.')
             if t=='NVDA' and b:
                 for k,short in [('Operating cash flow','ocf'),('CapEx','cap')]:
                     delta=b[short]-a[k][0]
@@ -50,6 +62,8 @@ def quality(t,c):
                 if b:
                     cash-=b['principal'];formula+=' − asset principal payments'
                 else:issues.append('Missing principal disclosure')
+            if t=='META' and 'principal' in r:
+                cash-=r['principal'];formula+=' − finance lease principal'
             if t=='AMZN':
                 proceeds=sorted(r.get('proceeds',[]))
                 if r.get('fallback') and 'proceeds'in b:
@@ -107,7 +121,7 @@ def validate(db):
                 if 'Free cash flow'in a:
                     n+=1
                     cash=a['Free cash flow'][0];b=r.get('release',{})
-                    check(cash==r['base']+r.get('plus',0)-b.get('principal',0)-b.get('deduction',0),why+' FCF')
+                    check(cash==r['base']+r.get('plus',0)-r.get('principal',b.get('principal',0))-b.get('deduction',0),why+' FCF')
                     check(b.get('reported',cash)==cash,why+' company definition')
                     check(math.isclose(cash/a['Revenue'][0]*100,a['FCF margin %'][0]),why+' margin')
                 if 'Diluted EPS'in a and 'Diluted shares'in a and 'Net income'in a:

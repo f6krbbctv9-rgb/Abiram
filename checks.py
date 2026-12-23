@@ -3,6 +3,8 @@ from datetime import date
 from collections import Counter
 import math
 from base import tags
+from debt import DEBT,NET,LEASE,assess
+MATCH='Calculated & Reconciled'
 
 G='Gross profit'
 O='Operating income'
@@ -12,8 +14,8 @@ C='Operating cash flow'
 F='Free cash flow'
 ratios={'Gross margin %':(G,R),'Operating margin %':(O,R),'Net margin %':(N,R),
         'FCF margin %':(F,R),'Current ratio':('Current assets','Current liabilities')}
-metrics=[*tags,F,*ratios]
-allowed={'Verified','Calculated'}
+metrics=[*tags,F,*ratios,DEBT,NET]
+allowed={'Verified','Calculated',MATCH}
 instant={'Cash','Current assets','Current liabilities','Assets','Equity','_total','_liab','_allEquity','_cashTotal'}
 
 def mark(r,k,state,reason,inputs=()):
@@ -41,7 +43,7 @@ def evidence(t,c,r,k):
     if not p or len(p)!=len(links):return mark(r,k,'Unverified','Incomplete filing evidence.')
     if not all(j==i and u.startswith(root+str(p[i][0]).replace('-','')+'/') for i,(j,u,label) in enumerate(links)):
         return mark(r,k,'Failed','Source does not match company or accession.')
-    valid=len(p)==1 and p[0][2]==('' if k in instant else r['start'])
+    valid=len(p)==1 and p[0][2]==('' if k in instant or (k.startswith("_debt") and k!="_debtGain") else r['start'])
     if len(p)==2 and k not in instant|{'Diluted EPS','Diluted shares'}:
         valid=p[0][2]==p[1][2] and p[0][2]<r['start'] and (date.fromisoformat(r['start'])-date.fromisoformat(p[1][3])).days==1
     if not valid or p[0][3]!=r['end'] or any(z[1]<z[3] for z in p):return mark(r,k,'Failed','Period or filing date mismatch.')
@@ -91,6 +93,7 @@ def universal(db):
                 v=lambda k:a.get(k,[0])[0]
                 r['checks']={}
                 for k in [*tags,*(j for j in a if j.startswith('_'))]:evidence(t,c,r,k)
+                assess(t,r,calculate,mark,allowed)
                 if G not in a and t in ('GOOGL','AMZN','META','QCOM','KLAC') and '_cost'in a:
                     calculate(r,G,[R,'_cost'],lambda x,y:x-y,'Revenue − cost of revenue')
                 elif '_cost' in a:
@@ -130,13 +133,32 @@ def universal(db):
             for k,h in list(r['checks'].items()):
                 for j in h['inputs']:
                     if r['checks'][j]['state'] not in allowed:hold(r,k,'Blocked by '+j+'.')
+            cashdeps=[C,'CapEx']+([LEASE] if t=='META' and LEASE in a else [])
             if r['issues'] or F not in a:
-                mark(r,F,'Review',' · '.join(r['issues']) or 'Check cash flow inputs.',[C,'CapEx'])
+                mark(r,F,'Review',' · '.join(r['issues']) or 'Check cash flow inputs.',cashdeps)
             else:
-                calculate(r,F,[C,'CapEx'],lambda x,y:x-y+r.get('plus',0)-b.get('principal',0)-b.get('deduction',0),a[F][1])
+                calculate(r,F,cashdeps,lambda x,y,*lease:x-y+r.get('plus',0)-(lease[0] if lease else b.get('principal',0))-b.get('deduction',0),a[F][1])
+                if r['checks'][F]['state']=='Calculated' and b.get('reported')==a[F][0] and b.get('url','').startswith('https://'):
+                    mark(r,F,MATCH,a[F][1]+'. Matches the company release.',cashdeps)
+                    tests['Reported FCF comparisons']+=1
+            calculate(r,NET,[DEBT,'Cash'],lambda x,y:x-y,'Total debt − cash and equivalents. Negative means net cash. Marketable securities excluded.')
             for k,(x,y) in ratios.items():
                 pct=k.endswith('%')
                 calculate(r,k,[x,y],lambda m,n:m*(100 if pct else 1)/n,x+' ÷ '+y+(' × 100' if pct else ''))
+            sample=r.get('sample',{})
+            for k,(published,tolerance) in sample.get('checks',{}).items():
+                if k not in a or r['checks'][k]['state'] not in allowed:continue
+                tests['Additional earnings exhibit comparisons']+=1
+                item=r['checks'][k]
+                item['exhibit']=sample['url']
+                if abs(a[k][0]-published)>tolerance+1e-8:
+                    hold(r,k,'Earnings exhibit comparison differs beyond rounding.')
+                else:
+                    item['reason']+=' Matches the earnings exhibit at published precision.'
+                    if item['state']=='Calculated':item['state']=MATCH
+            for k,h in r['checks'].items():
+                for j in h['inputs']:
+                    if r['checks'][j]['state'] not in allowed:hold(r,k,'Blocked by '+j+'.')
             r['eligible']={k:a[k][0] for k in metrics if r['checks'][k]['state'] in allowed}
             summary.update(r['checks'][k]['state'] for k in metrics)
     return dict(metrics=metrics,counts=dict(summary),tests=dict(tests))

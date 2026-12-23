@@ -28,13 +28,15 @@ def live(original):
                 ref=past.get((f,r['end']))
                 if i==sample or not ref or any(r[k]!=ref[k] for k in ('start','values')):todo[f].append(r)
                 else:
-                    for key in ('links','proceeds','conflicts'):
+                    for key in ('links','proceeds','conflicts','termTolerance'):
                         if key in ref:r[key]=ref[key]
         audit(t,c,rr,todo)
         capture(t,c,rr,rows,past)
         from quarters import q4,comparative
         comparative(t,rows,past)
         q4(t,c,rr,rows,past)
+        from sampling import sample
+        sample(t,c,rr,rows,past)
         out[t]=dict(name=name,issuer=data['entityName'],cik=c,**rows)
     check(set(out)==set(original),'Watchlist changed. Review mappings before onboarding.')
     return out
@@ -43,7 +45,9 @@ def render(data,stamp):
     n=validate(db)
     from checks import universal
     audit=universal(db)
-    return dict(date=stamp,stocks=db,covered=n,version='1.2.1',**audit)
+    from analysis import enrich
+    enrich(db)
+    return dict(date=stamp,stocks=db,covered=n,version='1.3',**audit)
 def publish(data,stamp,online=False):
     result=render(data,stamp)
     from history import compare,previous

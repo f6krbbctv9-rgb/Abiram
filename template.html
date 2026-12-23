@@ -7,12 +7,57 @@ body{max-width:1260px;background:#f5f6f1}header{margin-bottom:16px}nav{gap:7px}a
 #report th{position:sticky;top:0;z-index:1}#report th:first-child{z-index:3}#report td:first-child{z-index:1;font-weight:600}.panel{max-height:68vh}.matrix td,.matrix th{padding:5px;text-align:center}.matrix tr>*:first-child{padding-left:12px;text-align:left}.matrix .score{width:42px;padding:7px 3px;border-radius:6px;font-weight:600}
 #notices{margin-bottom:20px;display:flex;flex-wrap:wrap;gap:6px}#tabs{margin:18px 0 10px}.reason{white-space:normal;text-align:left;width:clamp(245px,32vw,460px)}#report td:first-child button{font-weight:600}abbr{text-decoration:none;cursor:help}#hint{font-size:14px}.close{z-index:4}.tab button{font-size:14px}#grid td button small{display:block;font-size:10px}#grid td button.flag small{color:#994408}
 @media(min-width:1200px){body{max-width:1390px;padding:2.4vw}}@media(max-width:600px){#tabs button,.tab button{font-size:13px;padding:9px}#summary strong{font-size:19px}#notices{line-height:2.5}.matrix .score{width:35px}}
+:root{--ink:#eef3fb;--bg:#0e1624;--card:#172335;--rim:#2b3a4f;--dim:#a6b6cc;--mint:#52dfbc;--blue:#77b2ff;--gold:#ffbf69;color-scheme:dark}
+body{max-width:1320px;padding:0 3vw;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+header{margin:0;padding:16px 0;border:0;gap:14px}header b{font-size:18px;display:flex;align-items:center;gap:10px}header b small{letter-spacing:0;font-size:11px;color:var(--mint)}header nav{margin-left:auto}#stamp{font-size:12px}
+.tab{padding:7px 0 12px;border-bottom:1px solid var(--rim);margin-bottom:20px;gap:4px;position:sticky;top:0;background:#0e1624f7;z-index:6;overflow:auto;flex-wrap:nowrap;scrollbar-width:thin}
+.tab button,.pillars a{border:none;white-space:nowrap;background:none;color:var(--dim);font-weight:550;font-size:14px;text-decoration:none}
+button,select,input{font-size:14px;border:1px solid #384b63;color:var(--ink);background:#1b2a3f;min-width:0}
+button:hover,select:hover,.tab button:hover{border-color:var(--mint);color:var(--mint);background:#1c3442}
+button.active,.tab button.active{background:#1c423f;color:#83f5d6;border-color:#23594e}button:focus-visible,a:focus-visible{outline:2px solid var(--gold)}
+h1,dialog h2{font:650 clamp(25px,3vw,37px)/1.22 Inter,system-ui,sans-serif;letter-spacing:-1.2px;margin:6px 0}
+dialog h2{font-size:23px;margin-right:65px}h2,h3{letter-spacing:-.4px}small,footer,.muted,.label,td small{color:var(--dim)}#warn,.Negative{color:var(--gold)}
+article,article:last-child,.scroll,#focus,dialog,.surface,.metric{background:var(--card);border:1px solid var(--rim);border-radius:15px;color:var(--ink)}
+article strong{color:var(--mint)}.scroll tr:hover td,tr:hover td,tr.main td{background:#203449}
+th,td,.row{border-color:var(--rim)}th,tr>*:first-child{background:#1b293e}td button,a,summary,.positive{color:var(--mint)}
+td button.flag,#grid td button.flag small{color:var(--gold)}.note{background:#483623;color:#ffda99}
+dialog{max-width:min(650px,95vw);padding:24px}dialog::backdrop{background:#050a14bc}.close{background:#263950}.badge.Reconciled,.Verified{color:#8cf6db;background:#16443e}.Calculated{background:#213e62;color:#adcfff}.Review{background:#543e26;color:#ffd69a}.Unavailable,.Unverified{background:#334258;color:#cdd8ea}.Failed{background:#552932;color:#ffc2cb}
+#research{margin-top:24px}.spread,.companyTitle,.hrow,.cap,.periodSwitch,.legend,.statrow,.cols,.tileTop{display:flex;align-items:center;gap:12px}.spread,.cap,.statrow,.tileTop{justify-content:space-between}.spread,.hrow,.cap,.cols,.legend{flex-wrap:wrap}
+#pick{max-width:285px}.periodSwitch{background:#090f1a;border-radius:10px;padding:4px;gap:3px}.periodSwitch button{padding:7px 14px;border:none;background:none;color:var(--dim);font-size:13px;font-weight:600}.periodSwitch .active{color:#f3f8ff;background:#2c3f56}
+.companyTitle{gap:16px}.monogram{width:62px;height:62px;border-radius:18px;display:grid;place-items:center;background:linear-gradient(140deg,#214377,#142947);color:#92c4ff;font-size:20px;font-weight:700;letter-spacing:-1px;border:1px solid #36527c;flex-shrink:0}
+.eyebrow{font-size:11px;letter-spacing:1.55px;color:var(--mint);font-weight:650;text-transform:uppercase}.companyTitle small{display:block;font-size:13px}
+.pillars{margin:18px 0 12px;gap:20px;flex-wrap:nowrap;overflow:auto}.pillars a{font-size:13px;padding:3px 0 7px}.pillars a:hover{color:white}.pillars i{font-style:normal;color:var(--mint);padding-right:5px;font-weight:500}
+.kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:20px 0 15px}.metric{padding:18px 19px;text-align:left;min-width:0;position:relative;overflow:hidden}.metric strong{font:650 29px/1.3 system-ui;letter-spacing:-1px;margin:7px 0 12px}.metric .mini{position:absolute;bottom:15px;right:12px;width:32%}.metric:hover{border-color:#6185af;background:#1a293d;color:white}.metric small{font-size:13px;font-weight:500}.metric .tileTop span{color:#7790aa}
+.mov{font-size:12px;font-weight:600;color:#b1c8e5;white-space:nowrap;padding:4px 7px;border-radius:6px;background:#24344a}.rise{color:#7aebc7;background:#153e39}.fall{color:#ffb198;background:#4a3030}.metric .mov{position:relative;z-index:1}
+.readout{display:flex;align-items:center;justify-content:space-between;gap:18px;color:#c2d2e7;padding:15px 20px;background:#142b36;border:1px solid #264856;border-radius:12px;font-size:14px}.readout div{flex:1}.readout button{border-color:#336059;color:#89edcf;background:none;white-space:nowrap;font-size:13px}
+.surface{padding:24px;margin:14px 0;scroll-margin-top:78px}.cap h2{font-size:21px;margin:0;font-weight:620}.cap i{font-size:12px;color:var(--mint);font-weight:650;font-style:normal;margin-right:10px;vertical-align:middle}
+.figure{display:grid;grid-template-columns:minmax(0,1.52fr) minmax(0,1fr);gap:36px;margin:16px 0 0}.plot{min-width:0;align-self:center}.plot svg{width:100%;display:block}.plot .chartScroll{overflow:auto}.plot text{fill:#aebed2;font:12px system-ui}.plot .em{fill:#edf5fd;font-size:12px;font-weight:600}.plot .hit:hover{fill:#ffffff09}.plot rect[data-key],.plot circle[data-key]{cursor:pointer}.plot rect[data-key]:hover,.plot circle[data-key]:hover{filter:brightness(1.25);stroke:#fff;stroke-width:1.3px}.legend{gap:14px;font-size:12px;color:#bed0e5;margin:0 0 8px}.legend i{width:9px;height:9px;display:inline-block;border-radius:3px;margin-right:6px}.legend small{margin-left:auto;font-size:11px}.facts{align-self:center}.statrow{width:100%;padding:10px 0;border:none;border-bottom:1px solid #2b3a4f;border-radius:0;background:none;text-align:left;gap:6px}.statrow span:first-child{color:#b4c6de;font-size:13px}.statrow b{font-weight:570;letter-spacing:0;text-align:right}.statrow:hover{background:#20334c;border-color:#435676}.statrow em{color:#7e99b9;font-size:12px;font-style:normal}.statrow:last-child{border:0}.caption{font-size:13px;color:#b4c8dd;margin-top:12px;line-height:1.56}.caption b{font-weight:600;letter-spacing:0;color:#e5edf7}
+.surface details{margin:14px 0 0}.surface summary{font-size:13px;font-weight:550}.surface .scroll{margin-top:11px}.surface td,.surface th{padding:8px;font-size:13px}.surface td button{font-size:13px}.surface select{padding:7px 10px;font-size:13px}.flagText{color:var(--gold)}.mutedNum{color:#b1c3d9}
+#portfolio th button{background:none;border:0;padding:0;font-size:13px;white-space:nowrap}#portfolio td,#portfolio th{padding:13px 10px}#portfolio td button{font-size:14px}
+#portfolio .scroll{max-height:72vh}#portfolio th{position:sticky;top:0;z-index:1}#portfolio td:first-child{z-index:1}#portfolio th:first-child{z-index:3}
+#portfolio input{width:260px}#portfolio .hrow{margin-bottom:16px}.compareGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:16px}.compareGrid select{width:100%}.compareGrid .surface{margin:0;padding:16px}.compareGrid small{display:block;margin:10px 0 0}.compareGrid .plot{margin-top:10px}.compareGrid svg{min-width:0}.compareGrid .plot text{font-size:18px}
+.cols{margin:22px 0}.cols .periodSwitch{margin-left:auto}.cols select{flex:1 1 190px}
+#detail .row button{padding:3px;background:none;border:0;color:var(--mint);text-align:left}.subhead{margin:5px 0 15px;color:#b0c1d5}
+@media(max-width:1050px){.figure{gap:22px;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}.metric .mini{width:26%}.metric strong{font-size:24px}.metric{padding:15px}.tab button{padding:8px 10px}.metric .mov{font-size:11px}}
+@media(max-width:850px){.kpi{grid-template-columns:1fr 1fr}.figure{grid-template-columns:1fr}.surface{padding:18px}.metric .mini{width:30%}.compareGrid .surface{padding:10px}.compareGrid .legend{display:none}.readout{align-items:flex-start;flex-wrap:wrap;gap:10px}.readout div{flex-basis:100%}.barText{display:none}header{gap:9px}#stamp{order:3;flex-basis:100%}}
+@media(max-width:560px){body{padding:0 13px}header{padding:11px 0 6px}header b{font-size:15px;gap:6px}header button{padding:7px;font-size:12px}#stamp{font-size:11px}.tab{padding-bottom:7px;gap:1px}.tab button{font-size:13px}#research{margin-top:16px}.companyTitle{gap:11px}.monogram{width:44px;height:44px;font-size:15px;border-radius:12px}.companyTitle h1{font-size:24px}.companyTitle small{font-size:12px}.companyTitle .eyebrow{font-size:10px}.spread>.hrow{width:100%;gap:6px;flex-wrap:nowrap}#pick{flex:1;width:40%;font-size:13px;padding:9px}.periodSwitch button{padding:7px 9px;font-size:12px}.kpi{gap:9px;margin:14px 0}.metric{padding:12px;border-radius:12px}.metric strong{font-size:21px;letter-spacing:-.6px}.metric small,.metric .mov{font-size:11px}.metric .mini{width:22%;bottom:12px;right:8px}.readout{padding:13px;font-size:13px}.pillars{gap:14px}.surface{padding:15px;margin-top:12px}.cap h2{font-size:18px}.cap{gap:9px}.figure{gap:12px}.statrow{padding:9px 0;font-size:13px}.statrow span:first-child{font-size:12px}.plot text{font-size:16px}.plot .em{font-size:16px}.plot svg{min-width:320px}.quarter .plot svg{min-width:465px}.compareGrid{grid-template-columns:1fr;gap:9px}.compareGrid .plot{display:none}.compareGrid .surface{padding:6px 10px;display:flex;align-items:center;gap:10px}.compareGrid small{margin:0;white-space:nowrap}.compareGrid select{width:65%;padding:7px}.surface td:first-child{max-width:145px;white-space:normal}.surface select{max-width:100%}.scroll td button{font-size:12px}.cols .periodSwitch{margin-left:0}.row{font-size:13px}.close{padding:7px}.legend{gap:9px}.hrow select{max-width:100%}}
+.tab button{flex:none}
+@media(max-width:600px){
+.tab{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;padding:5px 0 7px}
+.tab button{padding:7px 2px;font-size:12px}
+.pillars{flex-wrap:wrap;gap:4px 14px}
+.pillars a{font-size:12px}
+.surface{scroll-margin-top:100px}
+.metric .mini{display:none}
+#detail .row{flex-wrap:wrap}
+}
 </style>
-<header><b>◩ ABIRAM <small>1.2.1</small></b><small id=stamp></small><nav><button id=csv>Export CSV</button><button id=raw>Full JSON</button></nav></header>
-<nav class=tab><button id=main>Data quality</button><button id=overview>Cash flow</button><button id=company>Financials</button></nav>
+<header><b><svg width=26 height=26 viewBox="0 0 30 30"><path fill="#56dfbc" d="M1 27L14 3h4L5 27zM10 27l8-15 10 15h-6l-4-7-3 7z"/></svg>ABIRAM <small>1.3</small></b><small id=stamp></small><nav><button id=csv>Export CSV</button><button id=raw title="Full JSON">JSON</button></nav></header>
+<nav class=tab><button id=researchTab>Company</button><button id=listTab>Watchlist</button><button id=compareTab>Compare</button><button id=company>Financials</button><button id=overview>Cash flow</button><button id=main>Data quality</button></nav>
 <div id=warn></div>
-<div id=universe>
-<div class=label>RESEARCH &nbsp; / &nbsp; 25 COMPANIES &nbsp; / &nbsp; 19 MEASURES</div>
+<main id=research></main>
+<div id=universe hidden>
+<div class=label>RESEARCH &nbsp; / &nbsp; 25 COMPANIES &nbsp; / &nbsp; 21 CORE MEASURES</div>
 <h1>Financial data quality</h1>
 <section id=summary></section>
 <div id=notices></div>
@@ -21,7 +66,7 @@ body{max-width:1260px;background:#f5f6f1}header{margin-bottom:16px}nav{gap:7px}a
 <p class=muted id=hint></p>
 <div class="scroll panel"><table id=report></table></div>
 <details id=trend></details>
-<details><summary>How to read these results</summary><p>Verified means matched to a direct filing or earnings disclosure. Calculated includes cumulative subtraction, split conversion and ratios. These checks use company disclosures and cannot establish that the issuer’s own statements are accurate.</p><p>Review flags a discrepancy, Unverified means insufficient evidence, Failed means a rule failed and Unavailable means there is no usable value. All four are excluded from analysis. Audit exports retain the original value alongside eligibility. Financials CSV includes eligible numbers only.</p><h3>Checks performed where comparable inputs exist</h3><div id=method></div></details>
+<details><summary>How to read these results</summary><p>Verified means matched to a direct filing or earnings disclosure. Calculated &amp; Reconciled also agrees with a separate earnings exhibit at published precision. Calculated includes cumulative subtraction, split conversion and ratios. These checks use company disclosures and cannot establish that the issuer’s own statements are accurate.</p><p>Review flags a discrepancy, Unverified means insufficient evidence, Failed means a rule failed and Unavailable means there is no usable value. All four are excluded from analysis. Audit exports retain the original value alongside eligibility. Financials CSV includes eligible numbers only.</p><h3>Checks performed where comparable inputs exist</h3><div id=method></div></details>
 </div>
 <div id=quality hidden>
 <div class=label>RESEARCH &nbsp; / &nbsp; SOURCE CHECKS</div>
@@ -41,8 +86,8 @@ body{max-width:1260px;background:#f5f6f1}header{margin-bottom:16px}nav{gap:7px}a
 <div class=scroll><table id=grid></table></div>
 <p><small>FCF uses the stated company-specific rule. The basic calculation subtracts the disclosed spending line from operating cash flow. A dash means unavailable. An asterisk marks split conversions. The triangle marks excluded values.</small></p>
 </div>
-<details><summary>What the checks cover</summary><p>EDGAR Company Facts supplies the underlying US GAAP data. The build re-reads the available consolidated filing facts for all 13 inputs against their tagged filings. Missing Q4 per-share data may be filled directly from an earnings release. Unchanged evidence is reused with a rotating sample. Every build checks all 19 measures and recomputes eligibility.</p><p>Basic FCF uses the spending line shown in each calculation. That line can combine equipment, intangible or other assets. Amazon adds proceeds and incentives. NVIDIA subtracts principal repayments. Fortinet removes disclosed exceptional proceeds where supported. Adjusted FCF stays separate. Q4 values often come from annual less nine-month totals. Each definition needs review before comparing issuers.</p><p>EPS and weighted diluted shares are converted for documented stock splits by source filing date. Conversions use rounded filed data and are approximate. New jumps trigger a check. Cash history is descriptive. Model-specific cash flow remains empty until a valuation method is agreed.</p></details>
-<footer>Public filings · USD · No live prices. Check the build date and reporting period before use.</footer>
+<details><summary>What the checks cover</summary><p>EDGAR Company Facts supplies the underlying US GAAP data. The build re-reads the available consolidated filing facts for the underlying inputs against their tagged filings. Missing Q4 per-share data may be filled directly from an earnings release. Unchanged evidence is reused with a rotating sample. Every build checks all 21 core measures and recomputes eligibility.</p><p>Basic FCF uses the spending line shown in each calculation. That line can combine equipment, intangible or other assets. Meta deducts finance lease principal. Amazon adds proceeds and incentives. NVIDIA subtracts principal repayments. Fortinet removes disclosed exceptional proceeds where supported. Adjusted FCF stays separate. Q4 values often come from annual less nine-month totals. Each definition needs review before comparing issuers.</p><p>EPS and weighted diluted shares are converted for documented stock splits by source filing date. Conversions use rounded filed data and are approximate. New jumps trigger a check. Cash history is descriptive. Model-specific cash flow remains empty until a valuation method is agreed.</p></details>
+<details><summary>Debt and return definitions</summary><p>Total debt uses the carrying amounts of borrowing lines in the same filing. Combined borrowing lines may include finance leases. The calculation does not add separate operating lease liabilities. Net debt subtracts cash and equivalents, excluding marketable securities. Missing breakdowns stay blank. Use the source links to check comparability.</p><p>Annual ROA and ROE use average opening and closing balances. ROE is withheld where equity includes noncontrolling interests or either balance is nonpositive. Growth compares the same fiscal period one year earlier. Three-year CAGR needs four fiscal year observations. FCF per share uses weighted diluted shares.</p><p>Company, Watchlist and Compare use eligible figures. The quality matrix covers the 21 core measures, including both debt measures. Additional indicators depend on these inputs. Financials and Cash flow retain excluded amounts for inspection. Select any measure for its status or inputs.</p></details><footer>Public filings · USD · No live prices. Check the build date and reporting period before use.</footer>
 <dialog id=proof><form method=dialog><button class=close>Close</button></form><div id=detail></div></dialog>
 <script>
 const db=__DATA__, $=x=>document.getElementById(x), stocks=db.stocks, tickers=Object.keys(stocks);
@@ -56,7 +101,7 @@ let rows,c;
 for(let t of tickers)$('stock').add(new Option(t+'  ·  '+stocks[t].name,t));
 $('stamp').textContent=tickers.length+' companies  /  Built '+db.date;
 if(Date.now()-Date.parse(db.date)>14*86400000)$('warn').textContent='Snapshot over two weeks old. Check for newer filings.';
-function page(quality){$('universe').hidden=true;$('main').classList.remove('active');$('quality').hidden=!quality;$('statements').hidden=quality;$('overview').classList.toggle('active',quality);$('company').classList.toggle('active',!quality);if(!quality)draw();else board()}
+function page(quality){hideResearch();$('universe').hidden=true;$('main').classList.remove('active');$('quality').hidden=!quality;$('statements').hidden=quality;$('overview').classList.toggle('active',quality);$('company').classList.toggle('active',!quality);if(!quality)draw();else board()}
 function choose(t){$('stock').value=t;$('mode').value=$('range').value;page(false);window.scrollTo(0,0)}
 function board(){
  const f=$('range').value, filter=$('filter').value, data=tickers.flatMap(t=>all(stocks[t]));
@@ -85,7 +130,12 @@ function cash(t,f,j){
  let h='<h2>'+t+' · Free cash flow</h2>'+badge(r)+' &nbsp; '+f+' '+r.end+'<p>USD millions · '+esc(r.definition)+'</p>';
  h+=pair('Operating cash flow',money(a['Operating cash flow'][0]))+pair('Less expenditure',money(a.CapEx[0]))+pair('Basic FCF',money(r.base));
  if(r.plus!=null)h+=pair('Add proceeds and incentives',money(r.plus));
- if(b.principal!=null)h+=pair('Less principal repayments',money(b.principal));
+ if(b.principal!=null||r.principal!=null)h+=pair('Less principal repayments',money(r.principal??b.principal));
+ if(t==='META'&&r.principal!=null){
+  h+=pair('Filing-based FCF',money(r.base-r.principal));
+  if(b.ocf!=null)h+=pair('Release operating cash flow',money(b.ocf));
+  h+='<details><summary>Finance lease principal · filing evidence</summary>'+refs(c,r,'_leasePrincipal')+'</details>'
+ }
  if(b.deduction)h+=pair('Less exceptional proceeds',money(b.deduction));
  h+=pair('Dashboard FCF',money(a['Free cash flow']?.[0]))+pair('Revenue',money(a.Revenue[0]))+pair('FCF margin',show('FCF margin %',a['FCF margin %']?.[0]));
  if(b.reported!=null)h+=pair('Company-reported FCF',money(b.reported));
@@ -97,21 +147,21 @@ function cash(t,f,j){
  if(r.proceeds)h+='<details><summary>Proceeds and incentives</summary>'+r.proceeds.sort().map(([i,v,id,label,url])=>'<p>'+(i?'Less ':'')+money(v)+' · '+link(url+'#'+id,label)+'</p>').join('')+'</details>';
  modal(h+'<small>Valuation cash flow is unassigned. No automatic transfer to DCF.</small>')
 }
-const stat=['Verified','Calculated','Review','Unverified','Failed','Unavailable'];
-const chip=s=>'<span class="badge '+s+'">'+s+'</span>';
-const short=['Rev','GP','Op inc','Net inc','OCF','CapEx','EPS','Shares','Cash','Assets','Equity','Curr A','Curr L','FCF','GM','OM','NM','FCFM','CR'];
+const stat=['Verified','Calculated','Calculated & Reconciled','Review','Unverified','Failed','Unavailable'];
+const chip=s=>'<span class="badge '+(s==='Calculated & Reconciled'?'Reconciled':s)+'">'+s+'</span>';
+const short=['Rev','GP','Op inc','Net inc','OCF','CapEx','EPS','Shares','Cash','Assets','Equity','Curr A','Curr L','FCF','GM','OM','NM','FCFM','CR','Debt','Net debt'];
 const points=tickers.flatMap(t=>['Q','FY'].flatMap(f=>stocks[t][f].flatMap((r,j)=>keys.map((k,i)=>({t,f,r,j,k,i,...r.checks[k],ok:k in r.eligible,value:r.values[k]?.[0]})))));
 const blocked=points.filter(p=>!p.ok);
 const severity=p=>p.state==='Failed'?'Critical':p.state==='Unavailable'?'Gap':'Check';
 const inspectButton=(p,label)=>'<button onclick="inspect(\''+p.t+'\',\''+p.f+'\','+p.j+','+p.i+')">'+label+'</button>';
-const cards=[['Eligible',fmt(points.length-blocked.length)+' / '+fmt(points.length),'passed the applicable rules'],['Verified',fmt(db.counts.Verified||0),'direct disclosures'],['Calculated',fmt(db.counts.Calculated||0),'checked calculations'],['Excluded',blocked.length,'review, gaps or failed checks']];
+const cards=[['Eligible',fmt(points.length-blocked.length)+' / '+fmt(points.length),'passed the applicable rules'],['Verified',fmt(db.counts.Verified||0),'direct disclosures'],['Calculated',fmt(db.counts.Calculated||0),'checked calculations'],['Reconciled',fmt(db.counts['Calculated & Reconciled']||0),'calculated and matched'],['Excluded',blocked.length,'review, gaps or failed checks']];
 $('summary').innerHTML=cards.map(([k,v,l])=>'<article>'+k+'<strong>'+v+'</strong><span>'+l+'</span></article>').join('');
-$('notices').innerHTML=stat.slice(2).map(s=>'<span style="white-space:nowrap">'+chip(s)+' '+(db.counts[s]||0)+'</span>').join('');
+$('notices').innerHTML=stat.slice(3).map(s=>'<span style="white-space:nowrap">'+chip(s)+' '+(db.counts[s]||0)+'</span>').join('');
 $('method').innerHTML=Object.entries(db.tests).map(([k,v])=>pair(esc(k),v)).join('');
 for(let t of tickers)$('ticker').add(new Option(t,t));
 for(let k of keys)$('metric').add(new Option(k,k));
-for(let s of stat.slice(2))$('state').add(new Option(s,s));
-function home(){
+for(let s of stat.slice(3))$('state').add(new Option(s,s));
+function home(){hideResearch();
  $('universe').hidden=false;$('quality').hidden=$('statements').hidden=true;
  $('main').classList.add('active');$('overview').classList.remove('active');$('company').classList.remove('active');
  report($('tabs').querySelector('.active')?.id||'matrix')
@@ -156,18 +206,20 @@ function periods(t,i){
  let k=keys[i],a=points.filter(p=>p.t===t&&p.i===i);
  modal('<h2>'+t+' · '+k+'</h2><p>USD millions unless indicated. Select a value for evidence.</p><div class=scroll><table>'+table(['Period','Value','Status'],a.map(p=>[p.f+' '+p.r.end,inspectButton(p,show(k,p.value)+' ↗'),chip(p.state)]))+'</table></div>')
 }
-const subNames={_cost:'Cost of revenue',_rd:'R&D',_sga:'Selling, general and administrative',_pretax:'Income before tax',_interest:'Interest expense',_other:'Other income (expense)',_debtGain:'Debt extinguishment gain (loss)',_impair:'Impairment'};
+const subNames={_leasePrincipal:'Finance lease principal',_cost:'Cost of revenue',_rd:'R&D',_sga:'Selling, general and administrative',_pretax:'Income before tax',_interest:'Interest expense',_other:'Other income (expense)',_debtGain:'Debt extinguishment gain (loss)',_impair:'Impairment'};
 function inspect(t,f,j,i){
  let c=stocks[t],r=c[f][j],k=keys[i],a=r.values[k],v=a?.[0],x=r.checks[k];
  let h='<h2>'+t+' · '+k+'</h2>'+chip(x.state)+' &nbsp; '+f+' '+r.end+'<p>'+esc(x.reason)+'</p>'+pair('Value · USD millions unless indicated',show(k,v))+pair('Use in analysis',k in r.eligible?'Eligible':'Blocked');
  if(x.inputs.length)h+='<h3>Inputs</h3>';
  for(let name of x.inputs){
-  let idx=keys.indexOf(name),label=subNames[name]||name;
+  let idx=keys.indexOf(name),label=subNames[name]||name.replace(/^_debt/,"").replace(/([a-z])([A-Z])/g,"$1 $2");
+  if(k==='Total debt'&&r.debtTerms&&!r.debtTerms.includes(name))h+='<h3>Cross-check only · excluded from the sum</h3>';
   h+=pair(idx>=0?inspectButton({t,f,j,i:idx},label+' ↗'):label,show(name,r.values[name]?.[0]));
   if(idx<0)h+='<details><summary>Filing evidence</summary>'+esc(r.values[name]?.[1]||'')+refs(c,r,name)+'</details>'
  }
+ if(k==='Total debt'&&!x.inputs.length)h+=refs(c,r,'Assets');
  if(!x.inputs.length&&a)h+='<p>'+esc(a[1])+'</p>'+refs(c,r,k);
- if(r.conflicts?.[k])h+=link(r.conflicts[k],'Conflicting source');
+ if(x.exhibit)h+='<p>'+link(x.exhibit,'Comparison exhibit')+' · '+show(k,r.sample.checks[k][0])+'</p>';if(r.conflicts?.[k])h+=link(r.conflicts[k],'Conflicting source');
  if(r.split?.original[k]!=null)h+='<div class=note>'+link(r.split.url,r.split.factor+' for 1 split')+' · '+r.split.day+'<br>Original '+fmt(r.split.original[k],5)+' → comparable '+fmt(v,5)+'. Converted from rounded filing data.</div>';
  if(r.release?.url&&(['Operating cash flow','CapEx','Free cash flow','FCF margin %'].includes(k)||a?.[1].includes('Direct fourth')))h+='<p>'+link(r.release.url,'Earnings release')+'</p>';
  if(['Operating cash flow','CapEx','Free cash flow','FCF margin %'].includes(k))h+='<p><button onclick="cash(\''+t+'\',\''+f+'\','+j+')">Open cash flow bridge</button></p>';
@@ -177,7 +229,7 @@ function inspect(t,f,j,i){
 function source(i,j){inspect($('stock').value,$('mode').value,j,i)}
 function auditCSV(){
  let a=['Ticker;Period;End;Metric;State;Eligible;Raw value;Eligible value;Basis;Reason;Sources'];
- function links(r,k){let x=r.checks[k];return [...(r.links[k]||[]).map(l=>l[1]),...x.inputs.flatMap(d=>links(r,d)),...(['Free cash flow','CapEx','Operating cash flow'].includes(k)||r.values[k]?.[1].includes('Direct fourth')?[r.release?.url]:[]),r.split?.original[k]!=null?r.split.url:null].filter(Boolean)}
+ function links(r,k){let x=r.checks[k];return [x.exhibit,...(r.links[k]||[]).map(l=>l[1]),...x.inputs.flatMap(d=>links(r,d)),...(['Free cash flow','CapEx','Operating cash flow'].includes(k)||r.values[k]?.[1].includes('Direct fourth')?[r.release?.url]:[]),r.split?.original[k]!=null?r.split.url:null].filter(Boolean)}
  for(let p of points)a.push([p.t,p.f,p.r.end,p.k,p.state,p.ok?'Yes':'No',de(p.value),de(p.r.eligible[p.k]),p.r.values[p.k]?.[1],p.reason,[...new Set(links(p.r,p.k))].join(' | ')].map(z=>'"'+String(z??'').replaceAll('"','""')+'"').join(';'));
  download('Abiram-audit.csv','\ufeff'+a.join('\r\n'))
 }
@@ -187,7 +239,215 @@ for(let id of ['ticker','metric','state','severity'])$(id).onchange=()=>report($
 function download(name,str){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([str],{type:'application/octet-stream'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)}
 const de=x=>typeof x=='number'?String(x).replace('.',','):x??'';
 function exportRows(){let h=['Ticker;Frequency;End;Status;Basic USD;Dashboard USD;Reported USD;Adjusted USD;Split factor;Issues;Release;OCF source;CapEx source'];for(let t of tickers)for(let f of ['FY','Q'])for(let r of stocks[t][f])h.push([t,f,r.end,r.status,r.base,r.values['Free cash flow']?.[0],r.release?.reported,r.release?.adjusted,r.split?.factor,r.issues.join(', '),r.release?.url,...['Operating cash flow','CapEx'].map(k=>r.links[k].map(a=>a[1]).join(' | '))].map(de).join(';'));download('Abiram-quality.csv','\ufeff'+h.join('\r\n'))}
-$('qc').onclick=exportRows;$('raw').onclick=()=>download('Abiram-1.2.1.json',JSON.stringify(db));
-$('csv').onclick=()=>{if(!$('universe').hidden)return auditCSV();if(!$('quality').hidden)return exportRows();download($('stock').value+'-'+$('mode').value+'.csv','\ufeffMetric;'+rows.map(r=>r.end).join(';')+'\n'+keys.map(k=>k+';'+rows.map(r=>de(r.eligible[k])).join(';')).join('\n')+'\nFCF status;'+rows.map(r=>r.status).join(';'))};
-$('overview').onclick=()=>page(true);$('company').onclick=()=>page(false);$('range').onchange=$('filter').onchange=board;$('stock').onchange=$('mode').onchange=draw;home()
+$('qc').onclick=exportRows;$('raw').onclick=()=>download('Abiram-1.3.json',JSON.stringify(db));
+$('csv').onclick=()=>{if(!$('research').hidden)return exportAnalysis();if(!$('universe').hidden)return auditCSV();if(!$('quality').hidden)return exportRows();download($('stock').value+'-'+$('mode').value+'.csv','\ufeffMetric;'+rows.map(r=>r.end).join(';')+'\n'+keys.map(k=>k+';'+rows.map(r=>de(r.eligible[k])).join(';')).join('\n')+'\nFCF status;'+rows.map(r=>r.status).join(';'))};
+$('overview').onclick=()=>page(true);$('company').onclick=()=>page(false);$('range').onchange=$('filter').onchange=board;$('stock').onchange=$('mode').onchange=draw;
+// Analysis pages use only eligible inputs. Raw figures stay in the evidence views.
+const rev='Revenue',op='Operating income',net='Net income',ocf='Operating cash flow',capex='CapEx',fcf='Free cash flow',eps='Diluted EPS',shares='Diluted shares',debt='Total debt',nd='Net debt',gm='Gross margin %',om='Operating margin %',nm='Net margin %',fm='FCF margin %',cagr='Revenue CAGR %',cashBal='Cash',per='FCF per share',cr='Current ratio',roc='ROE %',roa='ROA %';
+const yoy=k=>k+' YoY %',allKeys=[...keys,...Object.keys(stocks.META.FY[0].analysis)];
+const sections=[
+ ['Growth',[rev,op,net,eps,fcf],[[rev,op,net],[yoy(rev),yoy(op),yoy(net)],[eps],[rev,fcf]]],
+ ['Profitability',[gm,om,nm,fm,roa,roc],[[gm,om,nm,fm],[roa,roc],[op,net]]],
+ ['Financial strength',[cashBal,debt,nd,cr,'Working capital','Equity ratio %'],[[cashBal,debt],[nd],['Working capital'],[cr],['Equity ratio %']]],
+ ['Cash flow quality',[ocf,capex,fcf,'FCF / net income %','OCF / net income %','CapEx / revenue %','OCF / CapEx',per],[[ocf,capex,fcf],['OCF / net income %','FCF / net income %'],['CapEx / revenue %'],['OCF / CapEx'],[per]]],
+ ['Shareholder dilution',[shares,yoy(shares),'Revenue per share',per,eps,yoy(eps),yoy(net)],[[shares],['Revenue per share'],[eps,per],[yoy(eps),yoy(net),yoy(shares)]]]
+];
+const chartNames=[['Revenue & earnings','Growth rates','Diluted EPS','Revenue & FCF'],['Margins','ROA & ROE','Earnings'],['Cash & debt','Net debt','Working capital','Current ratio','Equity ratio'],['Cash generation','Cash conversion','Capital intensity','CapEx coverage','FCF per share'],['Diluted shares','Revenue per share','EPS & FCF per share','Growth per share']];
+let focusTicker='META',freq='FY',view='research',selection=[0,0,0,0,0],peers=['META','GOOGL','MSFT'],sortBy=yoy(rev),descending=true,filterText='',watchColumn=yoy(rev),compareColumn=rev;
+const palette=['#58dbbc','#7facff','#f4bd6d','#cba3ff'];
+const label=k=>({[cagr]:'3-year revenue CAGR',[yoy(shares)]:'Dilution YoY',[ocf]:'Operating cash flow',[per]:'FCF per share'}[k]||k.replace(' %',''));
+const brief=k=>({[ocf]:'Operating cash',[fcf]:'FCF',[op]:'Operating income',[shares]:'Diluted shares',[yoy(shares)]:'Dilution',[yoy(rev)]:'Revenue YoY',[yoy(op)]:'Operating YoY',[yoy(net)]:'Net income YoY',[yoy(eps)]:'EPS YoY',[yoy(fcf)]:'FCF YoY',[om]:'Operating margin',[gm]:'Gross margin'}[k]||label(k));
+const unitFor=k=>k.endsWith('%')?'%':k===cr||k==='OCF / CapEx'?'×':k===shares?'m shares':k===eps||k.endsWith('per share')?'USD':'USD bn';
+const divisor=k=>unitFor(k)==='USD bn'?1e9:k===shares?1e6:1;
+const figure=(k,x,prec)=>{if(x==null)return '—';const v=x/divisor(k),u=unitFor(k),digits=prec??(u==='%'?1:Math.abs(v)<1?3:2);return (v!==0&&Math.abs(v)<.5*10**(-digits)?(v<0?'−':'')+'<'+fmt(10**(-digits),digits):fmt(v,digits))+(u==='USD bn'?' bn':u==='×'?'×':' '+u)};
+const value=(r,k)=>r?.eligible[k]??r?.analysis[k]?.value??null;
+const dates=(r,f=freq)=>f==='FY'?r.end.slice(0,4):r.end.slice(5,7)+'/'+r.end.slice(2,4);
+const series=t=>stocks[t][freq],current=t=>series(t)[0],lag=()=>freq==='FY'?1:4;
+const options=(t,blank=false)=>(blank?'<option value="">Add company</option>':'')+tickers.map(x=>'<option value="'+x+'" '+(x===t?'selected':'')+'>'+x+' · '+esc(stocks[x].name)+'</option>').join('');
+const switcher=()=>'<div class=periodSwitch>'+['FY','Q'].map(f=>'<button data-f="'+f+'" class="'+(f===freq?'active':'')+'">'+(f==='FY'?'Annual':'Quarterly')+'</button>').join('')+'</div>';
+const attrs=(t,k,j=0)=>' data-key="'+allKeys.indexOf(k)+'" data-t="'+t+'" data-j="'+j+'"';
+function metricText(r,k){
+ let v=value(r,k),why=r.analysis[k]?.why;
+ if(v!=null)return figure(k,v);
+ if(why&&/^(Turned|Loss|Unchanged|Zero base)/.test(why))return why;
+ return r.checks[k]?.state==='Review'?'Review':'—'
+}
+function trace(t,k,i){
+ let r=series(t)[i];
+ if(keys.includes(k))return inspect(t,freq,i,keys.indexOf(k));
+ let a=r.analysis[k];if(!a)return;
+ let h='<h2>'+t+' · '+label(k)+'</h2>'+chip(a.value==null?'Unavailable':'Calculated')+' &nbsp; '+r.end+'<p>'+esc(a.formula)+'</p>'+pair('Result',figure(k,a.value,5));
+ if(a.why)h+='<div class=note>'+esc(a.why)+'</div>';
+ h+='<h3>Source measures</h3>';
+ for(let [offset,name] of a.refs){
+  let x=series(t)[i+offset];
+  if(x)h+=pair('<button'+attrs(t,name,i+offset)+'>'+name+' · '+x.end+' ↗</button>',figure(name,value(x,name),5))
+ }
+ modal(h)
+}
+document.addEventListener('click',e=>{
+ const target=e.target.closest('[data-key],[data-f],[data-go],[data-sort],[data-chart]');
+ if(!target)return;
+ const d=target.dataset;
+ if(d.key!=null)return trace(d.t,allKeys[+d.key],+d.j);
+ if(d.f){freq=d.f;selection=[0,0,0,0,0];if(freq==='Q'&&[roc,roa,cagr].includes(compareColumn))compareColumn=rev;renderView()}
+ if(d.go){focusTicker=d.go;selection=[0,0,0,0,0];openView('research')}
+ if(d.sort!=null){let k=d.sort==='ticker'?'Ticker':allKeys[+d.sort];descending=sortBy===k?!descending:k!=='Ticker';sortBy=k;listRows()}
+ if(d.chart!=null)cash(d.t,freq,0)
+});
+function delta(t,k){
+ let x=value(current(t),k),y=value(series(t)[lag()],k);
+ if(x==null||y==null)return ['No YoY',''];
+ if(k.endsWith('%'))return [(x>y?'+':'')+fmt(x-y,1)+' pp',x>=y?'rise':'fall'];
+ if(y<=0||x<0)return [metricText(current(t),yoy(k)),''];
+ return [(x>y?'+':'')+fmt((x/y-1)*100,1)+'%',x>=y?'rise':'fall']
+}
+function spark(t,k){
+ let a=series(t).slice().reverse().map(r=>value(r,k)),b=a.filter(x=>x!=null);
+ if(b.length<2)return '';
+ let low=Math.min(...b),high=Math.max(...b),color=b.at(-1)>=b[0]?palette[0]:'#ffac88',p='';
+ a.forEach((v,i)=>{if(v!=null)p+=(a[i-1]==null?'M':'L')+(3+i*78/(a.length-1))+' '+(31-26*(v-low)/(high-low||1))+' '});
+ return '<svg class=mini viewBox="0 0 84 36" aria-hidden=true><path fill="none" stroke="'+color+'" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" d="'+p+'"/></svg>'
+}
+function chart(t,ks,line=false,compact=false){
+ const a=series(t).slice().reverse(),values=a.flatMap(r=>ks.map(k=>value(r,k))).filter(x=>x!=null).map(x=>x/divisor(ks[0]));
+ if(!values.length)return '<p class=flagText>Comparable figures unavailable. Select a measure for details.</p>';
+ let w=520/a.length,top=Math.max(...values),bottom=Math.min(...values);
+ if(!line){top=Math.max(0,top);bottom=Math.min(0,bottom)}
+ let span=top-bottom||Math.abs(top)*.1||1;
+ if(line||bottom<0)bottom-=span*.13;
+ top+=span*.16;
+ const rough=(top-bottom)/4,mag=10**Math.floor(Math.log10(rough)),step=[1,1.25,1.5,2,2.5,3,4,5,6,7.5,8,10].find(x=>x>=rough/mag)*mag;
+ bottom=Math.floor(bottom/step)*step;
+ top=Math.ceil(top/step)*step;
+ const ticks=Math.round((top-bottom)/step);
+ const x=i=>58+w*(i+.5),y=v=>19+(top-v)*184/(top-bottom);
+ const title=ks.map(brief).join(', '),key=(k,j)=>attrs(t,k,a.length-1-j);
+ let h='<div class=legend>'+ks.map((k,i)=>'<span><i style="background:'+palette[i]+'"></i>'+brief(k)+'</span>').join('')+'<small>'+unitFor(ks[0])+'</small></div><div class=chartScroll><svg role="img" aria-label="'+title+'" viewBox="0 0 590 242">';
+ for(let j=0;j<=ticks;j++){
+  const z=bottom+j*step,yp=y(z);
+  h+='<path d="M58 '+yp+' H580" stroke="#304056" stroke-dasharray="3 4"/><text x="50" y="'+(yp+4)+'" text-anchor="end">'+fmt(z,span<1?3:span<10?2:1)+'</text>'
+ }
+ if(bottom<=0&&top>=0)h+='<path d="M58 '+y(0)+' H580" stroke="#698198"/>';
+ a.forEach((r,j)=>{h+='<text x="'+x(j)+'" y="229" text-anchor="middle">'+dates(r)+'</text>'});
+ ks.forEach((k,i)=>{
+  let p='',dots='',previous=false;const bw=Math.min(40,w*.78/ks.length);
+  a.forEach((r,j)=>{
+   let v=value(r,k);
+   if(v==null){previous=false;return}
+   let z=v/divisor(k),yy=y(z),xx=x(j),color=palette[i],tip='<title>'+r.end+' · '+brief(k)+' · '+figure(k,v,3)+'</title>';
+   if(line){
+    p+=(previous?'L':'M')+xx+' '+yy+' ';previous=true;
+    dots+='<circle'+key(k,j)+' cx="'+xx+'" cy="'+yy+'" r="5" stroke="#162335" stroke-width="2" fill="'+color+'">'+tip+'</circle>'
+   }else{
+    dots+='<rect'+key(k,j)+' x="'+(xx+(i-ks.length/2)*bw+1.5)+'" width="'+(bw-3)+'" y="'+Math.min(yy,y(0))+'" height="'+Math.max(.7,Math.abs(y(0)-yy))+'" rx="3" fill="'+color+'">'+tip+'</rect>'
+   }
+   if(!compact&&i===0&&freq==='FY'&&(ks.length===1||(!line&&z>0)))dots+='<text class=em text-anchor="middle" pointer-events="none" x="'+(line?xx:xx+(i-(ks.length-1)/2)*bw)+'" y="'+(yy-10)+'">'+fmt(z,1)+'</text>'
+  });
+  if(line)h+='<path d="'+p+'" stroke="'+palette[i]+'" stroke-width="3" stroke-linejoin="round" fill="none"/>';
+  h+=dots
+ });
+ return h+'</svg></div>'
+}
+function listMetrics(i){
+ let ks=sections[i][1].filter(k=>freq==='FY'||![roc,roa].includes(k));
+ if(i===0&&freq==='FY')ks=[...ks,cagr];
+ return ks
+}
+function narrative(t,i){
+ let a=current(t),prev=series(t)[lag()],x=k=>value(a,k),old=k=>value(prev,k);
+ function move(k){
+  let n=x(yoy(k));return n==null?null:brief(k)+(n===0?' was flat':(n>0?' rose ':' fell ')+fmt(Math.abs(n),1)+'%')
+ }
+ if(i===0)return [...[move(rev),move(net)].filter(Boolean),'Changes compare the same fiscal period a year earlier.'].join('. ');
+ if(i===1)return 'Operating margin moved from '+figure(om,old(om))+' to '+figure(om,x(om))+'. '+(freq==='FY'?'Returns use average opening and closing balances.':'ROA and ROE are shown in the annual view.');
+ if(i===2)return (x(nd)==null?'Full borrowing data could not be verified. Select total debt for details.':(x(nd)<0?'Net cash':'Net debt')+' of '+figure(nd,Math.abs(x(nd)))+' excludes marketable securities. '+(a.checks[debt].reason.includes('lease')?'The borrowing line may include finance leases.':''))+' Negative net debt means cash exceeds debt.';
+ if(i===3)return (x(fcf)==null?'FCF excluded. See the cash flow bridge for the reason.': [move(ocf),move(capex)].filter(Boolean).join('. ')+'.')+' '+(t==='META'?'Meta FCF deducts finance lease principal. CapEx here covers property and equipment.':a.definition+'.');
+ return (move(shares)||'Share change unavailable')+'. Weighted average diluted shares reflect both issuance and repurchases. Split adjustments use the filing date.'
+}
+function historyTable(t,ks){
+ return table(['Measure',...series(t).map(r=>r.end)],ks.map(k=>[label(k),...series(t).map((r,j)=>'<button'+attrs(t,k,j)+'>'+metricText(r,k)+'</button>')]))
+}
+function section(t,i){
+ let [name,,sets]=sections[i],ks=listMetrics(i),choice=selection[i],data=sets[choice],line=i===1&&choice!==2||i===4||i===0&&choice===1||data.length===1&&data[0]!==nd;
+ let right=ks.map(k=>'<button class=statrow'+attrs(t,k)+'><span>'+label(k)+'</span><b>'+metricText(current(t),k)+' <em>↗</em></b></button>').join('');
+ let more=i===0?[...ks,...[rev,op,net,eps,fcf].map(yoy)]:i===3?[...ks,yoy(ocf),yoy(capex)]:ks;
+ return '<div class=cap><h2><i>0'+(i+1)+'</i>'+name+'</h2><select aria-label="'+name+' chart" onchange="changePlot('+i+',this.value)">'+chartNames[i].map((s,j)=>freq==='Q'&&i===1&&j===1?'':'<option value="'+j+'" '+(choice===j?'selected':'')+'>'+s+'</option>').join('')+'</select></div><div class=figure><div class=plot>'+chart(t,data,line)+'<div class=caption>'+esc(narrative(t,i))+'</div></div><div class=facts>'+right+(i===3?'<button data-chart="1" data-t="'+t+'">Cash flow bridge ↗</button>':'')+'</div></div><details><summary>All periods &amp; source figures</summary><div class=scroll>'+historyTable(t,more)+'</div></details>'
+}
+function changePlot(i,n){selection[i]=+n;$('area'+i).innerHTML=section(focusTicker,i);alignPlots()}
+function alignPlots(){for(let x of document.querySelectorAll('.chartScroll'))x.scrollLeft=x.scrollWidth}
+function companyPage(){
+ let t=focusTicker,a=current(t),c=stocks[t],bad=keys.filter(k=>!(k in a.eligible)),rates=[yoy(rev),yoy(fcf)].map(k=>value(a,k));
+ let note=rates.every(v=>v!=null)?'Year over year, revenue '+(rates[0]>=0?'grew ':'fell ')+fmt(Math.abs(rates[0]),1)+'% and free cash flow '+(rates[1]>=0?'grew ':'fell ')+fmt(Math.abs(rates[1]),1)+'%.':'See the cash flow section for input availability and the company’s spending definition.';
+ if(t==='META'&&a.principal!=null&&value(a,fcf)!=null)note='Basic FCF of '+figure(fcf,a.base,3)+' less '+figure(fcf,a.principal,3)+' in finance lease principal gives '+figure(fcf,value(a,fcf),3)+' in FCF.';
+ if(t==='META'&&a.issues.includes('Input conflict'))note='Quarterly operating cash flow differs between the earnings release and the cumulative filing calculation. See the cash flow bridge.';
+ if(bad.length)note+=' Excluded this period · '+bad.join(', ')+'.';
+ let h='<div class=spread><div class=companyTitle><div class=monogram>'+t.slice(0,2)+'</div><div><div class=eyebrow>'+t+' &nbsp; / &nbsp; Company analysis</div><h1>'+esc(c.name)+'</h1><small>'+(freq==='FY'?'Fiscal year':'Quarter')+' ended '+a.end+' &nbsp; · &nbsp; USD</small></div></div><div class=hrow><select id=pick aria-label="Select company" onchange="focusTicker=this.value;renderView()">'+options(t)+'</select>'+switcher()+'</div></div>';
+ h+='<div class=kpi>'+[rev,om,net,fcf].map(k=>{
+  let [d,cls]=delta(t,k);
+  return '<button class=metric'+attrs(t,k)+'><div class=tileTop><small>'+label(k)+'</small><span>↗</span></div><strong>'+metricText(a,k)+'</strong><span class="mov '+cls+'">'+d+(cls?' YoY':'')+'</span>'+spark(t,k)+'</button>'
+ }).join('')+'</div>';
+ h+='<div class=readout><div>'+esc(note)+'</div><button onclick="companyAudit()">'+(keys.length-bad.length)+' / '+keys.length+' eligible &nbsp; ↗</button></div>';
+ h+='<nav class=pillars>'+sections.map(([n],i)=>'<a href="#area'+i+'"><i>0'+(i+1)+'</i>'+n+'</a>').join('')+'</nav>';
+ h+=sections.map((_,i)=>'<div id=area'+i+' class=surface>'+section(t,i)+'</div>').join('');
+ $('research').innerHTML=h;
+}
+function companyAudit(){home();$('ticker').value=focusTicker;report('matrix');window.scrollTo(0,0)}
+const watchKeys=[rev,yoy(rev),om,nm,cr,nd,fcf,fm,yoy(shares)];
+function rankings(){
+ return tickers.filter(t=>(t+' '+stocks[t].name).toLowerCase().includes(filterText.toLowerCase().trim())).sort((a,b)=>{
+  let x=sortBy==='Ticker'?a:value(current(a),sortBy),y=sortBy==='Ticker'?b:value(current(b),sortBy);
+  if(x==null||y==null)return (x==null)-(y==null);
+  return (descending?-1:1)*(typeof x==='number'?x-y:x.localeCompare(y))
+ })
+}
+function measureButton(t,k){return '<button'+attrs(t,k)+'>'+metricText(current(t),k)+'</button>'}
+function listRows(){
+ const a=rankings(),k=watchColumn;
+ let measures=watchKeys.includes(k)?watchKeys:[k,...watchKeys];
+ $('watchTable').innerHTML=table(['Ticker',...measures].map(z=>'<button data-sort="'+(z==='Ticker'?'ticker':allKeys.indexOf(z))+'">'+brief(z)+(z===sortBy?descending?' ↓':' ↑':' ↕')+'</button>').toSpliced(1,0,'Period end'),a.map(t=>['<button data-go="'+t+'"><strong style="font:600 14px system-ui;margin:0">'+t+'</strong></button>',current(t).end,...measures.map(k=>measureButton(t,k))]));
+ $('shown').textContent=a.length+' companies';
+}
+function availableKeys(){return allKeys.filter(k=>freq==='FY'||![roc,roa,cagr].includes(k))}
+function metricOptions(k){return availableKeys().map(x=>'<option value="'+x+'" '+(x===k?'selected':'')+'>'+label(x)+'</option>').join('')}
+function portfolio(){
+ if(!availableKeys().includes(watchColumn)){watchColumn=yoy(rev);sortBy=watchColumn}
+ $('research').innerHTML='<div id=portfolio><div class=spread><h1>Watchlist</h1>'+switcher()+'</div><p class=subhead>Latest fiscal periods · USD billions unless indicated. Select a ticker to open the full analysis or a value to check its source.</p><div class=hrow><input id=find type=search placeholder="Search by ticker or name" aria-label="Company search" value="'+esc(filterText)+'"><select id=rank aria-label="Sort by metric">'+metricOptions(watchColumn)+'</select><small id=shown></small></div><div class=scroll><table id=watchTable></table></div></div>';
+ $('find').oninput=e=>{filterText=e.target.value;listRows()};
+ $('rank').onchange=e=>{watchColumn=sortBy=e.target.value;descending=true;listRows()};listRows()
+}
+function peerChange(j,v){if(!v||!peers.includes(v)){peers[j]=v;peers=peers.filter(Boolean);while(peers.length<3)peers.push('')}comparison()}
+function comparison(){
+ let ts=peers.filter(Boolean),k=compareColumn;
+ let h='<div class=spread><h1>Compare companies</h1>'+switcher()+'</div><p class=subhead>Compare up to three companies. Period ends and definitions may differ. Each trend has its own scale.</p><select aria-label="Comparison metric" onchange="compareColumn=this.value;comparison()">'+metricOptions(k)+'</select>';
+ h+='<div class=compareGrid>'+peers.map((t,j)=>'<div class=surface><select aria-label="Company '+(j+1)+'" onchange="peerChange('+j+',this.value)">'+options(t,j>0)+'</select>'+(t?'<small>'+current(t).end+' · '+metricText(current(t),k)+'</small><div class=plot>'+chart(t,[k],true,true)+'</div>':'')+'</div>').join('')+'</div>';
+ let groups=sections.map((_,i)=>listMetrics(i));groups[0].push(...[rev,op,net,eps,fcf].map(yoy));
+ h+=groups.map((arr,i)=>'<div class=surface><h2>'+sections[i][0]+'</h2><div class=scroll><table>'+table(['Measure',...ts.map(t=>'<button data-go="'+t+'">'+t+' ↗</button>')],arr.map(k=>[label(k),...ts.map(t=>measureButton(t,k))]))+'</table></div></div>').join('');
+ $('research').innerHTML=h;for(let [i,s] of [...document.querySelectorAll('.compareGrid select')].entries())for(let opt of s.options)opt.disabled=!!opt.value&&peers.includes(opt.value)&&peers[i]!==opt.value
+}
+function hideResearch(){
+ $('research').hidden=true;for(let b of document.querySelectorAll('.tab button'))b.classList.remove('active')
+}
+function openView(name){
+ hideResearch();view=name;
+ for(let id of ['universe','quality','statements'])$(id).hidden=true;
+ $('research').hidden=false;$(name+'Tab').classList.add('active');renderView();window.scrollTo(0,0)
+}
+function renderView(){
+ $('research').classList.toggle('quarter',freq==='Q');
+ if(view==='research')companyPage();else if(view==='list')portfolio();else comparison();
+ $('stock').value=focusTicker;$('range').value=$('mode').value=freq;alignPlots()
+}
+function exportAnalysis(){
+ const ts=view==='research'?[focusTicker]:view==='list'?rankings():peers.filter(Boolean);
+ let a=[['Ticker','Frequency','End','Measure','Eligible value','Unit','Status','Formula or note']];
+ for(let t of ts)for(let r of series(t))for(let k of availableKeys()){
+  let m=r.analysis[k],p=r.checks[k];
+  a.push([t,freq,r.end,k,de(value(r,k)),divisor(k)===1?unitFor(k):k===shares?'shares':'USD',p?.state||(m.value!=null?'Calculated':'Unavailable'),p?.reason||m.why||m.formula])
+ }
+ download('Abiram-'+(view==='research'?focusTicker:view)+'-'+freq+'.csv','\ufeff'+a.map(row=>row.map(x=>'"'+String(x).replaceAll('"','""')+'"').join(';')).join('\r\n'))
+}
+for(let n of ['research','list','compare'])$(n+'Tab').onclick=()=>openView(n);
+openView('research')
+
 </script></html>

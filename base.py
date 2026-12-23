@@ -22,7 +22,13 @@ def extract(data,cik,t):
         tags.update({'_pretax':'IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest','_other':'OtherNonoperatingIncomeExpense','_interest':'InterestExpenseNonoperating','_debtGain':'GainsLossesOnExtinguishmentOfDebt','_rd':'ResearchAndDevelopmentExpense','_sga':'SellingGeneralAndAdministrativeExpense','_impair':'GoodwillAndIntangibleAssetImpairment AssetImpairmentCharges'})
     if int(data['cik'])!=int(cik):raise ValueError('Issuer mismatch')
     instant={'Cash','Assets','Equity','Current assets','Current liabilities','_liab','_total','_allEquity','_cashTotal'}
+    from debt import columns,LEASE
+    tags.update(columns(t))
+    instant.update(columns(t))
+    if t=='META':tags[LEASE]='FinanceLeasePrincipalPayments'
     facts=data['facts']['us-gaap']
+    from debt import unexpected
+    other_debt=unexpected(t,facts)
     index={}
     for i,(name,choices) in enumerate(tags.items()):
         index[name]={}
@@ -60,6 +66,11 @@ def extract(data,cik,t):
             if parts:
                 v=parts[0]['val']-(parts[1]['val'] if len(parts)>1 else 0)
                 out[name]=[v, ' − '.join(a['tag'] for a in parts),[[a['accn'],a['filed'],a.get('start',''),a['end'],a['val']] for a in parts]]
+        # Debt components must come from the same statement vintage.
+        if 'Assets' in out:
+            acc=out['Assets'][2][0][0]
+            for k in columns(t):
+                if k in out and out[k][2][0][0]!=acc:del out[k]
         def calc(name,a,b,op='÷'):
             if a in out and b in out:
                 x,y=out[a][0],out[b][0]
@@ -69,5 +80,9 @@ def extract(data,cik,t):
         for k,m in [('Gross profit','Gross'),('Operating income','Operating'),('Net income','Net'),('Free cash flow','FCF')]:calc(m+' margin %',k,'Revenue')
         calc('Current ratio','Current assets','Current liabilities')
         assert out['Revenue'][0]>0
-        return dict(start=s,end=e,values=out)
+        result=dict(start=s,end=e,values=out)
+        if 'Assets' in out:
+            other=sorted(k for accession,end,k in other_debt if accession==acc and end==e)
+            if other:result['unmappedDebt']=other
+        return result
     return {p:[row(p,e) for e in sorted((e for typ,e in periods if typ==p),reverse=True)[:n]] for p,n in [('FY',5),('Q',8)]}

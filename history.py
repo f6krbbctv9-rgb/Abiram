@@ -33,11 +33,11 @@ def compare(result,prior,label):
                     before=p.get('checks',{}).get(k,{}).get('state')
                     after=r['checks'][k]['state']
                     if a is not None and not (isinstance(a,(float,int)) and math.isfinite(a)):continue
-                    kind='Recovered' if a is None and b is not None else 'Removed' if b is None and a is not None else 'Revised' if a!=b else 'Status' if before and before!=after else ''
+                    kind='New metric' if k not in prior.get('metrics',metrics[:19]) and b is not None else 'Recovered' if a is None and b is not None else 'Removed' if b is None and a is not None else 'Revised' if a!=b else 'Status' if before and before!=after else ''
                     if kind:changes.append([t,freq,r['end'],k,a,b,kind,before,after])
     result['comparison']=dict(source=label,date=str(date.fromisoformat(prior['date'])),changes=changes)
     trend=[]
     for day,n,m in prior.get('trend',[])[-30:]:
         if isinstance(n,int) and isinstance(m,int) and date.fromisoformat(day)<date.fromisoformat(result['date']):trend.append([day,n,m])
     cnt=result['counts']
-    result['trend']=trend[-29:]+[[result['date'],cnt.get('Verified',0)+cnt.get('Calculated',0),sum(cnt.values())]]
+    result['trend']=trend[-29:]+[[result['date'],cnt.get('Verified',0)+cnt.get('Calculated',0)+cnt.get('Calculated & Reconciled',0),sum(cnt.values())]]

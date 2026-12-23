@@ -1,4 +1,4 @@
-"""Re-read filed cash-flow inputs in inline XBRL. Ignore segment contexts."""
+"""Re-read financial facts in inline XBRL. Ignore segment contexts."""
 from lxml import etree as ET, html
 from decimal import Decimal
 from pathlib import Path
@@ -43,14 +43,18 @@ def ix(data,c):
         context=ctx.get(x.get('contextRef'))
         if not context:continue
         v=''.join(x.itertext()).strip().replace(',','').replace(' ','')
-        if v in ['—','–','-']:v='0'
+        if x.get('format','').endswith(':fixed-zero') or v in ['—','–','-']:v='0'
         try:n=Decimal(v)*Decimal(10)**int(x.get('scale',0))*(-1 if x.get('sign')=='-' else 1)
         except:continue
         if not n.is_finite():continue
         k=x.get('name')
         row=next(x.iterancestors('{*}tr'),None)
         label=' '.join(''.join(row.itertext()).split())[:110] if row is not None else ''
-        nums[(*context,k,unit[x.get('unitRef')])].append([float(n),x.get('id') or '',label])
+        amount=[float(n),x.get('id') or '',label]
+        dec=x.get('decimals','INF')
+        if dec.lstrip('-').isdigit() and -15<=int(dec)<0:
+            amount.append(10**(-int(dec))/2)
+        nums[(*context,k,unit[x.get('unitRef')])].append(amount)
     return nums
 def audit(t,c,rr,rows):
     docs=dict(zip(rr['accessionNumber'],rr['primaryDocument']))
@@ -85,17 +89,25 @@ def audit(t,c,rr,rows):
         for s,e,tag,k,val,r,j in requests:
             unit={'Diluted EPS':('USD','shares'),'Diluted shares':('shares',)}.get(k,('USD',))
             hits=facts.get((s,e,'us-gaap:'+tag,unit),[])
+            # Textual notes often round the precise balance-sheet number.
+            # Require an exact occurrence and agreement at each occurrence's
+            # own declared precision. Do not tolerate competing exact amounts.
+            if k.startswith('_debt') and k!='_debtGain':
+                if all(abs(h[0]-val)<=(h[3] if len(h)>3 else 0) for h in hits):
+                    hits=[h for h in hits if h[0]==val]
             if k=='Diluted shares' and t=='ADBE' and all(abs(x[0]-val)<=500000 for x in hits):hits=[x for x in hits if x[0]==val]
             if {x[0] for x in hits}!={val}:
                 print('Conflict',t,id,k,s,e,val,hits[:2],flush=True)
                 if k in ('Operating cash flow','CapEx','Revenue'):raise ValueError('Core source mismatch')
                 r.setdefault('conflicts',{})[k]=src
                 continue
-            _,anchor,label=hits[0]
+            if t=='AAPL' and k=='_debtLongTermDebt' and len(hits[0])>3:
+                r['termTolerance']=hits[0][3]
+            _,anchor,label=hits[0][:3]
             r['links'][k].append([j,src+('#'+anchor if anchor else ''),label])
             if t=='AMZN' and k=='CapEx':
                 extra=[v[0] for (b,d,concept,u),v in facts.items() if b==s and d==e and u==('USD',) and concept.lower().startswith('amzn:proceedsfromproperty')]
-                if extra:r.setdefault('proceeds',[]).append([j,*extra[0],src])
+                if extra:r.setdefault('proceeds',[]).append([j,*extra[0][:3],src])
     for f in ('Q','FY'):
         for r in rows[f]:
             for a in r['links'].values():a.sort()
