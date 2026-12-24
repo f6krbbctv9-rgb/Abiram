@@ -70,7 +70,7 @@ const V16 = (() => {
     add(id,eps*s.pe*factor**5+payout);continue
    }
    if(!within(s.term,-2,5)||r<=h){block(id,'Terminal growth must be below required return');continue}
-   if(!positive(T)||!finite(F)){block(id,'Trailing revenue or FCF excluded · see financial inputs');continue}
+   if(!positive(T)||!finite(F)){block(id,'Trailing revenue or FCF excluded · see Financials');continue}
    let result;
    if(id==='N'){
     if(!positive(hist.margin)||!positive(F)){block(id,'Requires positive normalized margin and trailing FCF');continue}
@@ -88,5 +88,43 @@ const V16 = (() => {
   else add('S',usd);
   return {rank,group,note,rows,shares,eps,div,start,target,hist,base,day,usd,url,current};
  }
- return {policy,external,methods,preset,calculate};
+ // Historical PEG uses reported EPS with a complete comparable, positive base.
+ function peg(c,pe){
+  const years=c.FY.slice(0,4);
+  if(years.length!==4||!years.every((r,i)=>{
+   const days=(Date.parse(r.end)-Date.parse(r.start))/86400000+1;
+   return days>=350&&days<=380&&positive(r.eligible['Diluted EPS'])&&(!i||Date.parse(years[i-1].start)-Date.parse(r.end)===86400000)
+  }))return {value:null,why:'Needs four consecutive positive fiscal EPS figures'};
+  const growth=100*(Math.cbrt(years[0].eligible['Diluted EPS']/years[3].eligible['Diluted EPS'])-1);
+  return {growth,value:positive(pe)&&positive(growth)?pe/growth:null,
+   why:!positive(pe)?'Positive P/E unavailable':!positive(growth)?'EPS growth is not positive':null}
+ }
+ function expectations(t,c,s,fx,price,today){
+  const calc=growth=>calculate(t,c,fx,price,{...s,growth},today);
+  const check=calc(0);
+  // Same normalized basis across issuers. If negative FCF, use an explicit
+  // revenue and margin path. Negative early years remain signed.
+  const id=check.rows.N.v!=null?'N':(check.rows.R.series||check.rows.R.why==='No positive present value under these assumptions')?'R':null;
+  if(!id)return {why:check.rows.R.why};
+  const start=id==='N'?check.base*check.hist.margin:check.base;
+  const amount=g=>discounted(start,g/100,s.rate/100,s.term/100,id==='N'?1:check.start,id==='N'?1:check.target).total/check.shares/fx;
+  function solve(target){
+   if(!positive(target))return null;
+   let lo=-50,hi=50;
+   if(amount(lo)>target||amount(hi)<target)return null;
+   for(let i=0;i<55;i++){
+    const mid=(lo+hi)/2;
+    if(amount(mid)<target)lo=mid;else hi=mid
+   }
+   const x=(lo+hi)/2;
+   return Math.abs(amount(x)-target)<target*1e-8?x:null
+  }
+  const mos=within(s.mos,0,80)?1-s.mos/100:null;
+  return {id,required:solve(price),safe:mos?solve(price/mos):null,
+   sensitivity:[10,15,20,25].map(g=>{
+    const v=amount(g);
+    return {g,v:positive(v)?v:null,entry:positive(v)&&mos?v*mos:null}
+   })};
+ }
+ return {policy,external,methods,preset,calculate,peg,expectations};
 })();

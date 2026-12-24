@@ -2,7 +2,7 @@
 
 Open [Abiram](https://f6krbbctv9-rgb.github.io/Abiram/). Company opens on Meta's revenue breakdown and business assessment. Performance has the Annual and Quarterly chart controls. All five sections appear on the same page. Select a chart series from a menu, then a point, bar or figure to inspect it. Missing values create gaps. The data date belongs to each company and may differ between companies.
 
-Watchlist searches 25 issuers and sorts eligible measures. Compare allows up to three issuers. Its small charts use independent scales. Financials and Cash flow retain evidence for blocked amounts. Data quality covers 21 core measures including total and net debt. The Changes view compares matching periods with the previous dashboard, including definition changes. An update does not establish a formal restatement.
+Compare allows up to three issuers. Its small charts use independent scales. Financials and Cash flow retain evidence for blocked amounts. Data quality covers 21 core measures including total and net debt. The Changes view compares matching periods with the previous dashboard, including definition changes. An update does not establish a formal restatement.
 
 ## Data quality
 
@@ -50,7 +50,7 @@ GitHub Actions requests a price refresh at minute 23 from 07 through 21 UTC on w
 
 ## Rebuild and export
 
-CSV on Company, Watchlist or Compare exports eligible values, units and status for the selected companies and frequency. Data quality CSV retains raw numbers alongside eligibility and evidence links. Full JSON includes the analysis, sources and checks. Up to 30 build dates are retained if available, with a labeled local or V1.1 reference fallback.
+CSV on Company, Valuation or Compare exports eligible values, units and status for the selected companies and frequency. Data quality CSV retains raw numbers alongside eligibility and evidence links. Full JSON includes the analysis, sources and checks. Up to 30 build dates are retained if available, with a labeled local or V1.1 reference fallback.
 
 To rebuild the 23 December 2026 snapshot with Python 3.12 from the repository root, run
 
@@ -78,7 +78,7 @@ The underlying financial snapshot remains schema 1.4. The UI adds a separate 5-y
 
 ### Release changes · 24 December 2026
 
-Adds ranked valuations for the existing watchlist except ADI. ADI's financial data remains intact. The original CRM, MRVL and MU manual calculators are available under Legacy, now with the same 10% margin of safety. Their cash-flow presets do not supply V1.6 estimates. No schema, financial extraction or scheduling changes. The new implementation consists of valuation16.js, policy16.json, sws16.json, build-time embedding, template controls and test16.py invoked by verify.py.
+Adds ranked valuations for the existing company set except ADI. ADI's financial data remains intact. The original CRM, MRVL and MU manual calculators are available under Legacy, now with the same 10% margin of safety. Their cash-flow presets do not supply V1.6 estimates. No schema, financial extraction or scheduling changes. The new implementation consists of valuation16.js, policy16.json, sws16.json, build-time embedding, template controls and test16.py invoked by verify.py.
 
 Each policy row records the preference order, scenario family, reasoning, and reviewed 10-K and 10-Q accessions. N means normalized, E earnings, R revenue and margin. Preference is a research judgement. It does not reflect projected return or company quality. A grey row takes priority over the ranking. The Watchlist never substitutes another method for a blocked primary. Sort upside by selecting its heading. Compare uses the same in-tab assumptions as Valuation. The JSON download remains the financial snapshot.
 
@@ -117,4 +117,34 @@ These are manually verified references without automated scraping. After seven c
 
 ### Verification
 
-Run the offline commands above with Node.js 20+ available. The independent Python checks compare browser model results for all 24 companies across three scenarios with a backwards discount calculation. Test FX and prices are isolated from the published build. Missing dependencies, filing changes, outdated external data and invalid discount spreads are tested. On GitHub Actions, verify.py also runs a temporary headless Chrome smoke test of issuer selection, controls, Watchlist and Compare before Pages upload. Tests validate arithmetic and data handling. They do not establish forecast accuracy.
+Run the offline commands above with Node.js 20+ available. The independent Python checks compare browser model results for all 24 companies across three scenarios with a backwards discount calculation. Test FX and prices are isolated from the published build. Missing dependencies, filing changes, outdated external data and invalid discount spreads are tested. On GitHub Actions, verify.py also runs a temporary headless Chrome smoke test of issuer selection, controls, local approval, undo and Compare before Pages upload. Tests validate arithmetic and data handling. They do not establish forecast accuracy.
+
+## V1.6.1 valuation and data quality
+
+Released 24 December 2026. Multiples precede intrinsic valuation on Valuation and Compare. The Watchlist tab was removed. The detailed trailing inputs and filing evidence remain in Financials.
+
+### Historical PEG
+
+Divide the unrounded trailing P/E defined above by 100 × ((latest fiscal diluted EPS ÷ diluted EPS three fiscal years earlier)^(1/3) − 1). Growth of 10% enters as 10. Use the same SEC-based, split-adjusted EPS series as Financials. Require four consecutive full fiscal years of 350–380 days, all four EPS figures positive and eligible, a positive P/E and positive growth. If any requirement fails, leave PEG blank. A cyclical recovery or low base can make this ratio misleading. The earnings window ends at the last full fiscal year, while P/E uses trailing earnings. Yahoo Finance and analyst growth estimates are excluded.
+
+### Reverse DCF
+
+For each of the 24 companies, solve for constant annual growth in years 1–5 with years 6–10 fading as above. Use normalized cash flow when eligible. When normalized DCF is unavailable and the revenue model has the necessary inputs, solve for sales growth with its initial and target FCF margins. Keep early negative cash flows. Show the growth basis regardless of model rank. Turnarounds need explicit assumptions. Changed filings, missing financials or FX, and invalid discount spreads continue to block calculations.
+
+For price P in EUR, safety fraction m (default 0.10) and the existing per-share DCF V(g), solve V(g) = P and V(g) = P / (1 − m). Hold return, terminal rate, history, margin assumptions, shares and FX fixed. Use 55 bisection steps between −50% and +50% and verify the resulting price within relative error 10⁻⁸. A missing quote or target outside the range has no implied growth result. Manual prices are labelled. The four illustrations use 10%, 15%, 20% and 25% growth and entry price V(g) × (1 − m). They are hypothetical break-even calculations, independent of the selected growth and of Simply Wall St.
+
+Compare operating cash flow, capital spending and FCF over the latest four quarters against the preceding four only when eligible with a positive prior base. Review whether investment is converting to cash and consider cyclicality. The external comparison measures the dated SWS value relative to the selected DCF basis. Its assumptions can differ and the gap alone cannot identify the cause. The external snapshot expires under the V1.6 rules.
+
+### Local decisions
+
+The release snapshot contains 18 Review flags in six quarterly reconciliations for NVIDIA and Meta. Each pending decision links to the SEC earnings exhibit and the underlying filing evidence in USD millions. The user can elect the direct quarterly release basis for the linked measures after inspecting both. No automatic approvals occur. The decision applies to a whole quarter so the inputs and resulting FCF remain consistent.
+
+Eligibility requires the issuer's SEC exhibit, matching filing evidence, a positive eligible revenue figure and an exact reconciliation of reported FCF to operating cash flow less spending and principal. Each disputed filing input may differ by at most USD 2 million. Meta also requires checked lease principal. Missing evidence, failed checks and unrelated exceptions cannot be overridden. Other reconciliation types require separate validation before they can be approved.
+
+Reviewed measures enter the local quarterly calculations. Derived FCF margin can then be calculated. Trailing metrics require all four eligible periods and retain the annual reconciliation limit. Other model checks still apply. The underlying published JSON remains unchanged. The audit CSV separates the original raw value and eligible value. The local date and source basis accompany reviewed measures. Use Manage → Undo review → Undo approval to restore published checks.
+
+Browser storage holds the decision date and an evidence fingerprint for that issuer and period. Changed source data or checks invalidate the approval. Clearing site storage removes it. Another browser or device starts with published exclusions.
+
+### Additional tests
+
+Run python verify.py and python test14.py after building. Test coverage includes independent backwards discounting of the implied growth and sensitivity scenarios, historical PEG eligibility, stale evidence, a changed release amount, failed checks, local restoration and reversal. The Pages browser test checks the order of both valuation sections, the absence of the removed tab, and approval and undo in a temporary browser profile. These tests assess calculations and controls. Future returns remain uncertain.

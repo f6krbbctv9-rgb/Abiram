@@ -77,8 +77,8 @@ def engine16():
 def write(result):
     payload=json.dumps(result,separators=(',',':'),allow_nan=False).replace('<',r'\u003c')
     doc=Path('template.html').read_text(encoding='utf8')
-    check(doc.count('__ENGINE16__')==1,'Valuation template error')
-    doc=doc.replace('__ENGINE16__',engine16())
+    check(doc.count('__ENGINE16__')==doc.count('__REVIEWS161__')==1,'Valuation template error')
+    doc=doc.replace('__ENGINE16__',engine16()).replace('__REVIEWS161__',Path('review161.js').read_text(encoding='utf8'))
     check(doc.count('__DATA__')==1,'Template error')
     folder=Path('public');folder.mkdir(exist_ok=True)
     for k,body in [('data.json',payload),('index.html',doc.replace('__DATA__',payload))]:
