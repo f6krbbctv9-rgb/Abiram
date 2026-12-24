@@ -187,4 +187,5 @@ class Tests(unittest.TestCase):
         result=json.loads(payload)
         self.assertEqual(validate(result['stocks']),result['covered'])
         self.assertEqual(len(result['stocks']),25)
+from test16 import Valuation
 if __name__=='__main__':unittest.main()

@@ -73,3 +73,48 @@ The underlying financial snapshot remains schema 1.4. The UI adds a separate 5-y
 - The calculation approximates equity cash flow assuming no net borrowing. It has no additional net cash/debt adjustment or ongoing dilution deduction. It divides by outstanding common shares (plus 21,778,000 potential common shares from Marvell's Series A preferred, per its reviewed 2026-10-31 10-Q) and ECB USD per EUR. Marvell is valued standalone, excluding the proposed Lumentum transaction. New filings require manual review of the trial assumptions; missing inputs suppress values.
 - The presets are illustrative judgments tied to the reviewed filings, not company guidance for those amounts. Guidance links are contextual evidence. Browser-local control values are not persisted between reloads. Required returns and terminal growth are assumptions, not CAPM estimates.
 - Method reference: [Simply Wall St public documentation](https://github.com/SimplyWallSt/Company-Analysis-Model) (CC BY-NC-SA 4.0 for their published model documentation) and [valuation help center](https://support.simplywall.st/hc/en-us/articles/4751563581071-Understanding-the-Valuation-section-in-the-company-report). The original implementation uses standard DCF mathematics, not SWS code, report contents, or data feeds. Xetra SWS links are for independent manual comparison.
+
+## V1.6 valuation
+
+### Release changes · 24 December 2026
+
+Adds ranked valuations for the existing watchlist except ADI. ADI's financial data remains intact. The original CRM, MRVL and MU manual calculators are available under Legacy, now with the same 10% margin of safety. Their cash-flow presets do not supply V1.6 estimates. No schema, financial extraction or scheduling changes. The new implementation consists of valuation16.js, policy16.json, sws16.json, build-time embedding, template controls and test16.py invoked by verify.py.
+
+Each policy row records the preference order, scenario family, reasoning, and reviewed 10-K and 10-Q accessions. N means normalized, E earnings, R revenue and margin. Preference is a research judgement. It does not reflect projected return or company quality. A grey row takes priority over the ranking. The Watchlist never substitutes another method for a blocked primary. Sort upside by selecting its heading. Compare uses the same in-tab assumptions as Valuation. The JSON download remains the financial snapshot.
+
+### Assumptions
+
+All scenario inputs are illustrative assumptions. No probability weight or claim of forecast accuracy is attached. Reviewed families use the following annual percentages.
+
+| Family | Bear | Base | Bull | Required return |
+|---|---:|---:|---:|---:|
+| Mature | 3 | 6 | 9 | 9 |
+| Established growth | 5 | 10 | 15 | 10 |
+| High growth | 8 | 15 | 22 | 11 |
+| Cycle | 2 | 6 | 10 | 11 |
+| Review (Intel) | Manual | Manual | Manual | Manual |
+
+The selected rate of growth applies to cash flow in N, diluted EPS in E and sales in R. The single rate is a simplifying scenario assumption. Terminal growth defaults to 2.5% and exit P/E to 20×. Both are hypotheses and should be stress-tested. AMAT retains the original pilot's 10% base growth and return and three-year starting margin for reproducibility despite its cycle risk. Intel has no preset recovery margin, growth or discount rate. The models do not infer a turnaround from losses.
+
+### Inputs and scope
+
+Use the eligible trailing totals, eligible annual statement amounts and outstanding common shares from the existing verification pipeline. Annual evidence is available inside each valuation. For trailing values use Financial inputs below the models. All cash flows are whole nominal USD in calculations. The annual display uses USD millions. Convert USD per share to EUR by dividing by the current eligible ECB USD/EUR rate. An absent Xetra quote prevents upside only. Upside equals 100 × (fair value / price − 1). The entry value is fair value × (1 − margin of safety). Values are rounded only for display. Manual quotes affect comparisons only.
+
+The annual window is three consecutive full fiscal years by default, five for cycle profiles, Amazon, Oracle and Intel. Either window can be tested. Historical FCF margin equals total eligible FCF divided by total sales over that window, including negative years. The cycle family uses mean annual sales and mean annual diluted EPS to reduce sensitivity to a single year. Others use trailing sales and latest annual diluted EPS. Neither window guarantees coverage of a full cycle. Acquisitions, changes in share count, splits, capacity investments and one-off effects may affect comparisons. The annual EPS measure can lag current trading results.
+
+### Model calculations
+
+- **N** starts with the sales base multiplied by historical FCF margin. Requires positive historical margin and trailing FCF. No margin override affects this method.
+- **R** grows the sales base. The starting margin equals eligible trailing FCF divided by trailing revenue. It moves linearly from year zero to the assumed margin in year five, then holds. Default target is the selected historical margin except for Intel. A manually entered positive target is a scenario, never a recovered historical fact. Negative early cash flows are retained. The model suppresses nonpositive total present values. A high capital spending year may make recovery assumptions especially uncertain.
+- **Both DCFs** use five years of the selected growth followed by five equal annual steps to terminal growth h. Each annual cash flow is discounted at the required return r. Add year-ten cash flow × (1+h)/(r−h), discounted ten years. Require r greater than h. Divide by verified outstanding shares. FCF approximates equity cash flow with no net borrowing, no separate debt or excess-cash adjustment and no additional ongoing dilution deduction. These models use cash FCF before an economic SBC deduction. Review compensation separately, especially for software. MRVL retains the V1.5 standalone boundary and Series A adjustment of 21,778,000 potential shares. The earnings comparison is withheld pending comparable EPS treatment.
+- **E** discounts year-five diluted EPS × assumed exit P/E for five years. It is a multiple-based cross-check. It needs positive eligible EPS and positive attributable trailing income under the existing parent earnings check. This comparison excludes interim dividends except in the original AMAT example, which also discounts each of five dividends grown at the same rate from [FY2026 declared $2.05 per share, consolidated statements of stockholders’ equity](https://www.sec.gov/Archives/edgar/data/6951/000162828026078645/amat-20261025.htm). The exception applies only to that filing. Price-only values can understate total shareholder proceeds.
+
+### Sources and maintenance
+
+The blue row comes from the US Simply Wall St valuation page linked in every sws16.json record. Each record contains the source date, USD DCF per share and direct URL. Snapshots checked 24 December 2026 by matching ticker, report date, two-stage FCFE description and the separate DCF value per share. No analyst target, narrative, consensus value or underlying analyst forecast was imported. SWS can use analyst inputs internally. The US estimate translated at the dashboard's current ECB rate can differ from a German listing or a historical FX conversion. It is independent of every model input. It never sets an Abiram growth rate or fair value.
+
+These are manually verified references without automated scraping. After seven calendar days (UTC), or on filing change, the USD history and link remain but the comparison is withheld. For updates repeat both value checks and verify the share class and splits. Keep original dates. Never roll a date forward to extend coverage. A new 10-K or 10-Q disables company models until the linked filings, share adjustments and assumptions in policy16.json are reviewed. Rebuild and run all checks. Existing Pages updates pick up the embedded files on each rebuild. For an immediate release of a JSON-only change use the manual workflow.
+
+### Verification
+
+Run the offline commands above with Node.js 20+ available. The independent Python checks compare browser model results for all 24 companies across three scenarios with a backwards discount calculation. Test FX and prices are isolated from the published build. Missing dependencies, filing changes, outdated external data and invalid discount spreads are tested. On GitHub Actions, verify.py also runs a temporary headless Chrome smoke test of issuer selection, controls, Watchlist and Compare before Pages upload. Tests validate arithmetic and data handling. They do not establish forecast accuracy.

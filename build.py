@@ -67,9 +67,18 @@ def markets(result,prior,online):
     from quotes.market import update,listing
     result['market']=update(prior.get('market')) if online else dict(listing=listing,prices={},fx=None,files=0)
     write(result)
+def engine16():
+    script=Path('valuation16.js').read_text(encoding='utf8')
+    for key,path in [('__POLICY16__','policy16.json'),('__SWS16__','sws16.json')]:
+        raw=json.loads(Path(path).read_text(encoding='utf8'))
+        script=script.replace(key,json.dumps(raw,allow_nan=False).replace('<',r'\u003c'))
+    return script
+
 def write(result):
     payload=json.dumps(result,separators=(',',':'),allow_nan=False).replace('<',r'\u003c')
     doc=Path('template.html').read_text(encoding='utf8')
+    check(doc.count('__ENGINE16__')==1,'Valuation template error')
+    doc=doc.replace('__ENGINE16__',engine16())
     check(doc.count('__DATA__')==1,'Template error')
     folder=Path('public');folder.mkdir(exist_ok=True)
     for k,body in [('data.json',payload),('index.html',doc.replace('__DATA__',payload))]:
