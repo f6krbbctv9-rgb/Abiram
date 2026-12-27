@@ -111,4 +111,6 @@ def extend(db,extras):
                     check(sum(r[j+1] for r in p[group])==c['FY'][j]['eligible'][key],t+' '+group)
             c['business']=p
         c.update(ttm=x,extra=inputs,reports=docs)
+        from recovery import supplement as recover_extra
+        recover_extra(t,c)
     print('Supplementary coverage',Counter(k for c in db.values() for k in c['extra']))

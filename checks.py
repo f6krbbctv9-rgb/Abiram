@@ -94,6 +94,8 @@ def universal(db):
                 r['checks']={}
                 for k in [*tags,*(j for j in a if j.startswith('_'))]:evidence(t,c,r,k)
                 assess(t,r,calculate,mark,allowed)
+                from recovery import recover
+                recover(t,c,r,calculate,allowed)
                 if G not in a and t in ('GOOGL','AMZN','META','QCOM','KLAC') and '_cost'in a:
                     calculate(r,G,[R,'_cost'],lambda x,y:x-y,'Revenue − cost of revenue')
                 elif '_cost' in a:

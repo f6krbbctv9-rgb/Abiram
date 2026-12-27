@@ -65,7 +65,7 @@ class Valuation(unittest.TestCase):
         db=json.loads(Path('public/data.json').read_text())['stocks']
         rules=json.loads(Path('policy16.json').read_text())
         ref=json.loads(Path('sws16.json').read_text())
-        self.assertEqual(set(db)-{'ADI'},set(rules))
+        self.assertEqual(set(db),set(rules))
         self.assertEqual(set(rules),set(ref))
         doc=Path('public/index.html').read_text()
         self.assertIn(engine16(),doc)
@@ -210,8 +210,7 @@ class Valuation(unittest.TestCase):
         }
         for (const t of tickers) {
           focusTicker=t;openView('valuation');
-          if(Boolean($('models16'))!==(t!=='ADI'))throw Error(t);
-          if(t==='ADI')continue;
+          if(!$('models16'))throw Error(t);
           checkOrder();
           if(!$('research').textContent.includes('Reverse DCF')||$('research').textContent.includes('Financial inputs'))throw Error(t+' layout');
           if(document.querySelectorAll('#numbers16 .line16').length!==5)throw Error('Missing rows');
@@ -225,6 +224,27 @@ class Valuation(unittest.TestCase):
           if(!reviewItems[0].r.reviewDate)throw Error('Approval');
           reviewDialog(0);$('decide161').click();
           if(reviewItems[0].r.reviewDate)throw Error('Undo');
+        }
+        if(tickers.length!==24)throw Error('Universe');
+        if(secondaryDecision()){
+          if(secondaryDecision().approved)throw Error('Unexpected approval');
+          const savedFx=db.market.fx;
+          db.market.fx={day:new Date().toISOString().slice(0,10),usd:1.0678};
+          manual.GOOGL=276;
+          const before=JSON.stringify(result16('GOOGL'));
+          if(calc14('GOOGL').ratios[5]!=null)throw Error('Unapproved EBITDA');
+          secondaryDialog();$('decide162').click();
+          if(!calc14('GOOGL').secondary||(calc14('GOOGL').ev>0&&!calc14('GOOGL').ratios[5])||JSON.stringify(result16('GOOGL'))!==before)throw Error('Secondary isolation');
+          secondaryDialog();$('decide162').click();
+          if(calc14('GOOGL').secondary||calc14('GOOGL').ratios[5]!=null)throw Error('Secondary undo');
+          delete manual.GOOGL;db.market.fx=savedFx;
+        }
+        for(const [t,k] of [['ORCL','Gross profit'],['CRWD','Total debt']]){
+          if(stocks[t].Q[0].statementProof){
+            inspect(t,'Q',0,keys.indexOf(k));
+            if(!$('detail').textContent.includes('SEC statement calculation'))throw Error('Evidence '+t);
+            $('proof').close();
+          }
         }
         document.body.dataset.checked='complete';
         </script>"""

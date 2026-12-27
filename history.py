@@ -5,17 +5,22 @@ import json,gzip,math
 from checks import metrics
 from datetime import date
 
-def previous(online):
+def previous(online,comparison=False):
+    from quotes.market import listing
+
     if online:
         try:
             with urlopen('https://f6krbbctv9-rgb.github.io/Abiram/data.json',timeout=15) as f:
                 obj=json.loads(f.read(16000000))
-                if len(obj['stocks'])==25 and date.fromisoformat(obj['date'])<=date.today():
+                if comparison and set(listing)<set(obj['stocks']):
+                    obj['stocks']={t:obj['stocks'][t] for t in listing}
+                    obj['trend']=[]
+                if set(obj['stocks'])==set(listing) and date.fromisoformat(obj['date'])<=date.today():
                     return obj,'Previous Pages build'
         except (ValueError,TypeError,KeyError,OSError):pass
         try:
             obj=json.loads(Path('public/data.json').read_text(encoding='utf8'))
-            if len(obj['stocks'])==25:return obj,'Previous local build'
+            if set(obj['stocks'])==set(listing):return obj,'Previous local build'
         except (ValueError,TypeError,KeyError,OSError):pass
     with gzip.open('baseline.json.gz') as f:return json.load(f),'V1.1 reference snapshot'
 

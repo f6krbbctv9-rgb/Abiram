@@ -4,7 +4,7 @@ from releases import sec_release,number
 import re
 def parse_pair(t,r,src,raw,filing,acc):
     col=1 if t in ('GOOGL','AMZN') else 0
-    scale=1000 if t in ('AAPL','LRCX','KLAC','ADI','CRWD','ZS') else 1000000
+    scale=1000 if t in ('AAPL','LRCX','KLAC','CRWD','ZS') else 1000000
     eps=None
     for tr in html.fromstring(raw).xpath('//tr'):
         cells=[' '.join(x.text_content().split()) for x in tr.xpath('./td|./th') if x.text_content().strip() not in ('','$','%')]

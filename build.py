@@ -44,7 +44,7 @@ def live(original,extras):
             extras.pop(t,None)
             print('Excluded supplementary inputs',t,type(exc).__name__)
         out[t]=dict(name=name,issuer=data['entityName'],cik=c,**rows)
-    check(set(out)==set(original),'Watchlist changed. Review mappings before onboarding.')
+    check(set(out)==set(original),'Issuer universe changed. Review mappings before onboarding.')
     return out
 def render(data,stamp):
     db={t:quality(t,copy.deepcopy(c)) for t,c in data.items()}
@@ -59,7 +59,7 @@ def publish(data,stamp,extras=None,online=False):
     from history import compare,previous
     from extension import extend
     extend(result['stocks'],extras or {})
-    prior,label=previous(online)
+    prior,label=previous(online,comparison=True)
     compare(result,prior,label)
     markets(result,prior,online)
 

@@ -7,7 +7,7 @@ class Test(unittest.TestCase):
         db=json.loads(Path('public/data.json').read_text())
         self.assertEqual(db['version'],'1.4')
         self.assertEqual(set(db['stocks']),set(listing))
-        self.assertEqual(len(set(x[1] for x in listing.values())),25)
+        self.assertEqual(len(set(x[1] for x in listing.values())),24)
         for t,c in db['stocks'].items():
             for k in ('Revenue','Operating income','Net income','Free cash flow'):
                 vals=[q['eligible'].get(k) for q in c['Q'][:4]]

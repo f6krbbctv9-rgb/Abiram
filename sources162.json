@@ -1,0 +1,2551 @@
+{
+ "face": {
+  "META": {
+   "2026-03-31": {
+    "url": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026028526/meta-20260331.htm",
+    "current": [
+     [
+      "Accounts payable",
+      13326000000
+     ],
+     [
+      "Operating lease liabilities, current",
+      2414000000
+     ],
+     [
+      "Accrued expenses and other current liabilities",
+      31013000000
+     ]
+    ],
+    "noncurrent": [
+     [
+      "Operating lease liabilities, non-current",
+      25607000000
+     ],
+     [
+      "Long-term debt",
+      58748000000
+     ],
+     [
+      "Long-term income taxes",
+      16849000000
+     ],
+     [
+      "Other liabilities",
+      3612000000
+     ]
+    ],
+    "tag": "_debtLongTermDebtNoncurrent"
+   },
+   "2025-09-30": {
+    "url": "https://www.sec.gov/Archives/edgar/data/1326801/000162828025047240/meta-20250930.htm",
+    "current": [
+     [
+      "Accounts payable",
+      7798000000
+     ],
+     [
+      "Operating lease liabilities, current",
+      2113000000
+     ],
+     [
+      "Accrued expenses and other current liabilities",
+      27047000000
+     ]
+    ],
+    "noncurrent": [
+     [
+      "Operating lease liabilities, non-current",
+      20113000000
+     ],
+     [
+      "Long-term debt",
+      28834000000
+     ],
+     [
+      "Long-term income taxes",
+      11738000000
+     ],
+     [
+      "Other liabilities",
+      12135000000
+     ]
+    ],
+    "tag": "_debtLongTermDebtNoncurrent"
+   },
+   "2025-06-30": {
+    "url": "https://www.sec.gov/Archives/edgar/data/1326801/000162828025036791/meta-20250630.htm",
+    "current": [
+     [
+      "Accounts payable",
+      10271000000
+     ],
+     [
+      "Operating lease liabilities, current",
+      1977000000
+     ],
+     [
+      "Accrued expenses and other current liabilities",
+      25057000000
+     ]
+    ],
+    "noncurrent": [
+     [
+      "Operating lease liabilities, non-current",
+      18751000000
+     ],
+     [
+      "Long-term debt",
+      28832000000
+     ],
+     [
+      "Long-term income taxes",
+      12046000000
+     ],
+     [
+      "Other liabilities",
+      2740000000
+     ]
+    ],
+    "tag": "_debtLongTermDebtNoncurrent"
+   },
+   "2025-03-31": {
+    "url": "https://www.sec.gov/Archives/edgar/data/1326801/000132680125000054/meta-20250331.htm",
+    "current": [
+     [
+      "Accounts payable",
+      8512000000
+     ],
+     [
+      "Operating lease liabilities, current",
+      1976000000
+     ],
+     [
+      "Accrued expenses and other current liabilities",
+      23402000000
+     ]
+    ],
+    "noncurrent": [
+     [
+      "Operating lease liabilities, non-current",
+      18714000000
+     ],
+     [
+      "Long-term debt",
+      28829000000
+     ],
+     [
+      "Long-term income taxes",
+      10991000000
+     ],
+     [
+      "Other liabilities",
+      2760000000
+     ]
+    ],
+    "tag": "_debtLongTermDebtNoncurrent"
+   },
+   "2021-12-31": {
+    "url": "https://www.sec.gov/Archives/edgar/data/1326801/000132680123000013/meta-20221231.htm",
+    "current": [
+     [
+      "Accounts payable",
+      4083000000
+     ],
+     [
+      "Partners payable",
+      1052000000
+     ],
+     [
+      "Operating lease liabilities, current",
+      1127000000
+     ],
+     [
+      "Accrued expenses and other current liabilities",
+      14873000000
+     ]
+    ],
+    "noncurrent": [
+     [
+      "Operating lease liabilities, non-current",
+      12746000000
+     ],
+     [
+      "Long-term debt",
+      0
+     ],
+     [
+      "Other liabilities",
+      7227000000
+     ]
+    ],
+    "tag": "_debtLongTermDebtNoncurrent"
+   }
+  },
+  "QCOM": {
+   "2025-12-28": {
+    "url": "https://www.sec.gov/Archives/edgar/data/804328/000080432826000017/qcom-20251228.htm",
+    "current": [
+     [
+      "Trade accounts payable",
+      2709000000
+     ],
+     [
+      "Payroll and other benefits related liabilities",
+      1505000000
+     ],
+     [
+      "Unearned revenues",
+      379000000
+     ],
+     [
+      "Other current liabilities",
+      5229000000
+     ]
+    ],
+    "noncurrent": [
+     [
+      "Unearned revenues",
+      79000000
+     ],
+     [
+      "Long-term debt",
+      14817000000
+     ],
+     [
+      "Other liabilities",
+      5243000000
+     ]
+    ],
+    "tag": "_debtLongTermDebt"
+   }
+  },
+  "KLAC": {
+   "2026-09-30": {
+    "url": "https://www.sec.gov/Archives/edgar/data/319201/000031920126000034/klac-20260930.htm",
+    "current": [
+     [
+      "Accounts payable",
+      740743000
+     ],
+     [
+      "Deferred system revenue",
+      843008000
+     ],
+     [
+      "Deferred service revenue",
+      634232000
+     ],
+     [
+      "Other current liabilities",
+      2337103000
+     ]
+    ],
+    "noncurrent": [
+     [
+      "Long-term debt",
+      5723289000
+     ],
+     [
+      "Deferred tax liabilities",
+      452541000
+     ],
+     [
+      "Deferred service revenue",
+      230562000
+     ],
+     [
+      "Other non-current liabilities",
+      919850000
+     ]
+    ],
+    "tag": "_debtLongTermDebt"
+   },
+   "2026-06-30": {
+    "url": "https://www.sec.gov/Archives/edgar/data/319201/000031920126000034/klac-20260930.htm",
+    "current": [
+     [
+      "Accounts payable",
+      623668000
+     ],
+     [
+      "Deferred system revenue",
+      932901000
+     ],
+     [
+      "Deferred service revenue",
+      604127000
+     ],
+     [
+      "Other current liabilities",
+      2144231000
+     ]
+    ],
+    "noncurrent": [
+     [
+      "Long-term debt",
+      5887415000
+     ],
+     [
+      "Deferred tax liabilities",
+      473648000
+     ],
+     [
+      "Deferred service revenue",
+      238111000
+     ],
+     [
+      "Other non-current liabilities",
+      697614000
+     ]
+    ],
+    "tag": "_debtLongTermDebt"
+   },
+   "2026-03-31": {
+    "url": "https://www.sec.gov/Archives/edgar/data/319201/000031920126000016/klac-20260331.htm",
+    "current": [
+     [
+      "Accounts payable",
+      515009000
+     ],
+     [
+      "Deferred system revenue",
+      620839000
+     ],
+     [
+      "Deferred service revenue",
+      576503000
+     ],
+     [
+      "Other current liabilities",
+      2039204000
+     ]
+    ],
+    "noncurrent": [
+     [
+      "Long-term debt",
+      5887063000
+     ],
+     [
+      "Deferred tax liabilities",
+      444182000
+     ],
+     [
+      "Deferred service revenue",
+      251563000
+     ],
+     [
+      "Other non-current liabilities",
+      708657000
+     ]
+    ],
+    "tag": "_debtLongTermDebt"
+   },
+   "2025-12-31": {
+    "url": "https://www.sec.gov/Archives/edgar/data/319201/000031920126000008/klac-20251231.htm",
+    "current": [
+     [
+      "Accounts payable",
+      425189000
+     ],
+     [
+      "Deferred system revenue",
+      858088000
+     ],
+     [
+      "Deferred service revenue",
+      599254000
+     ],
+     [
+      "Other current liabilities",
+      2099941000
+     ]
+    ],
+    "noncurrent": [
+     [
+      "Long-term debt",
+      5886128000
+     ],
+     [
+      "Deferred tax liabilities",
+      452678000
+     ],
+     [
+      "Deferred service revenue",
+      270549000
+     ],
+     [
+      "Other non-current liabilities",
+      662670000
+     ]
+    ],
+    "tag": "_debtLongTermDebt"
+   },
+   "2025-09-30": {
+    "url": "https://www.sec.gov/Archives/edgar/data/319201/000031920125000034/klac-20250930.htm",
+    "current": [
+     [
+      "Accounts payable",
+      429836000
+     ],
+     [
+      "Deferred system revenue",
+      818807000
+     ],
+     [
+      "Deferred service revenue",
+      604752000
+     ],
+     [
+      "Other current liabilities",
+      2196575000
+     ]
+    ],
+    "noncurrent": [
+     [
+      "Long-term debt",
+      5885193000
+     ],
+     [
+      "Deferred tax liabilities",
+      464519000
+     ],
+     [
+      "Deferred service revenue",
+      287133000
+     ],
+     [
+      "Other non-current liabilities",
+      646088000
+     ]
+    ],
+    "tag": "_debtLongTermDebt"
+   }
+  },
+  "NOW": {
+   "2026-03-31": {
+    "url": "https://www.sec.gov/Archives/edgar/data/1373715/000137371526000056/now-20260331.htm",
+    "current": [
+     [
+      "Accounts payable",
+      427000000
+     ],
+     [
+      "Accrued expenses and other current liabilities",
+      1408000000
+     ],
+     [
+      "Current portion of deferred revenue",
+      8030000000
+     ],
+     [
+      "Current portion of operating lease liabilities",
+      118000000
+     ]
+    ],
+    "noncurrent": [
+     [
+      "Deferred revenue, less current portion",
+      99000000
+     ],
+     [
+      "Operating lease liabilities, less current portion",
+      822000000
+     ],
+     [
+      "Long-term debt, net",
+      1491000000
+     ],
+     [
+      "Other long-term liabilities",
+      258000000
+     ]
+    ],
+    "tag": "_debtConvertibleLongTermNotesPayable"
+   },
+   "2025-09-30": {
+    "url": "https://www.sec.gov/Archives/edgar/data/1373715/000137371525000309/now-20250930.htm",
+    "current": [
+     [
+      "Accounts payable",
+      146000000
+     ],
+     [
+      "Accrued expenses and other current liabilities",
+      1267000000
+     ],
+     [
+      "Current portion of deferred revenue",
+      6347000000
+     ],
+     [
+      "Current portion of operating lease liabilities",
+      107000000
+     ]
+    ],
+    "noncurrent": [
+     [
+      "Deferred revenue, less current portion",
+      115000000
+     ],
+     [
+      "Operating lease liabilities, less current portion",
+      804000000
+     ],
+     [
+      "Long-term debt, net",
+      1491000000
+     ],
+     [
+      "Other long-term liabilities",
+      211000000
+     ]
+    ],
+    "tag": "_debtConvertibleLongTermNotesPayable"
+   },
+   "2025-06-30": {
+    "url": "https://www.sec.gov/Archives/edgar/data/1373715/000137371525000276/now-20250630.htm",
+    "current": [
+     [
+      "Accounts payable",
+      211000000
+     ],
+     [
+      "Accrued expenses and other current liabilities",
+      1378000000
+     ],
+     [
+      "Current portion of deferred revenue",
+      6802000000
+     ],
+     [
+      "Current portion of operating lease liabilities",
+      104000000
+     ]
+    ],
+    "noncurrent": [
+     [
+      "Deferred revenue, less current portion",
+      110000000
+     ],
+     [
+      "Operating lease liabilities, less current portion",
+      815000000
+     ],
+     [
+      "Long-term debt, net",
+      1490000000
+     ],
+     [
+      "Other long-term liabilities",
+      209000000
+     ]
+    ],
+    "tag": "_debtConvertibleLongTermNotesPayable"
+   },
+   "2025-03-31": {
+    "url": "https://www.sec.gov/Archives/edgar/data/1373715/000137371525000126/now-20250331.htm",
+    "current": [
+     [
+      "Accounts payable",
+      309000000
+     ],
+     [
+      "Accrued expenses and other current liabilities",
+      1109000000
+     ],
+     [
+      "Current portion of deferred revenue",
+      6737000000
+     ],
+     [
+      "Current portion of operating lease liabilities",
+      103000000
+     ]
+    ],
+    "noncurrent": [
+     [
+      "Deferred revenue, less current portion",
+      117000000
+     ],
+     [
+      "Operating lease liabilities, less current portion",
+      806000000
+     ],
+     [
+      "Long-term debt, net",
+      1490000000
+     ],
+     [
+      "Other long-term liabilities",
+      162000000
+     ]
+    ],
+    "tag": "_debtConvertibleLongTermNotesPayable"
+   },
+   "2024-12-31": {
+    "url": "https://www.sec.gov/Archives/edgar/data/1373715/000137371526000007/now-20251231.htm",
+    "current": [
+     [
+      "Accounts payable",
+      68000000
+     ],
+     [
+      "Accrued expenses and other current liabilities",
+      1369000000
+     ],
+     [
+      "Current portion of deferred revenue",
+      6819000000
+     ],
+     [
+      "Current portion of operating lease liabilities",
+      102000000
+     ]
+    ],
+    "noncurrent": [
+     [
+      "Deferred revenue, less current portion",
+      95000000
+     ],
+     [
+      "Operating lease liabilities, less current portion",
+      687000000
+     ],
+     [
+      "Long-term debt, net",
+      1489000000
+     ],
+     [
+      "Other long-term liabilities",
+      145000000
+     ]
+    ],
+    "tag": "_debtConvertibleLongTermNotesPayable"
+   },
+   "2023-12-31": {
+    "url": "https://www.sec.gov/Archives/edgar/data/1373715/000137371525000010/now-20241231.htm",
+    "current": [
+     [
+      "Accounts payable",
+      126000000
+     ],
+     [
+      "Accrued expenses and other current liabilities",
+      1365000000
+     ],
+     [
+      "Current portion of deferred revenue",
+      5785000000
+     ],
+     [
+      "Current portion of operating lease liabilities",
+      89000000
+     ]
+    ],
+    "noncurrent": [
+     [
+      "Deferred revenue, less current portion",
+      81000000
+     ],
+     [
+      "Operating lease liabilities, less current portion",
+      707000000
+     ],
+     [
+      "Long-term debt, net",
+      1488000000
+     ],
+     [
+      "Other long-term liabilities",
+      118000000
+     ]
+    ],
+    "tag": "_debtConvertibleLongTermNotesPayable"
+   },
+   "2022-12-31": {
+    "url": "https://www.sec.gov/Archives/edgar/data/1373715/000137371524000030/now-20231231.htm",
+    "current": [
+     [
+      "Accounts payable",
+      274000000
+     ],
+     [
+      "Accrued expenses and other current liabilities",
+      975000000
+     ],
+     [
+      "Current portion of deferred revenue",
+      4660000000
+     ],
+     [
+      "Current portion of operating lease liabilities",
+      96000000
+     ]
+    ],
+    "noncurrent": [
+     [
+      "Deferred revenue, less current portion",
+      70000000
+     ],
+     [
+      "Operating lease liabilities, less current portion",
+      650000000
+     ],
+     [
+      "Long-term debt, net",
+      1486000000
+     ],
+     [
+      "Other long-term liabilities",
+      56000000
+     ]
+    ],
+    "tag": "_debtConvertibleLongTermNotesPayable"
+   }
+  },
+  "CRWD": {
+   "2026-10-31": {
+    "url": "https://www.sec.gov/Archives/edgar/data/1535527/000153552726000038/crwd-20261031.htm",
+    "current": [
+     [
+      "Accounts payable",
+      47091000
+     ],
+     [
+      "Accrued expenses",
+      203211000
+     ],
+     [
+      "Accrued payroll and benefits",
+      493040000
+     ],
+     [
+      "Operating lease liabilities, current",
+      23511000
+     ],
+     [
+      "Deferred revenue",
+      3651063000
+     ],
+     [
+      "Other current liabilities",
+      254362000
+     ]
+    ],
+    "noncurrent": [
+     [
+      "Long-term debt",
+      746588000
+     ],
+     [
+      "Deferred revenue, noncurrent",
+      1448759000
+     ],
+     [
+      "Operating lease liabilities, noncurrent",
+      53458000
+     ],
+     [
+      "Other liabilities, noncurrent",
+      246624000
+     ]
+    ],
+    "tag": "_debtLongTermDebtNoncurrent"
+   },
+   "2026-07-31": {
+    "url": "https://www.sec.gov/Archives/edgar/data/1535527/000153552726000031/crwd-20260731.htm",
+    "current": [
+     [
+      "Accounts payable",
+      114487000
+     ],
+     [
+      "Accrued expenses",
+      220069000
+     ],
+     [
+      "Accrued payroll and benefits",
+      418070000
+     ],
+     [
+      "Operating lease liabilities, current",
+      22067000
+     ],
+     [
+      "Deferred revenue",
+      3497144000
+     ],
+     [
+      "Other current liabilities",
+      157851000
+     ]
+    ],
+    "noncurrent": [
+     [
+      "Long-term debt",
+      746216000
+     ],
+     [
+      "Deferred revenue, noncurrent",
+      1345066000
+     ],
+     [
+      "Operating lease liabilities, noncurrent",
+      51896000
+     ],
+     [
+      "Other liabilities, noncurrent",
+      312610000
+     ]
+    ],
+    "tag": "_debtLongTermDebtNoncurrent"
+   },
+   "2026-04-30": {
+    "url": "https://www.sec.gov/Archives/edgar/data/1535527/000153552726000025/crwd-20260430.htm",
+    "current": [
+     [
+      "Accounts payable",
+      54221000
+     ],
+     [
+      "Accrued expenses",
+      196216000
+     ],
+     [
+      "Accrued payroll and benefits",
+      372055000
+     ],
+     [
+      "Operating lease liabilities, current",
+      19894000
+     ],
+     [
+      "Deferred revenue",
+      3370233000
+     ],
+     [
+      "Other current liabilities",
+      103243000
+     ]
+    ],
+    "noncurrent": [
+     [
+      "Long-term debt",
+      745843000
+     ],
+     [
+      "Deferred revenue, noncurrent",
+      1351960000
+     ],
+     [
+      "Operating lease liabilities, noncurrent",
+      55606000
+     ],
+     [
+      "Other liabilities, noncurrent",
+      325497000
+     ]
+    ],
+    "tag": "_debtLongTermDebtNoncurrent"
+   },
+   "2026-01-31": {
+    "url": "https://www.sec.gov/Archives/edgar/data/1535527/000153552726000038/crwd-20261031.htm",
+    "current": [
+     [
+      "Accounts payable",
+      105319000
+     ],
+     [
+      "Accrued expenses",
+      181089000
+     ],
+     [
+      "Accrued payroll and benefits",
+      389690000
+     ],
+     [
+      "Operating lease liabilities, current",
+      18232000
+     ],
+     [
+      "Deferred revenue",
+      3421051000
+     ],
+     [
+      "Other current liabilities",
+      68811000
+     ]
+    ],
+    "noncurrent": [
+     [
+      "Long-term debt",
+      745471000
+     ],
+     [
+      "Deferred revenue, noncurrent",
+      1332387000
+     ],
+     [
+      "Operating lease liabilities, noncurrent",
+      56374000
+     ],
+     [
+      "Other liabilities, noncurrent",
+      295655000
+     ]
+    ],
+    "tag": "_debtLongTermDebtNoncurrent"
+   },
+   "2025-10-31": {
+    "url": "https://www.sec.gov/Archives/edgar/data/1535527/000153552725000033/crwd-20251031.htm",
+    "current": [
+     [
+      "Accounts payable",
+      131596000
+     ],
+     [
+      "Accrued expenses",
+      190009000
+     ],
+     [
+      "Accrued payroll and benefits",
+      357653000
+     ],
+     [
+      "Operating lease liabilities, current",
+      15929000
+     ],
+     [
+      "Deferred revenue",
+      2851488000
+     ],
+     [
+      "Other current liabilities",
+      53220000
+     ]
+    ],
+    "noncurrent": [
+     [
+      "Long-term debt",
+      745099000
+     ],
+     [
+      "Deferred revenue, noncurrent",
+      1211762000
+     ],
+     [
+      "Operating lease liabilities, noncurrent",
+      57018000
+     ],
+     [
+      "Other liabilities, noncurrent",
+      292556000
+     ]
+    ],
+    "tag": "_debtLongTermDebtNoncurrent"
+   },
+   "2025-07-31": {
+    "url": "https://www.sec.gov/Archives/edgar/data/1535527/000153552725000025/crwd-20250731.htm",
+    "current": [
+     [
+      "Accounts payable",
+      120554000
+     ],
+     [
+      "Accrued expenses",
+      210529000
+     ],
+     [
+      "Accrued payroll and benefits",
+      299521000
+     ],
+     [
+      "Operating lease liabilities, current",
+      12860000
+     ],
+     [
+      "Deferred revenue",
+      2781196000
+     ],
+     [
+      "Other current liabilities",
+      51278000
+     ]
+    ],
+    "noncurrent": [
+     [
+      "Long-term debt",
+      744727000
+     ],
+     [
+      "Deferred revenue, noncurrent",
+      1053661000
+     ],
+     [
+      "Operating lease liabilities, noncurrent",
+      52941000
+     ],
+     [
+      "Other liabilities, noncurrent",
+      166901000
+     ]
+    ],
+    "tag": "_debtLongTermDebtNoncurrent"
+   },
+   "2025-04-30": {
+    "url": "https://www.sec.gov/Archives/edgar/data/1535527/000153552725000019/crwd-20250430.htm",
+    "current": [
+     [
+      "Accounts payable",
+      16404000
+     ],
+     [
+      "Accrued expenses",
+      166770000
+     ],
+     [
+      "Accrued payroll and benefits",
+      286607000
+     ],
+     [
+      "Operating lease liabilities, current",
+      11964000
+     ],
+     [
+      "Deferred revenue",
+      2747137000
+     ],
+     [
+      "Other current liabilities",
+      53652000
+     ]
+    ],
+    "noncurrent": [
+     [
+      "Long-term debt",
+      744355000
+     ],
+     [
+      "Deferred revenue, noncurrent",
+      1024258000
+     ],
+     [
+      "Operating lease liabilities, noncurrent",
+      29079000
+     ],
+     [
+      "Other liabilities, noncurrent",
+      149122000
+     ]
+    ],
+    "tag": "_debtLongTermDebtNoncurrent"
+   },
+   "2025-01-31": {
+    "url": "https://www.sec.gov/Archives/edgar/data/1535527/000153552726000010/crwd-20260131.htm",
+    "current": [
+     [
+      "Accounts payable",
+      130887000
+     ],
+     [
+      "Accrued expenses",
+      191349000
+     ],
+     [
+      "Accrued payroll and benefits",
+      319243000
+     ],
+     [
+      "Operating lease liabilities, current",
+      13811000
+     ],
+     [
+      "Deferred revenue",
+      2733005000
+     ],
+     [
+      "Other current liabilities",
+      72755000
+     ]
+    ],
+    "noncurrent": [
+     [
+      "Long-term debt",
+      743983000
+     ],
+     [
+      "Deferred revenue, noncurrent",
+      995672000
+     ],
+     [
+      "Operating lease liabilities, noncurrent",
+      31107000
+     ],
+     [
+      "Other liabilities, noncurrent",
+      150849000
+     ]
+    ],
+    "tag": "_debtLongTermDebtNoncurrent"
+   },
+   "2024-01-31": {
+    "url": "https://www.sec.gov/Archives/edgar/data/1535527/000153552725000009/crwd-20250131.htm",
+    "current": [
+     [
+      "Accounts payable",
+      28180000
+     ],
+     [
+      "Accrued expenses",
+      125896000
+     ],
+     [
+      "Accrued payroll and benefits",
+      234624000
+     ],
+     [
+      "Operating lease liabilities, current",
+      14150000
+     ],
+     [
+      "Deferred revenue",
+      2270757000
+     ],
+     [
+      "Other current liabilities",
+      23672000
+     ]
+    ],
+    "noncurrent": [
+     [
+      "Long-term debt",
+      742494000
+     ],
+     [
+      "Deferred revenue, noncurrent",
+      783342000
+     ],
+     [
+      "Operating lease liabilities, noncurrent",
+      36230000
+     ],
+     [
+      "Other liabilities, noncurrent",
+      50086000
+     ]
+    ],
+    "tag": "_debtLongTermDebtNoncurrent"
+   },
+   "2023-01-31": {
+    "url": "https://www.sec.gov/Archives/edgar/data/1535527/000153552724000007/crwd-20240131.htm",
+    "current": [
+     [
+      "Accounts payable",
+      45372000
+     ],
+     [
+      "Accrued expenses",
+      137884000
+     ],
+     [
+      "Accrued payroll and benefits",
+      168767000
+     ],
+     [
+      "Operating lease liabilities, current",
+      13046000
+     ],
+     [
+      "Deferred revenue",
+      1727484000
+     ],
+     [
+      "Other current liabilities",
+      16519000
+     ]
+    ],
+    "noncurrent": [
+     [
+      "Long-term debt",
+      741005000
+     ],
+     [
+      "Deferred revenue, noncurrent",
+      627629000
+     ],
+     [
+      "Operating lease liabilities, noncurrent",
+      29567000
+     ],
+     [
+      "Other liabilities, noncurrent",
+      31833000
+     ]
+    ],
+    "tag": "_debtLongTermDebtNoncurrent"
+   },
+   "2022-01-31": {
+    "url": "https://www.sec.gov/Archives/edgar/data/1535527/000153552723000008/crwd-20230131.htm",
+    "current": [
+     [
+      "Accounts payable",
+      47634000
+     ],
+     [
+      "Accrued expenses",
+      83382000
+     ],
+     [
+      "Accrued payroll and benefits",
+      104563000
+     ],
+     [
+      "Operating lease liabilities, current",
+      9820000
+     ],
+     [
+      "Deferred revenue",
+      1136502000
+     ],
+     [
+      "Other current liabilities",
+      24929000
+     ]
+    ],
+    "noncurrent": [
+     [
+      "Long-term debt",
+      739517000
+     ],
+     [
+      "Deferred revenue, noncurrent",
+      392819000
+     ],
+     [
+      "Operating lease liabilities, noncurrent",
+      25379000
+     ],
+     [
+      "Other liabilities, noncurrent",
+      16193000
+     ]
+    ],
+    "tag": "_debtLongTermDebtNoncurrent"
+   }
+  },
+  "PANW": {
+   "2025-07-31": {
+    "url": "https://www.sec.gov/Archives/edgar/data/1327567/000132756726000023/panw-20260731.htm",
+    "current": [
+     [
+      "Accounts payable",
+      232000000
+     ],
+     [
+      "Accrued compensation",
+      608000000
+     ],
+     [
+      "Accrued and other liabilities",
+      846000000
+     ],
+     [
+      "Deferred revenue",
+      6302000000
+     ]
+    ],
+    "noncurrent": [
+     [
+      "Long-term convertible senior notes",
+      0
+     ],
+     [
+      "Long-term deferred revenue",
+      6450000000
+     ],
+     [
+      "Deferred tax liabilities",
+      89000000
+     ],
+     [
+      "Long-term operating lease liabilities",
+      338000000
+     ],
+     [
+      "Other long-term liabilities",
+      887000000
+     ]
+    ],
+    "tag": "_debtConvertibleDebtNoncurrent"
+   },
+   "2025-04-30": {
+    "url": "https://www.sec.gov/Archives/edgar/data/1327567/000132756725000017/panw-20250430.htm",
+    "current": [
+     [
+      "Accounts payable",
+      234800000
+     ],
+     [
+      "Accrued compensation",
+      506200000
+     ],
+     [
+      "Accrued and other liabilities",
+      824600000
+     ],
+     [
+      "Deferred revenue",
+      5756800000
+     ],
+     [
+      "Convertible senior notes, net",
+      383200000
+     ]
+    ],
+    "noncurrent": [
+     [
+      "Long-term deferred revenue",
+      5816800000
+     ],
+     [
+      "Deferred tax liabilities",
+      26200000
+     ],
+     [
+      "Long-term operating lease liabilities",
+      345700000
+     ],
+     [
+      "Other long-term liabilities",
+      878000000
+     ]
+    ],
+    "tag": "_debtConvertibleDebtCurrent"
+   },
+   "2025-01-31": {
+    "url": "https://www.sec.gov/Archives/edgar/data/1327567/000132756725000010/panw-20250131.htm",
+    "current": [
+     [
+      "Accounts payable",
+      149300000
+     ],
+     [
+      "Accrued compensation",
+      491600000
+     ],
+     [
+      "Accrued and other liabilities",
+      777600000
+     ],
+     [
+      "Deferred revenue",
+      5599900000
+     ],
+     [
+      "Convertible senior notes, net",
+      533800000
+     ]
+    ],
+    "noncurrent": [
+     [
+      "Long-term deferred revenue",
+      5662500000
+     ],
+     [
+      "Deferred tax liabilities",
+      116100000
+     ],
+     [
+      "Long-term operating lease liabilities",
+      363000000
+     ],
+     [
+      "Other long-term liabilities",
+      882600000
+     ]
+    ],
+    "tag": "_debtConvertibleDebtCurrent"
+   },
+   "2024-07-31": {
+    "url": "https://www.sec.gov/Archives/edgar/data/1327567/000132756725000027/panw-20250731.htm",
+    "current": [
+     [
+      "Accounts payable",
+      116300000
+     ],
+     [
+      "Accrued compensation",
+      554700000
+     ],
+     [
+      "Accrued and other liabilities",
+      506700000
+     ],
+     [
+      "Deferred revenue",
+      5541100000
+     ],
+     [
+      "Convertible senior notes, net",
+      963900000
+     ]
+    ],
+    "noncurrent": [
+     [
+      "Long-term deferred revenue",
+      5939400000
+     ],
+     [
+      "Deferred tax liabilities",
+      387700000
+     ],
+     [
+      "Long-term operating lease liabilities",
+      380500000
+     ],
+     [
+      "Other long-term liabilities",
+      430900000
+     ]
+    ],
+    "tag": "_debtConvertibleDebtCurrent"
+   },
+   "2023-07-31": {
+    "url": "https://www.sec.gov/Archives/edgar/data/1327567/000132756724000029/panw-20240731.htm",
+    "current": [
+     [
+      "Accounts payable",
+      132300000
+     ],
+     [
+      "Accrued compensation",
+      548300000
+     ],
+     [
+      "Accrued and other liabilities",
+      390800000
+     ],
+     [
+      "Deferred revenue",
+      4674600000
+     ],
+     [
+      "Convertible senior notes, net",
+      1991500000
+     ]
+    ],
+    "noncurrent": [
+     [
+      "Long-term deferred revenue",
+      4621800000
+     ],
+     [
+      "Deferred tax liabilities",
+      28100000
+     ],
+     [
+      "Long-term operating lease liabilities",
+      279200000
+     ],
+     [
+      "Other long-term liabilities",
+      86100000
+     ]
+    ],
+    "tag": "_debtConvertibleDebtCurrent"
+   },
+   "2022-07-31": {
+    "url": "https://www.sec.gov/Archives/edgar/data/1327567/000132756723000024/panw-20230731.htm",
+    "current": [
+     [
+      "Accounts payable",
+      128000000
+     ],
+     [
+      "Accrued compensation",
+      461100000
+     ],
+     [
+      "Accrued and other liabilities",
+      399200000
+     ],
+     [
+      "Deferred revenue",
+      3641200000
+     ],
+     [
+      "Convertible senior notes, net",
+      3676800000
+     ]
+    ],
+    "noncurrent": [
+     [
+      "Long-term deferred revenue",
+      3352800000
+     ],
+     [
+      "Long-term operating lease liabilities",
+      276100000
+     ],
+     [
+      "Other long-term liabilities",
+      108400000
+     ]
+    ],
+    "tag": "_debtConvertibleDebtCurrent"
+   }
+  },
+  "FTNT": {
+   "2021-12-31": {
+    "url": "https://www.sec.gov/Archives/edgar/data/1262039/000126203923000010/ftnt-20221231.htm",
+    "current": [
+     [
+      "Accounts payable",
+      148400000
+     ],
+     [
+      "Accrued liabilities",
+      197300000
+     ],
+     [
+      "Accrued payroll and compensation",
+      195000000
+     ],
+     [
+      "Deferred revenue",
+      1777400000
+     ]
+    ],
+    "noncurrent": [
+     [
+      "DEFERRED REVENUE",
+      1675500000
+     ],
+     [
+      "INCOME TAX LIABILITIES",
+      79500000
+     ],
+     [
+      "LONG-TERM DEBT",
+      988400000
+     ],
+     [
+      "OTHER LIABILITIES",
+      59200000
+     ]
+    ],
+    "tag": "_debtLongTermDebtNoncurrent"
+   }
+  },
+  "ZS": {
+   "2026-10-31": {
+    "url": "https://www.sec.gov/Archives/edgar/data/1713683/000171368326000257/zs-20261031.htm",
+    "current": [
+     [
+      "Accounts payable",
+      49160000
+     ],
+     [
+      "Accrued expenses and other current liabilities",
+      191222000
+     ],
+     [
+      "Accrued compensation",
+      166270000
+     ],
+     [
+      "Deferred revenue",
+      2253999000
+     ],
+     [
+      "Operating lease liabilities",
+      63987000
+     ]
+    ],
+    "noncurrent": [
+     [
+      "Convertible senior notes",
+      1696705000
+     ],
+     [
+      "Deferred revenue, noncurrent",
+      428161000
+     ],
+     [
+      "Operating lease liabilities, noncurrent",
+      89458000
+     ],
+     [
+      "Other noncurrent liabilities",
+      75452000
+     ]
+    ],
+    "tag": "_debtConvertibleLongTermNotesPayable"
+   },
+   "2026-07-31": {
+    "url": "https://www.sec.gov/Archives/edgar/data/1713683/000171368326000257/zs-20261031.htm",
+    "current": [
+     [
+      "Accounts payable",
+      47972000
+     ],
+     [
+      "Accrued expenses and other current liabilities",
+      133304000
+     ],
+     [
+      "Accrued compensation",
+      234640000
+     ],
+     [
+      "Deferred revenue",
+      2480501000
+     ],
+     [
+      "Operating lease liabilities",
+      64894000
+     ]
+    ],
+    "noncurrent": [
+     [
+      "Convertible senior notes",
+      1696355000
+     ],
+     [
+      "Deferred revenue, noncurrent",
+      445272000
+     ],
+     [
+      "Operating lease liabilities, noncurrent",
+      94575000
+     ],
+     [
+      "Other noncurrent liabilities",
+      70940000
+     ]
+    ],
+    "tag": "_debtConvertibleLongTermNotesPayable"
+   },
+   "2026-04-30": {
+    "url": "https://www.sec.gov/Archives/edgar/data/1713683/000171368326000096/zs-20260430.htm",
+    "current": [
+     [
+      "Accounts payable",
+      33874000
+     ],
+     [
+      "Accrued expenses and other current liabilities",
+      122577000
+     ],
+     [
+      "Accrued compensation",
+      180637000
+     ],
+     [
+      "Deferred revenue",
+      2097103000
+     ],
+     [
+      "Operating lease liabilities",
+      66751000
+     ]
+    ],
+    "noncurrent": [
+     [
+      "Convertible senior notes",
+      1699636000
+     ],
+     [
+      "Deferred revenue, noncurrent",
+      380063000
+     ],
+     [
+      "Operating lease liabilities, noncurrent",
+      94797000
+     ],
+     [
+      "Other noncurrent liabilities",
+      56046000
+     ]
+    ],
+    "tag": "_debtConvertibleLongTermNotesPayable"
+   },
+   "2026-01-31": {
+    "url": "https://www.sec.gov/Archives/edgar/data/1713683/000171368326000048/zs-20260131.htm",
+    "current": [
+     [
+      "Accounts payable",
+      29031000
+     ],
+     [
+      "Accrued expenses and other current liabilities",
+      100264000
+     ],
+     [
+      "Accrued compensation",
+      160515000
+     ],
+     [
+      "Deferred revenue",
+      1983569000
+     ],
+     [
+      "Operating lease liabilities",
+      67587000
+     ]
+    ],
+    "noncurrent": [
+     [
+      "Convertible senior notes",
+      1702718000
+     ],
+     [
+      "Deferred revenue, noncurrent",
+      371786000
+     ],
+     [
+      "Operating lease liabilities, noncurrent",
+      94083000
+     ],
+     [
+      "Other noncurrent liabilities",
+      48327000
+     ]
+    ],
+    "tag": "_debtConvertibleLongTermNotesPayable"
+   },
+   "2025-10-31": {
+    "url": "https://www.sec.gov/Archives/edgar/data/1713683/000171368325000205/zs-20251031.htm",
+    "current": [
+     [
+      "Accounts payable",
+      48400000
+     ],
+     [
+      "Accrued expenses and other current liabilities",
+      107510000
+     ],
+     [
+      "Accrued compensation",
+      135234000
+     ],
+     [
+      "Deferred revenue",
+      1946191000
+     ],
+     [
+      "Operating lease liabilities",
+      68399000
+     ]
+    ],
+    "noncurrent": [
+     [
+      "Convertible senior notes",
+      1699871000
+     ],
+     [
+      "Deferred revenue, noncurrent",
+      405113000
+     ],
+     [
+      "Operating lease liabilities, noncurrent",
+      65771000
+     ],
+     [
+      "Other noncurrent liabilities",
+      44270000
+     ]
+    ],
+    "tag": "_debtConvertibleLongTermNotesPayable"
+   },
+   "2025-07-31": {
+    "url": "https://www.sec.gov/Archives/edgar/data/1713683/000171368326000157/zs-20260731.htm",
+    "current": [
+     [
+      "Accounts payable",
+      46906000
+     ],
+     [
+      "Accrued expenses and other current liabilities",
+      93984000
+     ],
+     [
+      "Accrued compensation",
+      181807000
+     ],
+     [
+      "Deferred revenue",
+      2054417000
+     ],
+     [
+      "Operating lease liabilities",
+      52497000
+     ]
+    ],
+    "noncurrent": [
+     [
+      "Convertible senior notes",
+      1700727000
+     ],
+     [
+      "Deferred revenue, noncurrent",
+      413609000
+     ],
+     [
+      "Operating lease liabilities, noncurrent",
+      43352000
+     ],
+     [
+      "Other noncurrent liabilities",
+      33316000
+     ]
+    ],
+    "tag": "_debtConvertibleLongTermNotesPayable"
+   },
+   "2025-04-30": {
+    "url": "https://www.sec.gov/Archives/edgar/data/1713683/000171368325000079/zs-20250430.htm",
+    "current": [
+     [
+      "Accounts payable",
+      54609000
+     ],
+     [
+      "Accrued expenses and other current liabilities",
+      84666000
+     ],
+     [
+      "Accrued compensation",
+      155117000
+     ],
+     [
+      "Deferred revenue",
+      1677895000
+     ],
+     [
+      "Convertible senior notes",
+      1148881000
+     ],
+     [
+      "Operating lease liabilities",
+      47231000
+     ]
+    ],
+    "noncurrent": [
+     [
+      "Deferred revenue, noncurrent",
+      307090000
+     ],
+     [
+      "Operating lease liabilities, noncurrent",
+      32703000
+     ],
+     [
+      "Other noncurrent liabilities",
+      26497000
+     ]
+    ],
+    "tag": "_debtConvertibleNotesPayableCurrent"
+   },
+   "2025-01-31": {
+    "url": "https://www.sec.gov/Archives/edgar/data/1713683/000171368325000033/zs-20250131.htm",
+    "current": [
+     [
+      "Accounts payable",
+      24600000
+     ],
+     [
+      "Accrued expenses and other current liabilities",
+      90626000
+     ],
+     [
+      "Accrued compensation",
+      140430000
+     ],
+     [
+      "Deferred revenue",
+      1595780000
+     ],
+     [
+      "Convertible senior notes",
+      1147513000
+     ],
+     [
+      "Operating lease liabilities",
+      49917000
+     ]
+    ],
+    "noncurrent": [
+     [
+      "Deferred revenue, noncurrent",
+      282725000
+     ],
+     [
+      "Operating lease liabilities, noncurrent",
+      40912000
+     ],
+     [
+      "Other noncurrent liabilities",
+      26119000
+     ]
+    ],
+    "tag": "_debtConvertibleNotesPayableCurrent"
+   },
+   "2022-07-31": {
+    "url": "https://www.sec.gov/Archives/edgar/data/1713683/000171368323000113/zs-20230731.htm",
+    "current": [
+     [
+      "Accounts payable",
+      26154000
+     ],
+     [
+      "Accrued expenses and other current liabilities",
+      46496000
+     ],
+     [
+      "Accrued compensation",
+      111948000
+     ],
+     [
+      "Deferred revenue",
+      923749000
+     ],
+     [
+      "Operating lease liabilities",
+      26100000
+     ]
+    ],
+    "noncurrent": [
+     [
+      "Convertible senior notes, net",
+      968674000
+     ],
+     [
+      "Deferred revenue, noncurrent",
+      97374000
+     ],
+     [
+      "Operating lease liabilities, noncurrent",
+      50948000
+     ],
+     [
+      "Other noncurrent liabilities",
+      7922000
+     ]
+    ],
+    "tag": "_debtConvertibleLongTermNotesPayable"
+   }
+  }
+ },
+ "notes": {
+  "GOOGL": {
+   "2026-03-31": {
+    "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000048/goog-20260331.htm",
+    "current": 111188000000,
+    "components_m": [
+     80305,
+     806,
+     1998,
+     77501,
+     0
+    ]
+   },
+   "2022-12-31": {
+    "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204424000022/goog-20231231.htm",
+    "current": 69300000000,
+    "components_m": [
+     15142,
+     143,
+     298,
+     14701,
+     0
+    ]
+   },
+   "2021-12-31": {
+    "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204423000016/goog-20221231.htm",
+    "current": 64254000000,
+    "components_m": [
+     15086,
+     156,
+     113,
+     14817,
+     0
+    ]
+   }
+  },
+  "AMZN": {
+   "2023-12-31": {
+    "url": "https://www.sec.gov/Archives/edgar/data/1018724/000101872425000004/amzn-20241231.htm",
+    "current": 164917000000,
+    "components_m": [
+     67182,
+     374,
+     8494,
+     58314,
+     0
+    ]
+   },
+   "2022-12-31": {
+    "url": "https://www.sec.gov/Archives/edgar/data/1018724/000101872424000008/amzn-20231231.htm",
+    "current": 155393000000,
+    "components_m": [
+     70542,
+     393,
+     2999,
+     67150,
+     6800
+    ]
+   },
+   "2021-12-31": {
+    "url": "https://www.sec.gov/Archives/edgar/data/1018724/000101872423000004/amzn-20221231.htm",
+    "current": 142266000000,
+    "components_m": [
+     50553,
+     318,
+     1491,
+     48744,
+     725
+    ]
+   }
+  },
+  "AMD": {
+   "2025-06-28": {
+    "url": "https://www.sec.gov/Archives/edgar/data/2488/000000248825000108/amd-20250628.htm",
+    "current": 9843000000,
+    "components_m": [
+     3250,
+     32,
+     0,
+     3218,
+     0
+    ]
+   }
+  },
+  "PANW": {
+   "2026-01-31": {
+    "url": "https://www.sec.gov/Archives/edgar/data/1327567/000132756726000005/panw-20260131.htm",
+    "current": 8009000000,
+    "components_m": [
+     0,
+     0
+    ]
+   },
+   "2025-10-31": {
+    "url": "https://www.sec.gov/Archives/edgar/data/1327567/000132756725000035/panw-20251031.htm",
+    "current": 7418000000,
+    "components_m": [
+     0,
+     0
+    ]
+   }
+  },
+  "FTNT": {
+   "2023-12-31": {
+    "url": "https://www.sec.gov/Archives/edgar/data/1262039/000126203925000011/ftnt-20241231.htm",
+    "current": 3719000000,
+    "components_m": [
+     992.3
+    ]
+   },
+   "2022-12-31": {
+    "url": "https://www.sec.gov/Archives/edgar/data/1262039/000126203924000014/ftnt-20231231.htm",
+    "current": 3078400000,
+    "components_m": [
+     990.4
+    ]
+   }
+  }
+ },
+ "assets": {
+  "NVDA": {
+   "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/nvda-20261025.htm",
+   "end": "2026-10-25",
+   "cash_m": 29089,
+   "securities_m": [
+    24423,
+    44219
+   ],
+   "other_lines_m": [
+    81033,
+    39724,
+    3506
+   ]
+  },
+  "MU": {
+   "url": "https://www.sec.gov/Archives/edgar/data/723125/000072312526000044/mu-20261203.htm",
+   "end": "2026-12-03",
+   "cash_m": 62493,
+   "securities_m": [
+    8911
+   ],
+   "other_lines_m": [
+    44175,
+    10993,
+    4571
+   ]
+  },
+  "INTC": {
+   "url": "https://www.sec.gov/Archives/edgar/data/50863/000005086326000191/intc-20260926.htm",
+   "end": "2026-09-26",
+   "cash_m": 21846,
+   "securities_m": [
+    32159
+   ],
+   "other_lines_m": [
+    4093,
+    13068,
+    11408
+   ]
+  },
+  "KLAC": {
+   "url": "https://www.sec.gov/Archives/edgar/data/319201/000031920126000034/klac-20260930.htm",
+   "end": "2026-09-30",
+   "cash_m": 1531.95,
+   "securities_m": [
+    3209.241
+   ],
+   "other_lines_m": [
+    3072.087,
+    4090.426,
+    669.711
+   ]
+  },
+  "ORCL": {
+   "url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526497485/orcl-20261130.htm",
+   "end": "2026-11-30",
+   "cash_m": 33884,
+   "securities_m": [
+    854
+   ],
+   "other_lines_m": [
+    13653,
+    8461
+   ]
+  },
+  "CRM": {
+   "url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000260/crm-20261031.htm",
+   "end": "2026-10-31",
+   "cash_m": 6624,
+   "securities_m": [
+    702
+   ],
+   "other_lines_m": [
+    6365,
+    2086,
+    2327
+   ]
+  },
+  "NOW": {
+   "url": "https://www.sec.gov/Archives/edgar/data/1373715/000137371526000096/now-20260930.htm",
+   "end": "2026-09-30",
+   "cash_m": 2393,
+   "securities_m": [
+    2214
+   ],
+   "other_lines_m": [
+    2222,
+    606,
+    1042
+   ]
+  },
+  "FTNT": {
+   "url": "https://www.sec.gov/Archives/edgar/data/1262039/000126203926000027/ftnt-20260930.htm",
+   "end": "2026-09-30",
+   "cash_m": 3750.6,
+   "securities_m": [
+    1048.4
+   ],
+   "other_lines_m": [
+    1461,
+    591.2,
+    256.8
+   ]
+  },
+  "ZS": {
+   "url": "https://www.sec.gov/Archives/edgar/data/1713683/000171368326000257/zs-20261031.htm",
+   "end": "2026-10-31",
+   "cash_m": 1195.326,
+   "securities_m": [
+    2695.915
+   ],
+   "other_lines_m": [
+    624.987,
+    220.244,
+    162.354
+   ]
+  }
+ },
+ "flows": {
+  "MSFT": {
+   "urls": [
+    "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm",
+    "https://www.sec.gov/Archives/edgar/data/789019/000119312526436133/msft-20260930.htm"
+   ],
+   "label": "Depreciation + intangible amortization, notes rounded to USD 0.1bn",
+   "ends": [
+    "2026-06-30",
+    "2026-09-30",
+    "2025-09-30"
+   ],
+   "components_m": [
+    [
+     34300,
+     4700
+    ],
+    [
+     11100,
+     1000
+    ],
+    [
+     7100,
+     1500
+    ]
+   ]
+  },
+  "AMD": {
+   "urls": [
+    "https://www.sec.gov/Archives/edgar/data/2488/000000248826000018/amd-20251227.htm",
+    "https://www.sec.gov/Archives/edgar/data/2488/000000248826000191/amd-20260926.htm"
+   ],
+   "label": "D&A + separate acquisition amortization, continuing operations",
+   "ends": [
+    "2025-12-27",
+    "2026-09-26",
+    "2025-09-27"
+   ],
+   "components_m": [
+    [
+     750,
+     2254
+    ],
+    [
+     666,
+     1629
+    ],
+    [
+     556,
+     1697
+    ]
+   ]
+  },
+  "CRWD": {
+   "urls": [
+    "https://www.sec.gov/Archives/edgar/data/1535527/000153552726000010/crwd-20260131.htm",
+    "https://www.sec.gov/Archives/edgar/data/1535527/000153552726000038/crwd-20261031.htm"
+   ],
+   "label": "D&A + separate intangible amortization, excluding deferred contract costs",
+   "ends": [
+    "2026-01-31",
+    "2026-10-31",
+    "2025-10-31"
+   ],
+   "components_m": [
+    [
+     250.218,
+     31.233
+    ],
+    [
+     240.097,
+     45.533
+    ],
+    [
+     180.883,
+     23.061
+    ]
+   ]
+  },
+  "ORCL": {
+   "urls": [
+    "https://www.sec.gov/Archives/edgar/data/1341439/000119312526277521/orcl-20260531.htm",
+    "https://www.sec.gov/Archives/edgar/data/1341439/000119312526497485/orcl-20261130.htm"
+   ],
+   "label": "Depreciation + intangible amortization",
+   "ends": [
+    "2026-05-31",
+    "2026-11-30",
+    "2025-11-30"
+   ],
+   "components_m": [
+    [
+     7623,
+     1671
+    ],
+    [
+     7325,
+     381
+    ],
+    [
+     3055,
+     826
+    ]
+   ]
+  },
+  "INTC": {
+   "urls": [
+    "https://www.sec.gov/Archives/edgar/data/50863/000005086326000011/intc-20251227.htm",
+    "https://www.sec.gov/Archives/edgar/data/50863/000005086326000191/intc-20260926.htm"
+   ],
+   "label": "Depreciation + intangible amortization",
+   "ends": [
+    "2025-12-27",
+    "2026-09-26",
+    "2025-09-27"
+   ],
+   "components_m": [
+    [
+     10757,
+     949
+    ],
+    [
+     8933,
+     659
+    ],
+    [
+     7971,
+     708
+    ]
+   ]
+  },
+  "MRVL": {
+   "urls": [
+    "https://www.sec.gov/Archives/edgar/data/1835632/000183563226000011/mrvl-20260131.htm",
+    "https://www.sec.gov/Archives/edgar/data/1835632/000183563226000034/mrvl-20261031.htm"
+   ],
+   "label": "D&A + separate acquired intangible amortization",
+   "ends": [
+    "2026-01-31",
+    "2026-10-31",
+    "2025-11-01"
+   ],
+   "components_m": [
+    [
+     348.6,
+     942
+    ],
+    [
+     308,
+     633.6
+    ],
+    [
+     255.2,
+     718.4
+    ]
+   ]
+  },
+  "TXN": {
+   "urls": [
+    "https://www.sec.gov/Archives/edgar/data/97476/000009747626000059/txn-20251231.htm",
+    "https://www.sec.gov/Archives/edgar/data/97476/000009747626000169/txn-20260930.htm"
+   ],
+   "label": "Depreciation + capitalized software amortization",
+   "ends": [
+    "2025-12-31",
+    "2026-09-30",
+    "2025-09-30"
+   ],
+   "components_m": [
+    [
+     1918,
+     81
+    ],
+    [
+     1643,
+     63
+    ],
+    [
+     1381,
+     61
+    ]
+   ]
+  }
+ },
+ "expenses": {
+  "2025-06-01/2026-05-31": {
+   "url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526277521/orcl-20260531.htm",
+   "lines_m": [
+    17597,
+    868,
+    4556,
+    8331,
+    10272,
+    1618,
+    1671,
+    1838
+   ]
+  },
+  "2024-06-01/2025-05-31": {
+   "url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526277521/orcl-20260531.htm",
+   "lines_m": [
+    11569,
+    782,
+    4576,
+    8651,
+    9860,
+    1602,
+    2307,
+    374
+   ]
+  },
+  "2023-06-01/2024-05-31": {
+   "url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526277521/orcl-20260531.htm",
+   "lines_m": [
+    9427,
+    891,
+    4825,
+    8274,
+    8915,
+    1548,
+    3010,
+    718
+   ]
+  },
+  "2022-06-01/2023-05-31": {
+   "url": "https://www.sec.gov/Archives/edgar/data/1341439/000095017025087926/orcl-20250531.htm",
+   "lines_m": [
+    7763,
+    1040,
+    4761,
+    8833,
+    8623,
+    1579,
+    3582,
+    190,
+    490
+   ]
+  },
+  "2021-06-01/2022-05-31": {
+   "url": "https://www.sec.gov/Archives/edgar/data/1341439/000095017024075605/orcl-20240531.htm",
+   "lines_m": [
+    5213,
+    972,
+    2692,
+    8047,
+    7219,
+    1317,
+    1150,
+    4713,
+    191
+   ]
+  },
+  "2026-06-01/2026-08-31": {
+   "url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526389274/orcl-20260831.htm",
+   "lines_m": [
+    6400,
+    281,
+    1052,
+    1811,
+    2401,
+    376,
+    202,
+    94
+   ]
+  },
+  "2025-06-01/2025-08-31": {
+   "url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526389274/orcl-20260831.htm",
+   "lines_m": [
+    3607,
+    178,
+    1099,
+    2063,
+    2491,
+    376,
+    420,
+    415
+   ]
+  },
+  "2025-12-01/2026-02-28": {
+   "url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526101045/orcl-20260228.htm",
+   "lines_m": [
+    4776,
+    183,
+    1133,
+    2052,
+    2607,
+    389,
+    413,
+    20,
+    153
+   ]
+  },
+  "2024-12-01/2025-02-28": {
+   "url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526101045/orcl-20260228.htm",
+   "lines_m": [
+    2882,
+    197,
+    1116,
+    2119,
+    2429,
+    390,
+    548,
+    28,
+    63
+   ]
+  },
+  "2025-06-01/2026-02-28": {
+   "url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526101045/orcl-20260228.htm",
+   "lines_m": [
+    12373,
+    576,
+    3401,
+    6263,
+    7658,
+    1174,
+    1239,
+    55,
+    961
+   ]
+  },
+  "2024-06-01/2025-02-28": {
+   "url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526101045/orcl-20260228.htm",
+   "lines_m": [
+    8226,
+    530,
+    3430,
+    6345,
+    7206,
+    1135,
+    1763,
+    72,
+    220
+   ]
+  },
+  "2026-09-01/2026-11-30": {
+   "url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526497485/orcl-20261130.htm",
+   "lines_m": [
+    7783,
+    254,
+    1083,
+    1823,
+    2524,
+    425,
+    179,
+    588
+   ]
+  },
+  "2025-09-01/2025-11-30": {
+   "url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526497485/orcl-20261130.htm",
+   "lines_m": [
+    3990,
+    215,
+    1169,
+    2149,
+    2561,
+    409,
+    407,
+    427
+   ]
+  }
+ },
+ "external": {
+  "url": "https://stockanalysis.com/stocks/googl/financials/cash-flow-statement/",
+  "urls": [
+   "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/goog-20251231.htm",
+   "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000084/goog-20260930.htm"
+  ],
+  "t": "GOOGL",
+  "end": "2026-09-30",
+  "value": 28540000000,
+  "net": 235694000000,
+  "checked": "2026-12-27"
+ }
+}

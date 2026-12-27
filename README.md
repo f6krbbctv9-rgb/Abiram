@@ -4,7 +4,15 @@ Personal investment research and financial analysis dashboard
 
 [Open Abiram](https://f6krbbctv9-rgb.github.io/Abiram/) · [Methods and rebuilding](METHOD.md) · [Download the current JSON](https://f6krbbctv9-rgb.github.io/Abiram/data.json)
 
-Version 1.6.1 covers 25 US issuers. Company shows the business and manual research judgements. Performance shows trends. Financials retains filing evidence. Valuation compares delayed Xetra prices in EUR with eligible trailing financials. Compare shows up to three companies side by side. Data quality includes the exception queue and cash flow checks.
+Version 1.6.2 covers 24 US issuers. Company shows the business and manual research judgements. Performance shows trends. Financials retains filing evidence. Valuation compares delayed Xetra prices in EUR with eligible trailing financials. Compare shows up to three companies side by side. Data quality includes the exception queue and cash flow checks.
+
+## V1.6.2 · 27 December 2026
+
+All sections and refresh jobs now use the same 24 companies. The 23 December offline snapshot recovers 63 total debt figures, their 63 net debt figures and 13 pairs of calculated gross profit and gross margin for Oracle. Open a figure in Financials to inspect its period, source and calculation. Oracle gross profit is an analytical proxy. The reviewed historical columns only apply while their source evidence matches.
+
+Data quality shows the external check on Microsoft's depreciation and amortization and a separate, optional Alphabet figure. **Secondary only** stays excluded until approved on this browser. Approval affects Alphabet EV/EBITDA alone. No quote, analyst estimate or intrinsic valuation input is supplied by this fallback. The original cash flow review decisions remain yours.
+
+See [source records](sources162.json) and [coverage, validation and limitations](METHOD.md#v162-financial-coverage).
 
 ## V1.6.1 · 24 December 2026
 
@@ -16,7 +24,7 @@ Version 1.6.1 covers 25 US issuers. Company shows the business and manual resear
 
 ## V1.6 · 24 December 2026
 
-Choose **Valuation** and select a company. For 24 issuers the three rows rank suitability by company. Green is primary, amber second, red third. Grey explains missing estimates. Blue links to a dated external Simply Wall St DCF. Analog Devices remains in the financial dashboard only for this feature. The V1.5 manual trials remain collapsed on CRM, MRVL and MU.
+Choose **Valuation** and select a company. For 24 issuers the three rows rank suitability by company. Green is primary, amber second, red third. Grey explains missing estimates. Blue links to a dated external Simply Wall St DCF. The V1.5 manual trials remain collapsed on CRM, MRVL and MU.
 
 Compare shows all three calculations and the external reference. Edit assumptions for each company in the current tab. The default margin of safety is 10%. See [methods, input restrictions and tests](METHOD.md#v16-valuation) before interpreting results.
 

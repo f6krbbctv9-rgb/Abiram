@@ -24,7 +24,7 @@ rules={
 'AMZN':(C,L,S),'NVDA':(D,L,T),'AVGO':(D,LN,LC,T),'AMD':(C,L,S,B),
 'MRVL':(S,L,'OtherLongTermDebtNoncurrent',T),'MU':(D,LN,MU),
 'QCOM':(D,T),'TXN':(C,L,P,T),'INTC':(D,L),'AMAT':(S,L),
-'LRCX':(LC,LN),'KLAC':(C,T,B),'ADI':(C,L,P),
+'LRCX':(LC,LN),'KLAC':(C,T,B),
 'ORCL':('NotesPayableCurrent','LongTermNotesAndLoans'),
 'CRM':(C,L,T),'ADBE':(D,T),'NOW':(S,T,C,CL),'CRWD':(C,L,T),
 'PANW':(CC,CN),'FTNT':(C,L),'ZS':(VC,CL)}
@@ -48,7 +48,7 @@ def select(t,r):
         # This note excludes short-term borrowings. Do not equate it with all debt.
         total=None
     extra=[]
-    if t in ('GOOGL','AAPL','ADI') or (t in ('MSFT','TXN') and has(P)):extra=[P]
+    if t in ('GOOGL','AAPL') or (t in ('MSFT','TXN') and has(P)):extra=[P]
     if t=='AMZN':extra=[S]
     if not has(x) and total and has(total) and has(y) and t in ('NVDA','META','AMD','KLAC'):
         # The consolidated carrying total must equal the noncurrent line.
@@ -99,7 +99,7 @@ def assess(t,r,calculate,mark,allowed):
 overlap={
  'GOOGL':{T,LN},'AMZN':{T},'NVDA':{C},'AVGO':{B,C,P,L},'MRVL':{C},
  'MU':{T},'QCOM':{B,C,P,L},'INTC':{T,P,C},'AMAT':{C},'LRCX':{L,T,C,'OtherLongTermDebt'},
- 'ADI':{S},'ORCL':{'LongTermNotesPayable',D,B},'CRM':{CC},'ADBE':{C},
+ 'ORCL':{'LongTermNotesPayable',D,B},'CRM':{CC},'ADBE':{C},
  'NOW':{P},'PANW':{T},'ZS':{T}}
 def unexpected(t,facts):
     """Quarantine unfamiliar combinations of known debt concepts."""
