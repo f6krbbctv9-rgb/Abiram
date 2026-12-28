@@ -119,6 +119,16 @@ STANDALONE = {
     'MRVL': ['425','S-4/A'], 'CRWD': ['425'], 'ZS': ['425']
 }
 
+def standalone(t,c):
+    flags=c.get('events17')
+    links=c.get('eventLinks17') or []
+    if not flags or not links or STANDALONE.get(t)!=flags:return False
+    # A Form 425 communication alone does not revise the historical statements.
+    if flags==['425']:
+        return all(e['form']=='425' and e['url'].startswith(
+            f"https://www.sec.gov/Archives/edgar/data/{int(c['cik'])}/") for e in links)
+    return any(e['note'] for e in links)
+
 def certify(result,render):
     validate17(result['stocks'])
     with gzip.open('extra.json.gz') as f:anchors=json.load(f)
@@ -126,7 +136,7 @@ def certify(result,render):
     for t,c in result['stocks'].items():
         status=rollover(t,c,anchors[t],base[t])
         if c.get('events17') and status=='Reviewed filing':
-            known = STANDALONE.get(t)==c['events17'] and any(e['note'] for e in c.get('eventLinks17',[]))
+            known = standalone(t,c)
             status='Standalone' if known else 'Review '+', '.join(c['events17'])
         c['gate17']={'status':status,'reports':{k:v['acc'] for k,v in c['reports'].items()}}
         if status not in ('Reviewed filing','Routine quarter'):print('::warning::',t,status)

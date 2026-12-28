@@ -238,6 +238,10 @@ class Valuation(unittest.TestCase):
             if(!a.forward.pe||!a.forward.peg||[...document.querySelectorAll('.forward17 strong')].map(e=>e.textContent).join()!==[a.forward.pe,a.forward.peg].map(ratio171).join())throw Error(t+' forward');
             coverage.forward++;
           }
+          if(a.rt&&stocks[t].gate17.status==='Standalone'&&!d.rows[k].v)throw Error(t+' missing standalone range');
+          if(a.rt&&['CRWD','ZS'].includes(t)&&stocks[t].events17?.join()==='425'&&
+            stocks[t].reports['10-Q'].acc===V16.policy[t][4]&&stocks[t].reports['10-K'].acc===V16.policy[t][3]&&
+            stocks[t].gate17.status!=='Standalone')throw Error(t+' communication hid filing');
           if(d.rows[k].v){
             if(!document.querySelector('.plot17').textContent.includes(cash16(d.rows[k].v)))throw Error(t+' base');
             coverage.base++;

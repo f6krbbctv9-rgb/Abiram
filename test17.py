@@ -5,7 +5,7 @@ from pathlib import Path
 from datetime import datetime, timezone
 from build import engine16, render
 from extension import extend
-from reconciliation import validate17, rollover, events, RULES
+from reconciliation import validate17, rollover, events, RULES, standalone
 from quotes import market
 
 class Release17(unittest.TestCase):
@@ -81,6 +81,16 @@ class Release17(unittest.TestCase):
         self.assertEqual(events(rr,'2026-09-01',796343),([],[]))
         rr['accessionNumber'][0]='new-filing'
         self.assertEqual(events(rr,'2026-09-01',796343)[0],['8-K/A'])
+
+    def test_standalone_communications(self):
+        rr=dict(form=['425'],filingDate=['2026-12-02'],items=[''],accessionNumber=['0001104659-26-133756'])
+        flags,links=events(rr,'2026-12-01',1535527)
+        c=dict(events17=flags,eventLinks17=links,cik='1535527')
+        self.assertTrue(standalone('CRWD',c))
+        self.assertFalse(standalone('CRWD',{**c,'events17':['425','10-Q/A']}))
+        self.assertFalse(standalone('CRWD',{**c,'cik':'789019'}))
+        self.assertFalse(standalone('CRWD',{**c,'eventLinks17':[]}))
+        self.assertFalse(standalone('MSFT',c))
 
     def test_closed_market(self):
         quote=dict(isin=market.listing['MSFT'][1],time='2020-01-01T10:00:00Z',eur=75,venue='XETA')
