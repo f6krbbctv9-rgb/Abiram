@@ -67,7 +67,7 @@ class Release17(unittest.TestCase):
         c['Q']=[row]+c['Q'][:-1]
         c['events17']=[]
         self.assertEqual(result(),'Routine quarter')
-        c['events17']=events(dict(form=['8-K'],filingDate=['2027-01-01'],items=['2.01,9.01']),'2026-10-28')
+        c['events17'],links=events(dict(form=['8-K'],filingDate=['2027-01-01'],items=['2.01,9.01'],accessionNumber=['synthetic']),'2026-10-28',789019)
         self.assertNotEqual(result(),'Routine quarter')
         c['events17']=[]
         c['Q'][1]['eligible']['Net income']+=1
@@ -75,6 +75,12 @@ class Release17(unittest.TestCase):
         c['Q'][1]['eligible']['Net income']-=1
         row['eligible']['Diluted shares']*=1.2
         self.assertNotEqual(result(),'Routine quarter')
+
+    def test_accession_specific_decision(self):
+        rr=dict(form=['8-K/A'],filingDate=['2026-12-01'],items=['5.02'],accessionNumber=['0000796343-26-000175'])
+        self.assertEqual(events(rr,'2026-09-01',796343),([],[]))
+        rr['accessionNumber'][0]='new-filing'
+        self.assertEqual(events(rr,'2026-09-01',796343)[0],['8-K/A'])
 
     def test_market_outages(self):
         prior={'fx':{'day':datetime.now(timezone.utc).date().isoformat(),'usd':1.1}}

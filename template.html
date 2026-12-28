@@ -687,7 +687,7 @@ function edit16(k,x){
 const today17=()=>new Date().toISOString().slice(0,10);
 function signature17(t){
  const c=stocks[t];
- return JSON.stringify([c.cik,c.reports['10-Q']?.acc,c.reports['10-K']?.acc,c.extra['Shares outstanding']?.[0]]);
+ return JSON.stringify([c.cik,c.eventLinks17?.map(e=>e.url),c.reports['10-Q']?.acc,c.reports['10-K']?.acc,c.extra['Shares outstanding']?.[0]]);
 }
 function references17(t){
  const links={S:V16.external[t],M:'https://www.morningstar.com/stocks/'+(['CRM','ORCL','NOW'].includes(t)?'xnys':'xnas')+'/'+t.toLowerCase()+'/quote',
@@ -766,7 +766,7 @@ function plot17(t,d,cases,id,r){
  add('SWS',r.values.S,'var(--blue)');add('Morningstar',r.values.M,'#e5adff');
  v.forEach((value,i)=>add(labels16[i],value,i===1?'var(--mint)':'var(--dim)',true));
  const head='<div class=cap><h3>'+V16.methods[id]+'</h3><small>'+(id===d.rank[0]?'Primary method':'Cross-check')+' · EUR per share</small></div>';
- if(!v.some(Number.isFinite))return head+'<p class=note>'+esc(cases[1].rows[id].why)+' · No range for this method.</p>';
+ if(!v.some(Number.isFinite)&&!r.values.S&&!r.values.M)return head+'<p class=note>'+esc(cases[1].rows[id].why)+' · No range for this method.</p>';
  const low=Math.min(...dots.map(x=>x.value)),high=Math.max(...dots.map(x=>x.value));
  const pos=x=>low===high?50:9+82*(x-low)/(high-low);
  const ordered=v.every(Number.isFinite)&&v[0]<=v[1]&&v[1]<=v[2];
@@ -803,7 +803,7 @@ function summary17(t,d){
  return '<div class=plot17>'+plot17(t,d,cases,id,r)+'</div><div class="case17 titles17"><small>Choose a method</small><small>Bear</small><small>Base</small><small>Bull</small><small>Base MOS</small></div>'+lines+
  '<p class=subhead>Colours rank method fit. The chart follows the selected row. No averaging. Unavailable inputs stay excluded.</p>'+
  '<div class=hrow>'+['S','M'].map(k=>refButton17(t,k,r)).join(' ')+'</div><small>Personal references · USD converted with ECB · seven-day validity · no automatic provider feed</small>'+
- '<p>'+esc(d.note)+'</p>'+'<details><summary>What drives Bear, Base and Bull?</summary>'+
+ '<p>'+esc(d.note)+'</p><details><summary>What drives Bear, Base and Bull?</summary>'+
  sheet(['Case','Growth Y1–5','Required return','Exit P/E','Y5 FCF margin before SBC'],info)+
  '<p>Bear assumes slower growth and stresses the revenue model halfway toward the lowest observed margin. Base uses the pooled margin. Bull moves halfway toward the highest. The normalized model holds its margin fixed. The earnings model varies growth and the exit multiple.</p>'+
  '<p>Three-year revenue CAGR '+pct16(s.observed)+' · '+d.group+' group. Base averages the group midpoint and the observed rate clipped to its bounds. The group spread sets Bear and Bull. Growth applies to normalized cash flow, revenue or EPS according to the method. These are stress tests, not predictions.</p>'+
@@ -853,10 +853,20 @@ function compare16(ts){
  '<small>Company-specific assumptions. Open a ticker for evidence and unavailable inputs. External values are personal inputs.</small></div>'
 }
 
+function filingNotice17(t){
+ const c=stocks[t],links=c.eventLinks17||[];
+ if(!links.length)return '';
+ const known=links.filter(x=>x.note),first=known[0]||links[0];
+ return '<div class=note><strong>Valuation on hold</strong> · '+esc(first.note||'Check recent SEC filings for changes to the valuation basis.')+
+  ' '+link(first.url,first.form+' · '+first.day+' ↗')+
+  '<br><small>Trailing multiples use the last filed share count and can exclude more recent transactions.</small>'+
+  (links.length>1?'<details><summary>All flagged filings ('+links.length+')</summary>'+links.map(x=>link(x.url,x.form+' · '+x.day+' ↗')).join(' · ')+'</details>':'')+'</div>'
+}
 function valuation(){
  let t=focusTicker,c=stocks[t],a=calc14(t),m=db.market,[symbol,isin]=m.listing[t],p=a.p;
- let h=intro(t,'Valuation · EUR');
+ let h=intro(t,'Valuation · EUR')+filingNotice17(t);
  if(m.asof)h+='<small>Market check · '+esc(m.status||'Last snapshot')+' · '+Object.keys(m.prices).length+' of '+tickers.length+' listings with trades in the retention window. Check each trade time.</small>';
+ if(p&&!a.price)h+='<p class=note>Last trade older than 96 hours. Price-based results are paused until a qualifying trade arrives.</p>';
  h+='<div class=kpi>'+box(manual[t]?'Manual scenario':'Xetra · delayed',eur(a.price),symbol+' · '+isin)+box('Market capitalization',bn(a.cap),a.sh?fmt(a.sh/1e6,3)+' m shares':'Shares unavailable')+box('Enterprise value',bn(a.ev),'Includes current securities offset')+box('ECB · USD per euro',a.rt?fmt(a.rt,5):'—',m.fx?.day||'Rate unavailable')+'</div>';
  h+='<div class=readout><div>'+link('https://mfs.deutsche-boerse.com/DETR-posttrade','Deutsche Börse')+' · '+(p?esc(p.venue)+' · '+eur(p.eur)+' on '+localTime(p.time)+' Berlin time'+(a.stale?' · Over 2h old †':''):'No verified Xetra trade')+'<br><small>15-minute feed delay · Hourly checks on weekdays · '+(m.asof?'Last check '+localTime(m.asof)+' Berlin':'Offline snapshot')+' · '+link('https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml','ECB rate')+'</small></div></div>';
  h+='<details '+(!a.price||manual[t]?'open':'')+'><summary>Try a manual EUR price</summary><div class=hrow><input aria-label="Price per share in EUR" inputmode=decimal id=eurPrice placeholder="EUR per share" value="'+(manual[t]||'')+'"><button onclick="setPrice(\''+t+'\')">Apply</button><button onclick="delete manual[focusTicker];renderView()">Reset</button><small id=feedback14>Only this browser tab. Compare will mark the scenario.</small></div></details>';

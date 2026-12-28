@@ -16,7 +16,7 @@ def live(original,extras):
         from reconciliation import events
         anchor=max(d['day'] for d in extras[t]['docs'].values())
         rows=extract(data,c,t)
-        rows['events17']=events(rr,anchor)
+        rows['events17'],rows['eventLinks17']=events(rr,anchor,c)
         latest=max(rr['reportDate'][i] for i,m in enumerate(rr['form']) if m in ['10-Q','10-K'])
         check(rows['Q'][0]['end']==latest,t+' newer filing detected')
         recover_spending(t,c,rr,rows)

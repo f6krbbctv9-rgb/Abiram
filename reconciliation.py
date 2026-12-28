@@ -10,15 +10,33 @@ FIELDS = ('Revenue','Operating income','Net income','Operating cash flow','CapEx
 # SEC Form 8-K items that require human review of capital structure / comparability.
 ITEMS = {'1.03','2.01','2.04','2.06','3.01','3.02','3.03','4.02','5.01','5.03'}
 
-def events(rr, since):
+# Only these individual filings have been classified. Future filings need their own evidence.
+EVENT_NOTES = {
+ '0001193125-26-438017':'Meta issued mandatory convertible preferred securities. Check preference claims and dilution.',
+ '0001193125-26-462340':'AMD issued shares for World Labs after the reporting date. Reconcile the acquisition and share count.',
+ '0001104659-26-138474':'Marvell and Lumentum proposed a combination. Standalone cash flows exclude the transaction.',
+ '0001104659-26-133339':'Proposed CrowdStrike and Zscaler combination. Review transaction terms and dilution.',
+ '0001713683-26-000269':'Proposed CrowdStrike and Zscaler combination. Review the consideration for shareholders.'
+}
+
+def events(rr, since, cik):
     flags = set()
-    for form, day, items in zip(rr['form'], rr['filingDate'], rr['items'], strict=True):
+    links = []
+    for form, day, items, acc in zip(rr['form'], rr['filingDate'], rr['items'],rr['accessionNumber'],strict=True):
         if day <= since: continue
+        if (str(cik)=='796343' and form=='8-K/A' and acc=='0000796343-26-000175'
+                and day=='2026-12-01' and items.strip()=='5.02'):
+            continue  # CEO compensation terms only. No restatement of the model inputs.
+        codes=set()
         if form in ('10-Q/A','10-K/A','8-K/A','S-4','S-4/A','425','SC 13E3'):
-            flags.add(form)
+            codes.add(form)
         if form == '8-K':
-            flags.update('8-K '+x.strip() for x in items.split(',') if x.strip() in ITEMS)
-    return sorted(flags)
+            codes.update('8-K '+x.strip() for x in items.split(',') if x.strip() in ITEMS)
+        if codes:
+            flags.update(codes)
+            links.append(dict(day=day,form=form,note=EVENT_NOTES.get(acc,''),
+                url=f'https://www.sec.gov/Archives/edgar/data/{int(cik)}/{acc.replace("-","")}/{acc}-index.htm'))
+    return sorted(flags),links
 
 def rollover(t,c,anchor,baseline):
     # A new annual filing, missing evidence or a different share basis stays blocked.
