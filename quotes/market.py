@@ -53,10 +53,11 @@ def update(prior=None):
     except Exception as e:
         print('ECB unavailable',type(e).__name__);fx=past.get('fx')
     if fx and (not valid(fx.get('usd')) or not 0<=(now.date()-datetime.fromisoformat(fx['day']).date()).days<=5):fx=None
-    count=0
+    count=0;failed=False;fx_failed=fx is None or fx is past.get("fx")
     try:
         # Check recent files first, then include the closing auction for thin listings.
         files=minute_files()
+        if not files:raise ValueError('Empty Xetra directory')
         berlin=ZoneInfo('Europe/Berlin')
         recent=[];closing=[];earlier=[];opening=[];sample=[]
         for f in files:
@@ -87,14 +88,23 @@ def update(prior=None):
                 count+=1
                 if len(quotes)==len(listing) and all(now-utc(p['time'])<timedelta(hours=1) for p in quotes.values()) and f in recent:break
             except Exception as e:
+                failed=True
                 code=getattr(e,'code',None)
                 print('Skipped',f,code or type(e).__name__)
                 if code==429:break
             time.sleep(2.1)
-    except Exception as e:print('Feed unavailable',type(e).__name__)
+    except Exception as e:
+        failed=True; print('Feed unavailable',type(e).__name__)
     fresh=sum(now-utc(p['time'])<timedelta(hours=2) for p in quotes.values())
     print('Xetra files',count,'quotes',len(quotes),'within 2h',fresh,'missing',sorted(set(listing)-set(quotes)),'ECB',fx)
-    return dict(asof=now.isoformat(),prices=quotes,fx=fx,files=count,listing=listing)
+    if failed and not count:
+        raise RuntimeError('Xetra retrieval failed. Previous publication retained.')
+    if fx is None:raise RuntimeError('No valid ECB rate. Previous publication retained.')
+    state='Partial retrieval' if failed else 'No files sampled' if not count else 'Files checked'
+    if failed or not count or fx_failed or len(quotes)!=len(listing):
+        print('::warning::',state,'ECB fallback',fx_failed,'missing quotes',len(listing)-len(quotes))
+    return dict(asof=now.isoformat(),prices=quotes,fx=fx,files=count,listing=listing,
+                status=state,fxFallback=fx_failed,missing=sorted(set(listing)-set(quotes)))
 if __name__=='__main__':
     m=update()
     if not m['files'] or not m['fx']:raise SystemExit('Check feed availability')

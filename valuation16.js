@@ -5,10 +5,21 @@ const V16 = (() => {
  const groups={mature:[3,6,9,9],established:[5,10,15,10],high:[8,15,22,11],cycle:[2,6,10,11],review:[null,null,null,null]};
  const finite=Number.isFinite, positive=x=>finite(x)&&x>0;
  const within=(x,min,max)=>finite(x)&&x>=min&&x<=max;
- function preset(t,scenario=1){
-  const [,group]=policy[t],p=groups[group];
-  return {scenario,growth:p[scenario],rate:p[3],term:2.5,pe:20,mos:10,
-          years:group==='cycle'||['AMZN','ORCL','INTC'].includes(t)?5:3,margin:null};
+ // Growth is a stress assumption. Shrink the observed rate toward a bounded peer-group scenario.
+ function preset(t,scenario=1,c){
+  const [,group]=policy[t],p=groups[group],cyclic=group==='cycle';
+  const fy=c?.FY,rev=i=>fy?.[i]?.eligible.Revenue;
+  const observed=positive(rev(0))&&positive(rev(3))&&history(c,4).sales?
+   100*(Math.cbrt(rev(0)/rev(3))-1):null;
+  const mid=finite(observed)&&group!=='review'?
+   (p[1]+Math.min(p[2],Math.max(p[0],observed)))/2:null;
+  const growth=mid==null?null:Math.round((mid+p[scenario]-p[1])*10)/10;
+  // A maturing business at exit. Illustrative cash yield depends on required return
+  // and a limited growth premium. Never calibrate to price or external estimates.
+  const exitGrowth=growth==null?null:Math.max(0,Math.min(p[3]-4,2.5+(growth-2.5)/4));
+  return {scenario,growth,observed,rate:p[3],term:2.5,
+          pe:growth==null?null:Math.round(1000/(p[3]-exitGrowth))/10,mos:10,
+          years:cyclic||['AMZN','ORCL','INTC'].includes(t)?5:3,margin:null};
  }
  function history(c,n){
   const rows=c.FY.slice(0,n), vals=k=>rows.map(r=>r.eligible[k]);
@@ -19,7 +30,8 @@ const V16 = (() => {
    return days>=350&&days<=380&&(!i||Date.parse(rows[i-1].start)-Date.parse(r.end)===86400000)
   });
   const sales=complete&&rev.every(positive)?sum(rev):null;
-  return {sales,margin:sales&&flow.every(finite)?sum(flow)/sales:null,
+  const ratios=sales&&flow.every(finite)?flow.map((v,i)=>v/rev[i]):[];
+  return {sales,ratios,margin:sales&&flow.every(finite)?sum(flow)/sales:null,
           eps:complete&&eps.every(finite)?sum(eps)/n:null};
  }
  function discounted(start,g,r,h,initialMargin,targetMargin){
@@ -36,16 +48,25 @@ const V16 = (() => {
  function calculate(t,c,fx,price,s,today){
   const [rank,group,note,k,q]=policy[t],a=c.ttm,f=c.FY[0],hist=history(c,s.years);
   const T=a.Revenue,F=a['Free cash flow'],sh=c.extra['Shares outstanding']?.[0];
-  const shares=positive(sh)?sh+(t==='MRVL'?21778000:0):null;
+  const diluted=c.Q[0].eligible['Diluted shares'],sbc=c.extra['Stock compensation']?.[0];
+  const shares=positive(sh)&&positive(diluted)?Math.max(diluted,sh+(t==='MRVL'?21778000:0)):null;
   const cyclic=group==='cycle', base=cyclic&&hist.sales?hist.sales/s.years:T;
   const eps=cyclic?hist.eps:f.eligible['Diluted EPS'];
-  const div=t==='AMAT'&&k==='0001628280-26-078645'?2.05:null;
-  const start=positive(T)&&finite(F)?F/T:null;
-  const target=s.margin==null?(group==='review'?null:hist.margin):s.margin/100;
+  const cost=finite(sbc)&&sbc>=0&&positive(T)?sbc/T:null;
+  const start=finite(cost)&&finite(F)?F/T-cost:null;
+  const normal=finite(cost)&&finite(hist.margin)?hist.margin-cost:null;
+  // Stress the year-five margin halfway toward the observed low or high.
+  const bound=s.scenario===0?Math.min(...hist.ratios):s.scenario===2?Math.max(...hist.ratios):hist.margin;
+  const grossTarget=s.margin==null?(group==='review'||!finite(hist.margin)?null:(hist.margin+bound)/2):s.margin/100;
+  const target=finite(grossTarget)&&finite(cost)?grossTarget-cost:null;
   const g=s.growth/100,r=s.rate/100,h=s.term/100;
-  const current=c.reports['10-K']?.acc===k&&c.reports['10-Q']?.acc===q&&
-    c.Q[0].end===[c.reports['10-Q'].end,c.reports['10-K'].end].sort()[1]&&f.end===c.reports['10-K'].end;
-  const common=!current?'Filing changed · review assumptions and share classes':
+  const gate=c.gate17,annual=c.reports['10-K'],quarter=c.reports['10-Q'];
+  const current=!!(annual&&quarter&&gate&&annual.acc===k&&gate.reports['10-K']===k&&
+    gate.reports['10-Q']===quarter.acc&&
+    ((gate.status==='Reviewed filing'&&quarter.acc===q)||(gate.status==='Routine quarter'&&quarter.acc!==q))&&
+    c.Q[0].end===[quarter.end,annual.end].sort()[1]&&f.end===annual.end);
+  const common=!current?'Filing review · '+(gate?.status||'check evidence'):
+   !finite(c.Q[0].eligible['Net debt'])?'Verified debt and cash required':
    !positive(fx)?'Current ECB rate required':!positive(shares)?'Verified share count required':
    !within(s.growth,-50,50)||!within(s.rate,1,30)?'Enter growth and required return':null;
   const rows={};
@@ -65,28 +86,37 @@ const V16 = (() => {
     if(t==='MRVL'){block(id,'Preferred conversion needs comparable diluted EPS');continue}
     if(!within(s.pe,1,80)){block(id,'Enter a valid exit P/E');continue}
     const factor=(1+g)/(1+r);
-    let payout=0;
-    if(div!==null)for(let y=1;y<=5;y++)payout+=div*factor**y;
-    add(id,eps*s.pe*factor**5+payout);continue
+    add(id,eps*s.pe*factor**5);continue
    }
    if(!within(s.term,-2,5)||r<=h){block(id,'Terminal growth must be below required return');continue}
    if(!positive(T)||!finite(F)){block(id,'Trailing revenue or FCF excluded · see Financials');continue}
+   if(cost==null){block(id,'Verified trailing stock compensation required');continue}
    let result;
    if(id==='N'){
-    if(!positive(hist.margin)||!positive(F)){block(id,'Requires positive normalized margin and trailing FCF');continue}
-    result=discounted(base*hist.margin,g,r,h,1,1);
+    if(!positive(normal)||!positive(start)){block(id,'Requires positive normalized and trailing cash flow after SBC');continue}
+    result=discounted(base*normal,g,r,h,1,1);
    }else{
-    if(!positive(target)||target>1){block(id,'Enter a positive year-five FCF margin');continue}
+    if(!positive(target)||grossTarget>1){block(id,'Year-five FCF margin must exceed the SBC cost and be at most 100%');continue}
     result=discounted(cyclic?base:T,g,r,h,start,target);
     if(cyclic&&!finite(hist.margin)){block(id,'Complete cycle inputs required');continue}
    }
    add(id,result.total/shares,result)
   }
-  const [day,usd,url]=external[t],days=(Date.parse(today)-Date.parse(day))/86400000;
-  if(!current||!within(days,0,7)||!positive(usd))block('S','Historical reference only · check source');
-  else if(!positive(fx))block('S','Current ECB rate required');
-  else add('S',usd);
-  return {rank,group,note,rows,shares,eps,div,start,target,hist,base,day,usd,url,current};
+  return {rank,group,note,rows,shares,eps,start,target,grossTarget,cost,normal,hist,base,current};
+ }
+ // Private references are isolated from calculate() and never included in the published snapshot.
+ function reference(x,day,fx,price){
+  const age=(Date.parse(day)-Date.parse(x?.day))/86400000;
+  if(!within(age,0,7)||!positive(fx))return {};
+  const out={};
+  for(const key of ['S','M'])if(positive(x[key]))out[key]=x[key]/fx;
+  if(positive(x.eps)&&positive(price)&&['GAAP','Adjusted'].includes(x.basis)&&
+     /^20[0-9]{2}-(0[1-9]|1[012])$/.test(x.period)&&x.period>day.slice(0,7)&&
+     Date.parse(x.period+'-01')-Date.parse(day)<2*366*86400000){
+   out.pe=price*fx/x.eps;
+   if(positive(x.cagr)&&[3,4,5].includes(x.horizon))out.peg=out.pe/x.cagr;
+  }
+  return out;
  }
  // Historical PEG uses reported EPS with a complete comparable, positive base.
  function peg(c,pe){
@@ -102,11 +132,11 @@ const V16 = (() => {
  function expectations(t,c,s,fx,price,today){
   const calc=growth=>calculate(t,c,fx,price,{...s,growth},today);
   const check=calc(0);
-  // Same normalized basis across issuers. If negative FCF, use an explicit
-  // revenue and margin path. Negative early years remain signed.
-  const id=check.rows.N.v!=null?'N':(check.rows.R.series||check.rows.R.why==='No positive present value under these assumptions')?'R':null;
-  if(!id)return {why:check.rows.R.why};
-  const start=id==='N'?check.base*check.hist.margin:check.base;
+  const preferred=s.method&&'NR'.includes(s.method)?s.method:null;
+  const usable=id=>!!check.rows[id].series||check.rows[id].why==='No positive present value under these assumptions';
+  const id=preferred?(usable(preferred)?preferred:null):[...check.rank].find(i=>i!=='E'&&usable(i));
+  if(!id)return {why:check.rows[preferred||'R'].why};
+  const start=id==='N'?check.base*check.normal:check.base;
   const amount=g=>discounted(start,g/100,s.rate/100,s.term/100,id==='N'?1:check.start,id==='N'?1:check.target).total/check.shares/fx;
   function solve(target){
    if(!positive(target))return null;
@@ -121,10 +151,10 @@ const V16 = (() => {
   }
   const mos=within(s.mos,0,80)?1-s.mos/100:null;
   return {id,required:solve(price),safe:mos?solve(price/mos):null,
-   sensitivity:[10,15,20,25].map(g=>{
+   sensitivity:[0,1,2].map(i=>preset(t,i,c).growth).filter(finite).map(g=>{
     const v=amount(g);
     return {g,v:positive(v)?v:null,entry:positive(v)&&mos?v*mos:null}
    })};
  }
- return {policy,external,methods,preset,calculate,peg,expectations};
+ return {policy,external,methods,preset,calculate,peg,expectations,reference};
 })();

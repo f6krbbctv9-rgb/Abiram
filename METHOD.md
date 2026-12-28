@@ -4,6 +4,45 @@ Open [Abiram](https://f6krbbctv9-rgb.github.io/Abiram/). Company opens on Meta's
 
 Compare allows up to three issuers. Its small charts use independent scales. Financials and Cash flow retain evidence for blocked amounts. Data quality covers 21 core measures including total and net debt. The Changes view compares matching periods with the previous dashboard, including definition changes. An update does not establish a formal restatement.
 
+## V1.7 · Current valuation policy, 28 December 2026
+
+This section supersedes earlier valuation and external-data rules. Release 1.7 uses financial schema 1.4 with added gate metadata. All scenarios are assumptions. None uses the traded price, provider fair values or analyst consensus to set intrinsic value.
+
+### Reading the chart
+
+The initial row is the issuer's preferred method. Select any other row to change the scale. The table shows Bear, Base, Bull and Base × (1 − MOS). The band spans the ordered Bear and Bull outcomes only with all three values available. The MOS marker always uses Base, including when you inspect Bear or Bull. Scenario buttons choose the case for adjustments, Compare and the reverse calculation. Selecting another case discards case edits and retains the safety margin and selected row. Reset returns to the original primary Base. Reverse DCF uses the selected DCF or the highest-ranked eligible DCF when viewing earnings. Its growth rate is the annual rate for years 1–5. Years 6–10 fade to terminal growth. Negative early cash flows are retained.
+
+### Presets and limitations
+
+Growth in percent, followed by required equity return. Mature 3/6/9, 9%. Established 5/10/15, 10%. High growth 8/15/22, 11%. Cyclical 2/6/10, 11%. Intel needs manual inputs. These are stress assumptions. The Base is halfway between the category midpoint and three-year annual revenue growth capped at category bounds. Bear and Bull shift Base by the corresponding group spread. This sales anchor is an illustrative proxy for FCF and EPS growth when using those methods. Assess unusual margins, acquisitions and cyclicality separately. Terminal growth defaults to 2.5%. The rate must exceed terminal growth.
+
+- Normalized DCF uses the pooled FY cash margin less current stock-based compensation (SBC) as a fraction of sales. Revenue DCF moves the trailing margin to the target in five equal steps. Base uses the pooled historical margin. Bear/Bull move that target halfway to the observed low/high annual margin. Both DCFs assume future grants are replaced by cash at the trailing SBC/sales rate. This can materially understate value if compensation falls. Current awards are reflected by using the greater of quarterly diluted shares and outstanding common plus identified conversion shares. No second future dilution penalty. A missing SBC input blocks both methods.
+- These are equity cash flow approximations assuming refinancing at unchanged debt principal, zero net borrowing and no separate excess cash distribution. Operating cash flow already reflects cash interest. There is no enterprise-to-equity debt subtraction. The model omits separate lease adjustments beyond the verified issuer FCF definition. Avoid relying on these proxies when financing or leverage changes materially. Negative economic cash flow blocks the normalized method. A positive year-five economic margin is required for the revenue method.
+- Cyclical issuers including AMAT use five-year mean sales and mean diluted EPS. Other issuers use trailing sales and latest FY diluted EPS. Amazon and Oracle use five years for cash normalization and prioritize earnings because trailing cash flow is negative in the reviewed sample. The usual window is three years. A five-year window can still miss a full cycle.
+- Earnings compares the price-only present value of year-five diluted EPS times an illustrative exit P/E. Interim dividends are excluded consistently, which can understate shareholder return. Default exit earnings yield equals required return less a growth allowance, with a 4% yield floor. Allowance is 2.5% plus one quarter of the difference between case growth and 2.5%, floored at zero. P/E equals 100 divided by yield in percentage points. This scenario convention is editable and independent of market multiples. Changing inputs after loading a case leaves the other fields fixed.
+- Trailing P/E remains market capitalization divided by eligible trailing attributable profit. It can differ from a provider's price divided by rounded diluted EPS. For MRVL the cash models cover standalone operations only. The earnings model remains blocked pending comparability review.
+
+### Financial controls
+
+Every build checks the eligible measures against their evidence, net debt arithmetic, TTM totals, share dates and SBC periods. The live build checks the SEC submissions feed and matches supplementary facts to inline filings. Price builds reuse the published financial snapshot and its event screen. Independent archived controls run in test17.py using these source statements (USD millions except shares and EPS).
+
+| Issuer | Archived control |
+|---|---|
+| [Microsoft](https://www.sec.gov/Archives/edgar/data/789019/000119312526436133/msft-20260930.htm) | Operating cash 58,000 less CapEx 39,367, cover shares 7,426,194,552 |
+| [Meta Q3](https://www.sec.gov/Archives/edgar/data/1326801/000162828026066773/meta-20260930.htm), [Q2](https://www.sec.gov/Archives/edgar/data/1326801/000162828026050705/meta-20260630.htm), [release](https://www.sec.gov/Archives/edgar/data/1326801/000162828026066700/meta-09302026xexhibit991.htm) | Lease principal 2,769 less 1,805. Filing cash 96,873 less 64,088 differs from release 32,786 by 1. Review remains open. Both share classes checked. |
+| [Oracle](https://www.sec.gov/Archives/edgar/data/1341439/000119312526497485/orcl-20261130.htm) | Borrowings 9,924 plus 124,927 |
+| [Micron](https://www.sec.gov/Archives/edgar/data/723125/000072312526000044/mu-20261203.htm) | Cash 48,248 less PP&E 13,210, diluted EPS 41.19 |
+| [Salesforce FY](https://www.sec.gov/Archives/edgar/data/1108524/000110852426000060/crm-20260131.htm), [Q3](https://www.sec.gov/Archives/edgar/data/1108524/000110852426000260/crm-20261031.htm) | SBC 3,509 plus 2,753 less 2,426 |
+| [Marvell](https://www.sec.gov/Archives/edgar/data/1835632/000183563226000034/mrvl-20261031.htm) | 878.2m common, 21.778m initial conversion shares, 922.3m diluted already includes conversion |
+
+A routine quarterly rollover requires the reviewed annual accession, a matching archived anchor, no screened event since review, unchanged overlapping core values, consistent new periods, share movements within 5%, revenue movement within 25%, financing changes within 10% of anchor sales and margin changes within ten percentage points. See reconciliation.py for event codes and checks. Thresholds are review rules, not materiality guarantees. Amendments, flagged corporate events, new annual filings and uncertain cases require manual reassessment. Structured data cannot detect every business change. Approval of a specific release conflict stays local and does not approve any future filing.
+
+### External references
+
+The deployed data contains links only. SWS company-report DCF and Morningstar analyst fair value are optional personal entries in USD. Use information you may record. Exclude narratives, price targets and quantitative ratings. The two markers use the current eligible ECB conversion. Forward P/E uses EUR price multiplied by USD per EUR divided by next-fiscal-year consensus EPS in USD. PEG divides this P/E by the matching three-to-five-year EPS CAGR in percentage points. Use a single provider, snapshot and accounting basis. If the source does not identify a comparable estimate, leave it empty. Historical PEG remains separately labelled.
+
+These are unverified user entries. Recheck weekly. After seven days or a change to the filing or share signature, values are excluded until re-entered. They stay in browser storage for this origin until removed or cleared and never enter exports, model inputs or GitHub. Avoid shared browsers. There is no public feed or automated scraping. Review [SWS permissions](https://simplywall.st/terms-and-conditions) and [Morningstar permissions](https://www.morningstar.com/copyright) before any publication. A licensed data feed would need separate authorization.
+
 ## Data quality
 
 Verified means a direct disclosure passed source checks. Calculated includes cumulative subtraction, split adjustments and derived measures. Calculated & Reconciled also agrees with a separate company earnings exhibit at published precision. This is issuer evidence. It does not constitute an independent audit. Review, Unverified, Failed and Unavailable stay out of eligible outputs. Critical source or structural failures stop publication. Valuation cash flow remains unassigned.

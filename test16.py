@@ -10,19 +10,19 @@ const assert=require('node:assert/strict');
 const stocks=JSON.parse(require('fs').readFileSync('public/data.json')).stocks;
 const data=[];
 for(const [t,p] of Object.entries(V16.policy)){
- const c=stocks[t],s=V16.preset(t);
+ const c=stocks[t],s=V16.preset(t,1,c);
  assert.equal(s.mos,10);
  assert.equal([...p[0]].sort().join(''),'ENR');
  const run=(c1=c,params=s,fx=1.0678,price=276,day='2026-12-24')=>V16.calculate(t,c1,fx,price,params,day).rows;
  for(const i of [0,1,2]){
-  const params=V16.preset(t,i);
+  const params=V16.preset(t,i,c);
   data.push([t,params,run(c,params)]);
  }
  for(const v of Object.values(run(c,s,null)))assert.equal(v.v,null);
  for(const v of Object.values(run(c,s,1,null)))assert.equal(v.up,null);
  const changed=structuredClone(c);changed.reports['10-Q'].acc='changed';
  for(const v of Object.values(run(changed)))assert.equal(v.v,null);
- assert.equal(run(c,s,1,1,'2099-01-01').S.v,null);
+ assert.equal(V16.reference({day:'2026-01-01',S:5},'2099-01-01',1,1).S,undefined);
  for(const id of ['N','R']){
   assert.equal(run(c,{...s,rate:3,term:3})[id].v,null);
   assert.equal(run({...c,ttm:{...c.ttm,'Free cash flow':null}})[id].v,null);
@@ -37,12 +37,12 @@ for(const [t,p] of Object.entries(V16.policy)){
   assert.equal(run(c,{...s,mos:20})[id].v,base[id].v);
   assert.equal(run(c,{...s,growth:null})[id].v,null);
  }
- if(t==='AMAT'&&base.N.v&&c.FY[0].end==='2026-10-25'){
-  assert.equal(base.N.v.toFixed(2),'182.06');
-  assert.equal(base.E.v.toFixed(2),'245.97');
-  assert.equal(base.R.v.toFixed(2),'179.15');
-  assert.ok(run(c,{...s,margin:30}).R.v>base.R.v);
+ if(base.R.v&&s.margin===null&&s.scenario===1){
+  assert.ok(run(c,{...s,margin:99}).R.v>base.R.v);
  }
+ const noSBC=structuredClone(c);delete noSBC.extra['Stock compensation'];
+ for(const id of 'NR')assert.equal(run(noSBC)[id].v,null);
+ if(t==='MRVL')assert.equal(base.E.v,null);
 }
 console.log(JSON.stringify(data))
 """
@@ -73,10 +73,10 @@ class Valuation(unittest.TestCase):
         result=json.loads(subprocess.check_output(['node'],input=engine16()+JS,text=True))
         self.assertEqual(len(result),72)
         for t,s,rows in result:
-            date,usd,url=ref[t]
+            url=ref[t]
             self.assertIn('-'+t.lower()+'/',url)
             self.assertTrue(url.startswith('https://simplywall.st/stocks/us/') and url.endswith('/valuation'))
-            self.assertGreater(usd,0)
+
             company=db[t]
             years=company['FY'][:s['years']]
             cyc=rules[t][1]=='cycle'
@@ -85,23 +85,25 @@ class Valuation(unittest.TestCase):
                     self.assertTrue(row['why'])
                     self.assertIsNone(row['entry'])
                     continue
-                if key=='S':
-                    value=usd
-                else:
+                self.assertIn(key,'ENR')
+                if key in 'ENR':
                     g,r,h=[s[x]/100 for x in ('growth','rate','term')]
                     if key=='E':
                         eps=[y['eligible']['Diluted EPS'] for y in years]
                         start=sum(eps)/len(eps) if cyc else eps[0]
                         value=start*(1+g)**5*s['pe']/(1+r)**5
-                        if t=='AMAT':
-                            value+=sum(2.05*(1+g)**i/(1+r)**i for i in range(1,6))
                     else:
                         total=sum(y['eligible']['Revenue'] for y in years)
                         ratio=sum(y['eligible']['Free cash flow'] for y in years)/total
                         a=company['ttm']
                         base=total/len(years) if cyc else a['Revenue']
-                        initial=ratio if key=='N' else a['Free cash flow']/a['Revenue']
-                        count=company['extra']['Shares outstanding'][0]+(21778000 if t=='MRVL' else 0)
+                        sbc=company['extra']['Stock compensation'][0]/a['Revenue']
+                        initial=(ratio if key=='N' else a['Free cash flow']/a['Revenue'])-sbc
+                        margins=[y['eligible']['Free cash flow']/y['eligible']['Revenue'] for y in years]
+                        if key=='R' and s['scenario']!=1:
+                            ratio=(ratio+(min if s['scenario']==0 else max)(margins))/2
+                        ratio-=sbc
+                        count=max(company['Q'][0]['eligible']['Diluted shares'],company['extra']['Shares outstanding'][0]+(21778000 if t=='MRVL' else 0))
                         value=flows(base,initial,ratio,g,r,h)/count
                 self.assertAlmostEqual(row['v'],value/1.0678,places=7,msg=(t,key))
                 self.assertAlmostEqual(row['entry'],row['v']*.9,places=7)
@@ -120,14 +122,14 @@ class Valuation(unittest.TestCase):
         assert.equal(peg(),null);
         const results=[];
         for(const t of Object.keys(V16.policy)){
-          const c=stocks[t],s=V16.preset(t);
+          const c=stocks[t],s=V16.preset(t,1,c);
           const run=(price,fx=1.0678)=>V16.expectations(t,c,s,fx,price,'2026-12-24');
           assert(!run(276,null).id);
           const a=run(276);
           if(!a.id){assert(a.why);continue}
           assert.equal(run(null).required,null);
           assert.equal(run(null).safe,null);
-          assert.deepEqual(a.sensitivity.map(x=>x.g),[10,15,20,25]);
+          assert.deepEqual(a.sensitivity.map(x=>x.g),[0,1,2].map(i=>V16.preset(t,i,c).growth));
           for(const row of a.sensitivity){
             if(row.v===null){assert.equal(row.entry,null);continue}
             assert(Math.abs(run(row.v).required-row.g)<1e-6);
@@ -146,8 +148,10 @@ class Valuation(unittest.TestCase):
             sales=sum(y['eligible']['Revenue'] for y in years)
             target=sum(y['eligible']['Free cash flow'] for y in years)/sales
             base=sales/len(years) if rules[t][1]=='cycle' else c['ttm']['Revenue']
-            start=target if a['id']=='N' else c['ttm']['Free cash flow']/c['ttm']['Revenue']
-            count=c['extra']['Shares outstanding'][0]+(21778000 if t=='MRVL' else 0)
+            cost=c['extra']['Stock compensation'][0]/c['ttm']['Revenue']
+            target-=cost
+            start=target if a['id']=='N' else c['ttm']['Free cash flow']/c['ttm']['Revenue']-cost
+            count=max(c['Q'][0]['eligible']['Diluted shares'],c['extra']['Shares outstanding'][0]+(21778000 if t=='MRVL' else 0))
             def value(g):
                 return flows(base,start,target,g/100,s['rate']/100,s['term']/100)/count/1.0678
             for key,price in [('required',276),('safe',276/.9)]:
@@ -213,9 +217,35 @@ class Valuation(unittest.TestCase):
           if(!$('models16'))throw Error(t);
           checkOrder();
           if(!$('research').textContent.includes('Reverse DCF')||$('research').textContent.includes('Financial inputs'))throw Error(t+' layout');
-          if(document.querySelectorAll('#numbers16 .line16').length!==5)throw Error('Missing rows');
+          if(document.querySelectorAll('#numbers16 .case17:not(.titles17)').length!==3)throw Error('Missing rows');
+          for(const id of 'NRE')pick17(id);
+          for(const k of ['S','M','F']){showReference17(t,k);$('proof').close()}
           choose16(2);edit16('mos','12');choose16();
         }
+        // Real forms with transient, isolated sample data in the disposable Chrome profile.
+        focusTicker='MSFT';openView('valuation');
+        const priorFx17=db.market.fx;
+        db.market.fx={day:today17(),usd:1.2};manual.MSFT=75;
+        const baseline17=JSON.stringify(result16('MSFT'));
+        for(const k of ['S','M','F']){
+          showReference17('MSFT',k);
+          const f=$('refs17'),inputs=f.elements;
+          inputs.day.value=today17();
+          if(k==='F'){
+            inputs.period.value=(new Date().getUTCFullYear()+1)+'-06';
+            inputs.provider.value='Finviz';inputs.basis.value='Adjusted';
+            inputs.eps.value=3;inputs.cagr.value=15;inputs.horizon.value=5;
+          }else inputs[k].value=k==='M'?120:132;
+          f.querySelector('[type=checkbox]').checked=true;
+          f.requestSubmit();
+          if($('proof').open)throw Error('Form '+k);
+        }
+        const entered17=references17('MSFT').values;
+        if(entered17.S!==110||entered17.M!==100||entered17.pe!==30||entered17.peg!==2)throw Error('Reference conversions');
+        if(JSON.stringify(result16('MSFT'))!==baseline17)throw Error('External data affected calculation');
+        if(result16('MSFT').rows.N.v&&document.querySelectorAll('.point17').length!==7)throw Error('Scale markers');
+        for(const k of ['S','M','F']){showReference17('MSFT',k);$('clear17').click()}
+        db.market.fx=priorFx17;delete manual.MSFT;
         if($('listTab'))throw Error('Removed tab');
         openView('compare');checkOrder();
         home();queueFor();
@@ -251,9 +281,10 @@ class Valuation(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             f=Path(tmp)/'smoke.html'
             f.write_text(Path('public/index.html').read_text().replace('</html>',smoke+'</html>'))
-            proc=subprocess.run([browser,'--headless','--disable-gpu','--no-sandbox','--disable-background-networking',
+            for width in (390,1280):
+                proc=subprocess.run([browser,f'--window-size={width},950','--headless','--disable-gpu','--no-sandbox','--disable-background-networking',
                                  '--user-data-dir='+tmp+'/profile','--dump-dom',f.as_uri()],
                                 capture_output=True,timeout=60,check=True)
-            self.assertTrue(b'data-checked="complete"' in proc.stdout,proc.stderr[-600:])
+                self.assertTrue(b'data-checked="complete"' in proc.stdout,proc.stderr[-600:])
 
 if __name__=='__main__':unittest.main()

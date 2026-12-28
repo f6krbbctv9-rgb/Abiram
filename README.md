@@ -4,7 +4,19 @@ Personal investment research and financial analysis dashboard
 
 [Open Abiram](https://f6krbbctv9-rgb.github.io/Abiram/) · [Methods and rebuilding](METHOD.md) · [Download the current JSON](https://f6krbbctv9-rgb.github.io/Abiram/data.json)
 
-Version 1.6.2 covers 24 US issuers. Company shows the business and manual research judgements. Performance shows trends. Financials retains filing evidence. Valuation compares delayed Xetra prices in EUR with eligible trailing financials. Compare shows up to three companies side by side. Data quality includes the exception queue and cash flow checks.
+Version 1.7 covers 24 US issuers. Company shows the business and manual research judgements. Performance shows trends. Financials retains filing evidence. Valuation compares delayed Xetra prices in EUR with eligible trailing financials. Compare shows up to three companies side by side. Data quality includes the exception queue and cash flow checks.
+
+## V1.7 · 28 December 2026
+
+Open Valuation and select a method row to change the linear scale. The shaded range shows eligible Bear to Bull outcomes. The margin of safety is applied to Base. Reverse DCF identifies the cash model used. The old manual trial panels have been retired.
+
+SWS and Morningstar markers and consensus forward P/E and PEG use optional, dated private inputs. No licensed automatic external feed is configured. Recheck weekly in the same browser. See [model assumptions, SEC controls and sources](METHOD.md#v17--current-valuation-policy-28-december-2026).
+
+### Operating checks
+
+1. Inspect trade times, ECB date and filing periods separately. A recent build alone says nothing about trade age. In Actions, inspect Refresh Abiram for warnings or a failed run. A failed gate preserves the previous deployment.
+2. On a temporary outage retry the failed job or wait for the next scheduled check. If a financial review persists, inspect Data quality and the source filings. Never change an accession merely to clear a warning. Review policy, share basis, events and archived anchors together before accepting a new annual basis.
+3. Rebuild offline with Python 3.12, requirements.txt and Node. Run `python build.py`, `python verify.py` and `python test14.py`. The Pages runner also exercises Chrome. Live SEC retrieval uses SEC_EMAIL in Actions. The JSON financial schema stays at 1.4 with release 1.7 metadata.
 
 ## V1.6.2 · 27 December 2026
 

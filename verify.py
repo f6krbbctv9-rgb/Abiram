@@ -272,4 +272,5 @@ class Tests(unittest.TestCase):
         self.assertEqual(validate(result['stocks']),result['covered'])
         self.assertEqual(len(result['stocks']),24)
 from test16 import Valuation
+from test17 import Release17
 if __name__=='__main__':unittest.main()

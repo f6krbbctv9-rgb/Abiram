@@ -13,7 +13,10 @@ def live(original,extras):
         print('Checking',t,flush=True)
         data=json.loads(download(f'https://data.sec.gov/api/xbrl/companyfacts/CIK{int(c):010d}.json',t+'-facts.json'))
         rr=json.loads(download(f'https://data.sec.gov/submissions/CIK{int(c):010d}.json',t+'.json'))['filings']['recent']
+        from reconciliation import events
+        anchor=max(d['day'] for d in extras[t]['docs'].values())
         rows=extract(data,c,t)
+        rows['events17']=events(rr,anchor)
         latest=max(rr['reportDate'][i] for i,m in enumerate(rr['form']) if m in ['10-Q','10-K'])
         check(rows['Q'][0]['end']==latest,t+' newer filing detected')
         recover_spending(t,c,rr,rows)
@@ -66,6 +69,8 @@ def publish(data,stamp,extras=None,online=False):
 def markets(result,prior,online):
     from quotes.market import update,listing
     result['market']=update(prior.get('market')) if online else dict(listing=listing,prices={},fx=None,files=0)
+    from reconciliation import certify
+    certify(result,render)
     write(result)
 def engine16():
     script=Path('valuation16.js').read_text(encoding='utf8')

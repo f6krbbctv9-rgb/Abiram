@@ -5,14 +5,13 @@ on:
     branches: [main]
     paths:
       - '*.py'
+      - '*.js'
+      - '*.json'
       - 'template.html'
       - 'inputs.json.gz'
       - 'baseline.json.gz'
       - 'companies.csv'
-      - 'ir.json'
       - 'quotes/*.py'
-      - 'business.json'
-      - 'xetra.json'
       - 'extra.json.gz'
       - '.github/workflows/refresh.yml'
       - 'requirements.txt'
@@ -56,6 +55,9 @@ jobs:
           SEC_EMAIL: ${{ secrets.SEC_EMAIL }}
 
       - run: python verify.py && python test14.py
+
+      - name: Record published revision
+        run: echo "$GITHUB_SHA" > public/revision.txt
 
       - uses: actions/configure-pages@v5
 
