@@ -1,7 +1,7 @@
 """Cross-check the actual browser engine with separate present-value calculations.
 All test quotes, dates and mutations stay in memory or a temporary directory.
 """
-import json, math, os, shutil, subprocess, tempfile, unittest
+import re, json, math, os, shutil, subprocess, tempfile, unittest
 from pathlib import Path
 from build import engine16
 
@@ -22,7 +22,7 @@ for(const [t,p] of Object.entries(V16.policy)){
  for(const v of Object.values(run(c,s,1,null)))assert.equal(v.up,null);
  const changed=structuredClone(c);changed.reports['10-Q'].acc='changed';
  for(const v of Object.values(run(changed)))assert.equal(v.v,null);
- assert.equal(V16.reference({day:'2026-01-01',S:5},'2099-01-01',1,1).S,undefined);
+ assert.equal(V16.forward(t,null,10).pe,null);
  for(const id of ['N','R']){
   assert.equal(run(c,{...s,rate:3,term:3})[id].v,null);
   assert.equal(run({...c,ttm:{...c.ttm,'Free cash flow':null}})[id].v,null);
@@ -91,6 +91,9 @@ class Valuation(unittest.TestCase):
                     if key=='E':
                         eps=[y['eligible']['Diluted EPS'] for y in years]
                         start=sum(eps)/len(eps) if cyc else eps[0]
+                        if t=='INTC':
+                            margin=sorted(y['eligible']['Net income']/y['eligible']['Revenue'] for y in years)[2]
+                            start=margin*company['ttm']['Revenue']/max(company['extra']['Shares outstanding'][0],company['Q'][0]['eligible']['Diluted shares'])
                         value=start*(1+g)**5*s['pe']/(1+r)**5
                     else:
                         total=sum(y['eligible']['Revenue'] for y in years)
@@ -172,6 +175,13 @@ class Valuation(unittest.TestCase):
         const assert=require('node:assert/strict'),fs=require('fs');
         const db=JSON.parse(fs.readFileSync('public/data.json')),saved=new Map();
         const restore=()=>{const copy=structuredClone(db);return [copy,Reviews.restore(copy,()=>({getItem:k=>saved.get(k)}))]};
+        for(const t of ['NVDA','META']){
+          const c=db.stocks[t],alt=Reviews.releaseBasis(t,c);
+          if(!alt.releaseBasis)continue;
+          assert.equal(alt.ttm['Free cash flow'],c.Q.slice(0,4).reduce((a,r)=>a+r.release.reported,0));
+          const bad=structuredClone(c);bad.Q[0].release.reported++;
+          assert(!Reviews.releaseBasis(t,bad).releaseBasis);
+        }
         const [raw,items]=restore();
         assert.deepEqual(raw,db);
         for(const item of items){
@@ -212,40 +222,39 @@ class Valuation(unittest.TestCase):
           if(!content.includes('PEG · 3Y historical')||!content.includes('Valuation multiples')||
              content.indexOf('Valuation multiples')>=content.indexOf('Intrinsic valuation'))throw Error('Multiples');
         }
+        const coverage={prices:0,forward:0,base:0,fullRange:0,pe:0,pfcf:0,yield:0,evEbit:0,evEbitda:0,standalone:0};
+        window.onerror=(message,url,line)=>{document.body.dataset.problem=message+' at '+line};
         for (const t of tickers) {
           focusTicker=t;openView('valuation');
           if(!$('models16'))throw Error(t);
           checkOrder();
           if(!$('research').textContent.includes('Reverse DCF')||$('research').textContent.includes('Financial inputs'))throw Error(t+' layout');
           if(document.querySelectorAll('#numbers16 .case17:not(.titles17)').length!==3)throw Error('Missing rows');
+          if(document.querySelector('#research input')||document.querySelectorAll('#all171 tr').length!==25)throw Error(t+' controls');
+          const a=calc14(t),d=result16(t),k=best171(d);
+          if(a.p){
+            if(!a.price||!document.querySelector('.trade171')||!$('research').textContent.includes(localTime(a.p.time)))throw Error(t+' trade');
+            coverage.prices++;
+            if(!a.forward.pe||!a.forward.peg||[...document.querySelectorAll('.forward17 strong')].map(e=>e.textContent).join()!==[a.forward.pe,a.forward.peg].map(ratio171).join())throw Error(t+' forward');
+            coverage.forward++;
+          }
+          if(d.rows[k].v){
+            if(!document.querySelector('.plot17').textContent.includes(cash16(d.rows[k].v)))throw Error(t+' base');
+            coverage.base++;
+          }
+          if(document.querySelector('.band17'))coverage.fullRange++;
+          if(stocks[t].gate17.status==='Standalone')coverage.standalone++;
+          for(const [i,name] of [[0,'pe'],[1,'pfcf'],[2,'yield'],[4,'evEbit'],[5,'evEbitda']])if(a.ratios[i]!=null)coverage[name]++;
+          if(document.querySelectorAll('.ext171 a').length!==2)throw Error(t+' research');
           for(const id of 'NRE')pick17(id);
-          for(const k of ['S','M','F']){showReference17(t,k);$('proof').close()}
-          choose16(2);edit16('mos','12');choose16();
+          choose16(2);choose16();
         }
-        // Real forms with transient, isolated sample data in the disposable Chrome profile.
+        document.body.dataset.coverage=Object.entries(coverage).map(x=>x.join('=')).join(' ');
+        const prev171=db.market.prices.MSFT;
+        db.market.prices.MSFT={time:'2020-01-01T10:00:00Z',venue:'XETA',isin:db.market.listing.MSFT[1],eur:75};
         focusTicker='MSFT';openView('valuation');
-        const priorFx17=db.market.fx;
-        db.market.fx={day:today17(),usd:1.2};manual.MSFT=75;
-        const baseline17=JSON.stringify(result16('MSFT'));
-        for(const k of ['S','M','F']){
-          showReference17('MSFT',k);
-          const f=$('refs17'),inputs=f.elements;
-          inputs.day.value=today17();
-          if(k==='F'){
-            inputs.period.value=(new Date().getUTCFullYear()+1)+'-06';
-            inputs.provider.value='Finviz';inputs.basis.value='Adjusted';
-            inputs.eps.value=3;inputs.cagr.value=15;inputs.horizon.value=5;
-          }else inputs[k].value=k==='M'?120:132;
-          f.querySelector('[type=checkbox]').checked=true;
-          f.requestSubmit();
-          if($('proof').open)throw Error('Form '+k);
-        }
-        const entered17=references17('MSFT').values;
-        if(entered17.S!==110||entered17.M!==100||entered17.pe!==30||entered17.peg!==2)throw Error('Reference conversions');
-        if(JSON.stringify(result16('MSFT'))!==baseline17)throw Error('External data affected calculation');
-        if(result16('MSFT').rows.N.v&&document.querySelectorAll('.point17').length!==7)throw Error('Scale markers');
-        for(const k of ['S','M','F']){showReference17('MSFT',k);$('clear17').click()}
-        db.market.fx=priorFx17;delete manual.MSFT;
+        if(calc14('MSFT').price!==75||!document.querySelector('.trade171'))throw Error('Holiday price');
+        db.market.prices.MSFT=prev171;
         if($('listTab'))throw Error('Removed tab');
         openView('compare');checkOrder();
         home();queueFor();
@@ -256,19 +265,7 @@ class Valuation(unittest.TestCase):
           if(reviewItems[0].r.reviewDate)throw Error('Undo');
         }
         if(tickers.length!==24)throw Error('Universe');
-        if(secondaryDecision()){
-          if(secondaryDecision().approved)throw Error('Unexpected approval');
-          const savedFx=db.market.fx;
-          db.market.fx={day:new Date().toISOString().slice(0,10),usd:1.0678};
-          manual.GOOGL=276;
-          const before=JSON.stringify(result16('GOOGL'));
-          if(calc14('GOOGL').ratios[5]!=null)throw Error('Unapproved EBITDA');
-          secondaryDialog();$('decide162').click();
-          if(!calc14('GOOGL').secondary||(calc14('GOOGL').ev>0&&!calc14('GOOGL').ratios[5])||JSON.stringify(result16('GOOGL'))!==before)throw Error('Secondary isolation');
-          secondaryDialog();$('decide162').click();
-          if(calc14('GOOGL').secondary||calc14('GOOGL').ratios[5]!=null)throw Error('Secondary undo');
-          delete manual.GOOGL;db.market.fx=savedFx;
-        }
+        if(secondaryDecision()&&calc14('GOOGL').ratios[5]!=null)throw Error('Unverified EBITDA');
         for(const [t,k] of [['ORCL','Gross profit'],['CRWD','Total debt']]){
           if(stocks[t].Q[0].statementProof){
             inspect(t,'Q',0,keys.indexOf(k));
@@ -285,6 +282,7 @@ class Valuation(unittest.TestCase):
                 proc=subprocess.run([browser,f'--window-size={width},950','--headless','--disable-gpu','--no-sandbox','--disable-background-networking',
                                  '--user-data-dir='+tmp+'/profile','--dump-dom',f.as_uri()],
                                 capture_output=True,timeout=60,check=True)
+                print('Rendered',width,re.findall(rb'data-(?:coverage|problem)="[^"]*"',proc.stdout))
                 self.assertTrue(b'data-checked="complete"' in proc.stdout,proc.stderr[-600:])
 
 if __name__=='__main__':unittest.main()

@@ -82,6 +82,15 @@ class Release17(unittest.TestCase):
         rr['accessionNumber'][0]='new-filing'
         self.assertEqual(events(rr,'2026-09-01',796343)[0],['8-K/A'])
 
+    def test_closed_market(self):
+        quote=dict(isin=market.listing['MSFT'][1],time='2020-01-01T10:00:00Z',eur=75,venue='XETA')
+        prior={'prices':{'MSFT':quote},'fx':{'day':'2020-01-01','usd':1.2}}
+        with patch.object(market,'minute_files',return_value=['DETR-posttrade-2020-01-01T01_00.json.gz']),patch.object(market,'rate',side_effect=OSError):
+            updated=market.update(prior)
+            self.assertEqual(updated['prices'],prior['prices'])
+            self.assertEqual(updated['fx'],prior['fx'])
+            self.assertTrue(updated['fxFallback'])
+
     def test_market_outages(self):
         prior={'fx':{'day':datetime.now(timezone.utc).date().isoformat(),'usd':1.1}}
         with patch.object(market,'rate',side_effect=OSError),patch.object(market,'minute_files',side_effect=OSError):
@@ -90,19 +99,22 @@ class Release17(unittest.TestCase):
             self.assertTrue(market.update(prior)['fxFallback'])
             with self.assertRaises(RuntimeError):market.update()
 
-    def test_private_references_and_scenario_controls(self):
+    def test_forward_and_scenario_controls(self):
         script=r"""
         const assert=require('node:assert/strict');
-        const x={M:120,S:132,day:'2026-12-24',eps:3,cagr:15,horizon:5,period:'2028-01',basis:'Adjusted'};
-        const refs=(data=x,day='2026-12-28',fx=1.2)=>V16.reference(data,day,fx,75);
-        assert.deepEqual(refs(),{M:100,S:110,pe:30,peg:2});
-        assert.deepEqual(refs(x,'2027-01-01'),{});
-        assert.deepEqual(refs(x,'2026-12-23'),{});
-        assert.deepEqual(refs(x,'2026-12-25',null),{});
-        assert(!refs({...x,cagr:-1}).peg);
-        assert(!refs({...x,period:'2026-01'}).pe);
+        assert.equal(Object.keys(V16.consensus.rows).length,24);
+        for(const t of Object.keys(V16.policy)){
+          const f=V16.forward(t,1.2,75);
+          assert(f.pe>0&&f.peg>0);
+          assert.equal(f.pe,90/f.eps);
+          assert.equal(f.peg,f.pe/f.growth);
+          assert.equal(V16.forward(t,1,null).peg,null);
+        }
+        const v=V16.forward('MRVL',1,160.61);
+        assert.equal(v.pe.toFixed(2),'18.59');
+        assert.equal(v.peg.toFixed(2),'0.26');
         const db=JSON.parse(require('fs').readFileSync('public/data.json'));
-        assert.equal(db.release,'1.7');
+        assert.equal(db.release,'1.7.1');
         for(const [t,c] of Object.entries(db.stocks)){
           const vals=[0,1,2].map(i=>V16.calculate(t,c,1,1,V16.preset(t,i,c),'2026-12-28'));
           for(const k of 'NER'){

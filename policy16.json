@@ -11,7 +11,7 @@
   "MU": ["NRE", "cycle", "Memory prices fluctuate sharply. Five fiscal years may span only part of a cycle.", "0000723125-26-000023", "0000723125-26-000044"],
   "QCOM": ["NER", "cycle", "Licensing and chip sales have different economics.", "0000804328-26-000128", "0000804328-26-000086"],
   "TXN": ["NER", "cycle", "Fabrication investments can distort one year of cash flow.", "0000097476-26-000059", "0000097476-26-000169"],
-  "INTC": ["RNE", "review", "Turnaround requires your growth, return and sustainable margin assumptions.", "0000050863-26-000011", "0000050863-26-000191"],
+  "INTC": ["ERN", "recovery", "Intel is loss-making. The earnings scenario assumes recovery to the five-year median net margin. It is conditional on a turnaround.", "0000050863-26-000011", "0000050863-26-000191"],
   "AMAT": ["NER", "cycle", "Equipment investment is cyclical. Compare the five-year cash margin with the latest quarter.", "0001628280-26-078645", "0001628280-26-058235"],
   "LRCX": ["NER", "cycle", "Review memory equipment investment cycles.", "0000707549-26-000037", "0000707549-26-000054"],
   "KLAC": ["NER", "cycle", "Equipment spending varies across cycles.", "0000319201-26-000027", "0000319201-26-000034"],

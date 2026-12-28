@@ -113,6 +113,12 @@ def validate17(db):
                 check(len(refs)==len(required) and all(z[1:3]==[s,e] and z[3]=='ShareBasedCompensation' and
                       z[4].startswith(url+'#') for z,(s,e,url) in zip(refs,required)),t+' SBC period')
 
+# Preserve only the original reviewed statements for these known post-period events.
+STANDALONE = {
+    'META': ['8-K 3.03','8-K 5.03'], 'AMD': ['8-K 5.03','8-K/A'],
+    'MRVL': ['425','S-4/A'], 'CRWD': ['425'], 'ZS': ['425']
+}
+
 def certify(result,render):
     validate17(result['stocks'])
     with gzip.open('extra.json.gz') as f:anchors=json.load(f)
@@ -120,7 +126,8 @@ def certify(result,render):
     for t,c in result['stocks'].items():
         status=rollover(t,c,anchors[t],base[t])
         if c.get('events17') and status=='Reviewed filing':
-            status='Review '+', '.join(c['events17'])
+            known = STANDALONE.get(t)==c['events17'] and any(e['note'] for e in c.get('eventLinks17',[]))
+            status='Standalone' if known else 'Review '+', '.join(c['events17'])
         c['gate17']={'status':status,'reports':{k:v['acc'] for k,v in c['reports'].items()}}
         if status not in ('Reviewed filing','Routine quarter'):print('::warning::',t,status)
-    result['release']='1.7'
+    result['release']='1.7.1'

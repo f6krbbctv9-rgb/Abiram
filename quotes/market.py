@@ -48,12 +48,16 @@ def update(prior=None):
     now=datetime.now(timezone.utc)
     past=prior or {};quotes={};blocked=set();fx=None
     for t,p in past.get('prices',{}).items():
-        if t in listing and p.get('isin')==listing[t][1] and valid(p.get('eur')) and p.get('venue') in ('XETA','XETB') and timedelta(minutes=15)<=now-utc(p['time'])<timedelta(days=5):quotes[t]=p
+        if t in listing and p.get('isin')==listing[t][1] and valid(p.get('eur')) and p.get('venue') in ('XETA','XETB') and timedelta(minutes=15)<=now-utc(p['time']):quotes[t]=p
     try:fx=rate()
     except Exception as e:
         print('ECB unavailable',type(e).__name__);fx=past.get('fx')
-    if fx and (not valid(fx.get('usd')) or not 0<=(now.date()-datetime.fromisoformat(fx['day']).date()).days<=5):fx=None
-    count=0;failed=False;fx_failed=fx is None or fx is past.get("fx")
+    def usable(x):
+        return x and valid(x.get('usd')) and datetime.fromisoformat(x['day']).date()<=now.date()
+    last=past.get('fx')
+    if usable(last) and (not usable(fx) or fx['day']<last['day']):fx=last
+    if not usable(fx):fx=None
+    count=0;failed=False;fx_failed=fx is None or fx is last or (now.date()-datetime.fromisoformat(fx["day"]).date()).days>5
     try:
         # Check recent files first, then include the closing auction for thin listings.
         files=minute_files()
@@ -97,6 +101,8 @@ def update(prior=None):
         failed=True; print('Feed unavailable',type(e).__name__)
     fresh=sum(now-utc(p['time'])<timedelta(hours=2) for p in quotes.values())
     print('Xetra files',count,'quotes',len(quotes),'within 2h',fresh,'missing',sorted(set(listing)-set(quotes)),'ECB',fx)
+    if not past.get('prices') and len(quotes)<len(listing) and prior is None:
+        raise RuntimeError('No previous prices and incomplete market. Previous publication retained.')
     if failed and not count:
         raise RuntimeError('Xetra retrieval failed. Previous publication retained.')
     if fx is None:raise RuntimeError('No valid ECB rate. Previous publication retained.')

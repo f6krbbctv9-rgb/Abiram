@@ -1,8 +1,8 @@
 // Inputs are whole USD and individual shares. Only the presentation converts to EUR.
 const V16 = (() => {
- const policy=__POLICY16__, external=__SWS16__;
+ const policy=__POLICY16__, external=__SWS16__, consensus=__CONSENSUS171__;
  const methods={N:'Normalized DCF',E:'Earnings & exit P/E',R:'Revenue & margin DCF',S:'Simply Wall St DCF'};
- const groups={mature:[3,6,9,9],established:[5,10,15,10],high:[8,15,22,11],cycle:[2,6,10,11],review:[null,null,null,null]};
+ const groups={mature:[3,6,9,9],established:[5,10,15,10],high:[8,15,22,11],cycle:[2,6,10,11],recovery:[2,6,10,11]};
  const finite=Number.isFinite, positive=x=>finite(x)&&x>0;
  const within=(x,min,max)=>finite(x)&&x>=min&&x<=max;
  // Growth is a stress assumption. Shrink the observed rate toward a bounded peer-group scenario.
@@ -51,24 +51,28 @@ const V16 = (() => {
   const diluted=c.Q[0].eligible['Diluted shares'],sbc=c.extra['Stock compensation']?.[0];
   const shares=positive(sh)&&positive(diluted)?Math.max(diluted,sh+(t==='MRVL'?21778000:0)):null;
   const cyclic=group==='cycle', base=cyclic&&hist.sales?hist.sales/s.years:T;
-  const eps=cyclic?hist.eps:f.eligible['Diluted EPS'];
+  // For Intel only, value a conditional return to the median filed net margin.
+  const recovery=t==='INTC'&&group==='recovery';
+  const margins=recovery&&hist.sales?c.FY.slice(0,5).map(y=>positive(y.eligible.Revenue)&&finite(y.eligible['Net income'])&&y.values['Net income']?.[1]==='NetIncomeLoss'?y.eligible['Net income']/y.eligible.Revenue:null):[];
+  const median=margins.length===5&&margins.every(finite)?margins.sort((a,b)=>a-b)[2]:null;
+  const eps=recovery?(positive(median)&&positive(T)&&shares?T*median/shares:null):cyclic?hist.eps:f.eligible['Diluted EPS'];
   const cost=finite(sbc)&&sbc>=0&&positive(T)?sbc/T:null;
   const start=finite(cost)&&finite(F)?F/T-cost:null;
   const normal=finite(cost)&&finite(hist.margin)?hist.margin-cost:null;
   // Stress the year-five margin halfway toward the observed low or high.
   const bound=s.scenario===0?Math.min(...hist.ratios):s.scenario===2?Math.max(...hist.ratios):hist.margin;
-  const grossTarget=s.margin==null?(group==='review'||!finite(hist.margin)?null:(hist.margin+bound)/2):s.margin/100;
+  const grossTarget=s.margin==null?(group==='recovery'||!finite(hist.margin)?null:(hist.margin+bound)/2):s.margin/100;
   const target=finite(grossTarget)&&finite(cost)?grossTarget-cost:null;
   const g=s.growth/100,r=s.rate/100,h=s.term/100;
   const gate=c.gate17,annual=c.reports['10-K'],quarter=c.reports['10-Q'];
   const current=!!(annual&&quarter&&gate&&annual.acc===k&&gate.reports['10-K']===k&&
     gate.reports['10-Q']===quarter.acc&&
-    ((gate.status==='Reviewed filing'&&quarter.acc===q)||(gate.status==='Routine quarter'&&quarter.acc!==q))&&
+    (((gate.status==='Reviewed filing'||gate.status==='Standalone')&&quarter.acc===q)||(gate.status==='Routine quarter'&&quarter.acc!==q))&&
     c.Q[0].end===[quarter.end,annual.end].sort()[1]&&f.end===annual.end);
   const common=!current?'Filing review · '+(gate?.status||'check evidence'):
    !finite(c.Q[0].eligible['Net debt'])?'Verified debt and cash required':
    !positive(fx)?'Current ECB rate required':!positive(shares)?'Verified share count required':
-   !within(s.growth,-50,50)||!within(s.rate,1,30)?'Enter growth and required return':null;
+   !within(s.growth,-50,50)||!within(s.rate,1,30)?'Growth or required return unavailable':null;
   const rows={};
   function block(id,why){rows[id]={v:null,entry:null,up:null,why}}
   function add(id,usd,info={}){
@@ -80,16 +84,17 @@ const V16 = (() => {
   for(const id of rank){
    if(common){block(id,common);continue}
    if(id==='E'){
-    if(!positive(eps)||!positive(a['Net income'])||c.Q.slice(0,4).some(x=>x.values['Net income']?.[1]?.includes('ProfitLoss'))){
+    if(!positive(eps)||(!recovery&&!positive(a['Net income']))||c.Q.slice(0,4).some(x=>x.values['Net income']?.[1]?.includes('ProfitLoss'))){
      block(id,'Requires positive eligible EPS and attributable trailing profit');continue
     }
     if(t==='MRVL'){block(id,'Preferred conversion needs comparable diluted EPS');continue}
-    if(!within(s.pe,1,80)){block(id,'Enter a valid exit P/E');continue}
+    if(!within(s.pe,1,80)){block(id,'Exit P/E unavailable');continue}
     const factor=(1+g)/(1+r);
     add(id,eps*s.pe*factor**5);continue
    }
    if(!within(s.term,-2,5)||r<=h){block(id,'Terminal growth must be below required return');continue}
    if(!positive(T)||!finite(F)){block(id,'Trailing revenue or FCF excluded · see Financials');continue}
+   if(recovery){block(id,'Losses and negative pooled free cash flow make a cash recovery uncertain');continue}
    if(cost==null){block(id,'Verified trailing stock compensation required');continue}
    let result;
    if(id==='N'){
@@ -102,21 +107,13 @@ const V16 = (() => {
    }
    add(id,result.total/shares,result)
   }
-  return {rank,group,note,rows,shares,eps,start,target,grossTarget,cost,normal,hist,base,current};
+  return {rank,group,note,median,rows,shares,eps,start,target,grossTarget,cost,normal,hist,base,current};
  }
- // Private references are isolated from calculate() and never included in the published snapshot.
- function reference(x,day,fx,price){
-  const age=(Date.parse(day)-Date.parse(x?.day))/86400000;
-  if(!within(age,0,7)||!positive(fx))return {};
-  const out={};
-  for(const key of ['S','M'])if(positive(x[key]))out[key]=x[key]/fx;
-  if(positive(x.eps)&&positive(price)&&['GAAP','Adjusted'].includes(x.basis)&&
-     /^20[0-9]{2}-(0[1-9]|1[012])$/.test(x.period)&&x.period>day.slice(0,7)&&
-     Date.parse(x.period+'-01')-Date.parse(day)<2*366*86400000){
-   out.pe=price*fx/x.eps;
-   if(positive(x.cagr)&&[3,4,5].includes(x.horizon))out.peg=out.pe/x.cagr;
-  }
-  return out;
+ // Dated estimates stay outside intrinsic and reverse DCF calculations.
+ function forward(t,fx,price){
+  const [eps,growth]=consensus.rows[t]||[];
+  const pe=positive(price)&&positive(fx)&&positive(eps)?price*fx/eps:null;
+  return {eps,growth,pe,peg:positive(pe)&&positive(growth)?pe/growth:null};
  }
  // Historical PEG uses reported EPS with a complete comparable, positive base.
  function peg(c,pe){
@@ -156,5 +153,5 @@ const V16 = (() => {
     return {g,v:positive(v)?v:null,entry:positive(v)&&mos?v*mos:null}
    })};
  }
- return {policy,external,methods,preset,calculate,peg,expectations,reference};
+ return {policy,external,methods,preset,calculate,peg,expectations,forward,consensus};
 })();

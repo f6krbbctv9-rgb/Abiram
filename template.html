@@ -82,8 +82,17 @@ dialog{max-width:min(650px,95vw);padding:24px}dialog::backdrop{background:#050a1
 .refs17{display:grid;gap:9px}.refs17 input:not([type=checkbox]),.refs17 select{display:block;width:100%}.refs17 input[type=checkbox]{width:auto}
 #models16 h3{letter-spacing:0}#models16 .hrow{flex-wrap:wrap;margin:10px 0}
 @media(max-width:850px){.case17{grid-template-columns:repeat(4,minmax(0,1fr));font-size:13px;text-align:left}.case17 div{grid-column:1/-1}.titles17{display:none}.case17 span small{display:block}.plot17{padding:10px}.point17 strong{font-size:13px}}
+.plot17{background:linear-gradient(115deg,#101d30,#12283a);padding:clamp(12px,2vw,26px)}
+.axis17{height:4px;background:repeating-linear-gradient(90deg,#61738b 0 1px,transparent 1px 5%),#30445b;border-radius:6px}
+.band17{background:linear-gradient(90deg,#ec927b,#82b9fd 50%,#48e2bc);height:8px;top:-2px;box-shadow:0 0 14px #77c1ff22}
+.point17 span{background:#15263b;border-radius:9px;padding:4px 8px;box-shadow:inset 0 0 0 1px #ffffff18}
+.point17 i{border-left-style:dashed}.point17 i:after{box-shadow:0 0 0 2px #14243b,0 0 9px currentColor}
+.trade171 i{border-left:2px solid white}.trade171 i:after{border-radius:2px;transform:rotate(45deg);z-index:1}
+.trade171 span{background:#f0f7ff;color:#12243a;font-weight:650}
+#all171 summary{font-size:15px;color:var(--mint)}#all171 .scroll{max-height:65vh}#all171 td,#all171 th{white-space:nowrap}#all171 tr>*:first-child{min-width:84px;width:84px}
+.ext171 a{font-size:14px}.forward17{font-variant-numeric:tabular-nums}
 </style>
-<header><b><svg width=26 height=26 viewBox="0 0 30 30"><path fill="#56dfbc" d="M1 27L14 3h4L5 27zM10 27l8-15 10 15h-6l-4-7-3 7z"/></svg>ABIRAM <small>1.7</small></b><small id=stamp></small><nav><button id=csv>Export CSV</button><button id=raw title="Full JSON">JSON</button></nav></header>
+<header><b><svg width=26 height=26 viewBox="0 0 30 30"><path fill="#56dfbc" d="M1 27L14 3h4L5 27zM10 27l8-15 10 15h-6l-4-7-3 7z"/></svg>ABIRAM <small>1.7.1</small></b><small id=stamp></small><nav><button id=csv>Export CSV</button><button id=raw title="Full JSON">JSON</button></nav></header>
 <nav class=tab><button id=profileTab>Company</button><button id=researchTab>Performance</button><button id=company>Financials</button><button id=valuationTab>Valuation</button><button id=compareTab>Compare</button><button id=main>Data quality</button></nav>
 <div id=warn></div><div hidden class=note id=reviewNotice></div>
 <main id=research></main>
@@ -134,9 +143,9 @@ $('stamp').textContent=tickers.length+' companies  /  Built '+db.date;
 const warnings17=[];
 if(Date.now()-Date.parse(db.date)>5*86400000)warnings17.push('Financial build over five days old. Check for newer filings.');
 if(db.market.asof&&Date.now()-Date.parse(db.market.asof)>3*86400000)warnings17.push('Market check over three days old.');
-if(db.market.fxFallback)warnings17.push('ECB retrieval failed · prior rate retained.');
+if(db.market.fxFallback)warnings17.push('ECB rate retained · '+db.market.fx?.day);
 if(db.market.status&&db.market.status!=='Files checked')warnings17.push('Xetra · '+db.market.status);
-const holds17=tickers.filter(t=>!['Routine quarter','Reviewed filing'].includes(stocks[t].gate17?.status));
+const holds17=tickers.filter(t=>!['Routine quarter','Reviewed filing','Standalone'].includes(stocks[t].gate17?.status));
 if(holds17.length)warnings17.push('Valuation review · '+holds17.join(', '));
 $('warn').textContent=warnings17.join('  /  ');
 function page(quality){hideResearch();$('universe').hidden=true;$('main').classList.remove('active');$('quality').hidden=!quality;$('statements').hidden=quality;$('overview').classList.toggle('active',quality);$('company').classList.toggle('active',!quality);if(!quality)draw();else board()}
@@ -331,7 +340,7 @@ for(let id of ['ticker','metric','state','severity'])$(id).onchange=()=>report($
 function download(name,str){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([str],{type:'application/octet-stream'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)}
 const de=x=>typeof x=='number'?String(x).replace('.',','):x??'';
 function exportRows(){let h=['Ticker;Frequency;End;Status;Basic USD;Dashboard USD;Reported USD;Adjusted USD;Split factor;Issues;Release;OCF source;CapEx source'];for(let t of tickers)for(let f of ['FY','Q'])for(let r of stocks[t][f])h.push([t,f,r.end,r.status,r.base,r.values['Free cash flow']?.[0],r.release?.reported,r.release?.adjusted,r.split?.factor,r.issues.join(', '),r.release?.url,...['Operating cash flow','CapEx'].map(k=>r.links[k].map(a=>a[1]).join(' | '))].map(de).join(';'));download('Abiram-quality.csv','\ufeff'+h.join('\r\n'))}
-$('qc').onclick=exportRows;$('raw').onclick=()=>download('Abiram-1.7.json',JSON.stringify(original));
+$('qc').onclick=exportRows;$('raw').onclick=()=>download('Abiram-1.7.1.json',JSON.stringify(original));
 $('csv').onclick=()=>{if(!$('research').hidden)return exportAnalysis();if(!$('universe').hidden)return auditCSV();if(!$('quality').hidden)return exportRows();download($('stock').value+'-'+$('mode').value+'.csv','\ufeffMetric;'+rows.map(r=>r.end).join(';')+'\n'+keys.map(k=>k+';'+rows.map(r=>de(r.eligible[k])).join(';')).join('\n')+'\nFCF status;'+rows.map(r=>r.status).join(';'))};
 $('overview').onclick=()=>page(true);$('company').onclick=()=>page(false);$('range').onchange=$('filter').onchange=board;$('stock').onchange=$('mode').onchange=draw;
 // Analysis pages use only eligible inputs. Raw figures stay in the evidence views.
@@ -492,7 +501,7 @@ function comparison(){
  let ts=peers.filter(Boolean),k=compareColumn;
  let h='<div class=spread><h1>Compare companies</h1>'+switcher()+'</div><p class=subhead>Compare up to three companies. Period ends and definitions may differ. Each trend has its own scale.</p>';
  h+='<div class=compareGrid>'+peers.map((t,j)=>'<div class=surface><select aria-label="Company '+(j+1)+'" onchange="peerChange('+j+',this.value)">'+options(t,j>0)+'</select></div>').join('')+'</div>';
- h+='<div class=surface><h2>Valuation multiples · TTM</h2>'+sheet(['Measure',...ts],['Price · EUR',...metrics14].map((k,i)=>[k,...ts.map(t=>marketCell(t,i-1))]))+'<small>† Trade over 2h old. PEG uses trailing P/E and 3-year historical diluted EPS growth. Select a multiple to open Valuation.</small></div>';
+ h+='<div class=surface><h2>Valuation multiples</h2>'+sheet(['Measure',...ts],[...['Price · EUR',...metrics14].map((k,i)=>[k,...ts.map(t=>marketCell(t,i-1))]),['Trade · Berlin',...ts.map(t=>calc14(t).p?localTime(calc14(t).p.time):'—')],['Forward P/E',...ts.map(t=>ratio171(calc14(t).forward.pe))],['Forward PEG',...ts.map(t=>ratio171(calc14(t).forward.peg))]])+'<small>† Trade over 2h old. * Uses year-end diluted EPS. '+(ts.some(t=>valuationStocks[t].releaseBasis)?'Company release FCF · '+ts.filter(t=>valuationStocks[t].releaseBasis).join(', ')+' · ':'')+date171()+' · Finviz next FY EPS and 5Y expected annual EPS growth. Select a multiple to open Valuation.</small></div>';
  h+=compare16(ts);
  h+='<div class=surface><h2>Performance</h2><select aria-label="Comparison metric" onchange="compareColumn=this.value;comparison()">'+metricOptions(k)+'</select></div>';
  h+='<div class=compareGrid>'+peers.map((t,j)=>'<div class=surface>'+(t?'<small>'+current(t).end+' · '+metricText(current(t),k)+'</small><div class=plot>'+chart(t,[k],true,true)+'</div>':'')+'</div>').join('')+'</div>';
@@ -521,7 +530,8 @@ function exportAnalysis(){
   a.push([t,freq,r.end,k,de(value(r,k)),divisor(k)===1?unitFor(k):k===shares?'shares':'USD',(stocks[t].reviewed&&!p?'Local review · ':'')+(p?.state||(m.value!=null?'Calculated':'Unavailable')),p?.reason||m?.why||m?.formula])
  }
  if(view==='valuation'||view==='compare')for(let t of ts){
-  let m=calc14(t);for(let [k,v] of [['Price EUR',m.price],...metrics14.map((n,i)=>[n,m.ratios[i]])])a.push([t,k===metrics14[6]?'TTM P/E / 3Y EPS CAGR':'TTM',stocks[t].Q[0].end,k,de(v),k==='Price EUR'?'EUR':k==='FCF yield'?'%':'x',(stocks[t].reviewed?'Local review · ':'')+(k===metrics14[5]&&m.secondary?'Secondary D&A · ':'')+(manual[t]?'Manual':'Xetra'),k===metrics14[5]&&m.secondary?stocks[t].secondary.url:manual[t]?'':m.p?.time||''])
+  let m=calc14(t);for(let [k,v] of [['Price EUR',m.price],...metrics14.map((n,i)=>[n,m.ratios[i]])])a.push([t,k===metrics14[6]?'TTM P/E / 3Y EPS CAGR':'TTM',stocks[t].Q[0].end,k,de(v),k==='Price EUR'?'EUR':k==='FCF yield'?'%':'x',(valuationStocks[t].releaseBasis&&[metrics14[1],metrics14[2]].includes(k)?'Release FCF · ':'')+'Xetra',m.p?.time||''])
+  for(const [k,v] of [['Forward P/E',m.forward.pe],['Forward PEG',m.forward.peg]])a.push([t,'Next FY estimates',V16.consensus.checked,k,de(v),'x','Xetra · '+m.p?.time+' · ECB '+db.market.fx?.day,finviz171(t)])
  }
  download('Abiram-'+(view==='research'?focusTicker:view)+'-'+freq+'.csv','\ufeff'+a.map(row=>row.map(x=>'"'+String(x).replaceAll('"','""')+'"').join(';')).join('\r\n'))
 }
@@ -564,77 +574,53 @@ function profile(){
  h+='<div class=surface><div class=cap><h2>Business life cycle</h2><small>Feroldi framework · estimate</small></div><div class=stage14>'+stages.slice(1).map((n,i)=>'<span class="'+(p.stage===i+1&&t!=='INTC'?'selected14':'')+'">'+(i+1)+' · '+n+'</span>').join('')+'</div><p>Annual operating margin, oldest first &nbsp; '+margin+'. '+(t==='INTC'?'Losses during restructuring make a single phase misleading.':p.stage===5&&!['Cash dividends','Buybacks'].some(k=>c.extra[k])?'Current capital return figures await verification.':p.stage===5?'Capital returned over the last four quarters includes '+['Cash dividends','Buybacks'].filter(k=>c.extra[k]).map(k=>k.toLowerCase()+' of $'+figure(rev,c.extra[k][0])).join(' and ')+'.':p.stage===4?'The business earns operating profits. Future margin expansion depends on revenue outgrowing costs.':'Operating losses make sustained profitability the key test.')+'</p><small>Phase and moat assessments are held for review when either linked filing changes.</small></div>';
  $('research').innerHTML=h
 }
-const manual={};
-const secondaryKey='abiram.secondary162.GOOGL';
 function secondaryDecision(){
  const c=stocks.GOOGL,x=c?.secondary;
  if(!x||c.extra['D&A']||c.Q[0].end!==x.end||x.net!==c.ttm['Net income']||!(x.value>0))return null;
- const stamp=JSON.stringify([x,c.reports,c.ttm['Operating income']]);
- let saved;
- try{saved=JSON.parse(localStorage.getItem(secondaryKey))}catch{}
- return {x,stamp,approved:saved?.stamp===stamp&&Number.isFinite(Date.parse(saved.date)),date:saved?.date}
+ return {x}
 }
 function secondaryButton(){
  const d=secondaryDecision();
  if(!d)return '';
- return '<button onclick="secondaryDialog()">'+(d.approved?'Reviewed locally · undo':'Secondary only · inspect')+'</button>'
-}
-function secondaryDialog(){
- const {x,approved,date}=secondaryDecision();
- modal('<h2>Alphabet · D&A</h2><p>Secondary only · '+link(x.url,'Stock Analysis ↗')+' · checked '+x.checked+'</p>'+
- pair('TTM to '+x.end,money(x.value)+' million USD')+
- '<p>Alphabet discloses depreciation separately. The annual and interim statements do not provide a complete comparable amortization series for this calculation. The external TTM figure may omit amortization. Its full definition remains unverified.</p>'+
- x.urls.map((u,i)=>link(u,i?'SEC 10-Q ↗':'SEC 10-K ↗')).join(' · ')+
- '<p>This optional figure affects only the EV/EBITDA comparison in this browser. Published data, intrinsic values and SEC status stay unchanged.</p>'+
- (approved?'<p>Approved on '+esc(date.slice(0,10))+'</p>':'')+
- '<button id=decide162 onclick="decideSecondary()">'+(approved?'Undo approval':'Approve for local EV/EBITDA')+'</button> <span id=error162 role=alert></span>')
-}
-function decideSecondary(){
- const d=secondaryDecision();if(!d)return;
- try{
-  if(d.approved)localStorage.removeItem(secondaryKey);
-  else localStorage.setItem(secondaryKey,JSON.stringify({stamp:d.stamp,date:new Date().toISOString()}))
- }catch{$('error162').textContent='Browser storage unavailable. No changes applied.';return}
- $('proof').close();coverage161();
- if(!$('research').hidden)renderView();
- if(!$('statements').hidden)draw()
+ const {x}=d,m=calc14('GOOGL'),opIncome=stocks.GOOGL.ttm[op];
+ const proxy=m.ev&&opIncome>0?m.ev*m.rt/(opIncome+x.value):null;
+ return link(x.url,'Stock Analysis ↗')+' · '+money(x.value)+'m USD · '+x.end+
+  (proxy?' · indicative EV/EBITDA '+fmt(proxy,2)+'×':'')+' · Definition may omit amortization. Excluded from verified totals.'
 }
 const age=stamp=>(Date.now()-Date.parse(stamp.replace(/(\.\d{3})\d+Z$/,'$1Z')))/36e5;
 const localTime=stamp=>new Date(stamp.replace(/(\.\d{3})\d+Z$/,'$1Z')).toLocaleString('de-DE',{timeZone:'Europe/Berlin',dateStyle:'medium',timeStyle:'short'});
+const valuationStocks=Object.fromEntries(tickers.map(t=>[t,Reviews.releaseBasis(t,original.stocks[t])]));
 function calc14(t){
- const c=stocks[t],m=db.market,p=m.prices[t],fx=m.fx,a=c.ttm,b=c.Q[0].eligible,e=c.extra;
- const stale=p&&age(p.time)>2,rt=fx&&age(fx.day)<144&&age(fx.day)>-24?fx.usd:null;
- const price=manual[t]??(p&&age(p.time)>=0&&age(p.time)<96?p.eur:null);
+ const c=valuationStocks[t],m=db.market,p=m.prices[t],fx=m.fx,a=c.ttm,b=c.Q[0].eligible,e=c.extra;
+ const stale=p&&age(p.time)>2,rt=fx&&Number.isFinite(fx.usd)&&fx.usd>0&&age(fx.day)>-24?fx.usd:null;
+ const price=p&&Number.isFinite(p.eur)&&p.eur>0&&p.isin===m.listing[t][1]&&['XETA','XETB'].includes(p.venue)&&age(p.time)>=0?p.eur:null;
  const x=k=>e[k]?.[0],sh=x('Shares outstanding'),cap=price&&sh?price*sh:null,usd=cap&&rt?cap*rt:null;
  const ev=usd&&b[nd]!=null&&x('Current securities')!=null?usd+b[nd]-x('Current securities'):null;
- const secondary=t==='GOOGL'?secondaryDecision():null;
- const div=(v,d)=>v>0&&d>0?v/d:null,da=x('D&A')??(secondary?.approved?secondary.x.value:null);
- const ratios=[c.Q.slice(0,4).some(q=>q.values[net]?.[1]?.includes('ProfitLoss'))?null:div(usd,a[net]),div(usd,a[fcf]),usd&&a[fcf]!=null?100*a[fcf]/usd:null,div(usd,a[rev]),div(ev,a[op]),div(ev,a[op]!=null&&da!=null?a[op]+da:null)];
+
+ const div=(v,d)=>v>0&&d>0?v/d:null,da=x('D&A');
+ const consolidated=c.Q.slice(0,4).some(q=>q.values[net]?.[1]?.includes('ProfitLoss'));
+ const filedEPS=consolidated&&c.Q[0].end===c.FY[0].end?c.FY[0].eligible[eps]:null;
+ const ratios=[consolidated?div(price*rt,filedEPS):div(usd,a[net]),div(usd,a[fcf]),usd&&a[fcf]!=null?100*a[fcf]/usd:null,div(usd,a[rev]),div(ev,a[op]),div(ev,a[op]!=null&&da!=null?a[op]+da:null)];
  const peg=V16.peg(c,ratios[0]);ratios.push(peg.value);
- return {price,p,peg,cap,secondary:!!secondary?.approved,ev:ev==null?null:ev/rt,rt,ratios,stale,sh}
+ return {price,p,peg,cap,filedEPS,forward:V16.forward(t,rt,price),ev:ev==null?null:ev/rt,rt,ratios,stale,sh}
 }
 function multiple(t,i){
- const m=calc14(t),v=m.ratios[i];return v==null?'—':fmt(v,2)+(i===2?' %':'×')+(i===5&&m.secondary?' · secondary':'')
+ const m=calc14(t),v=m.ratios[i];return v==null?i===0&&stocks[t].ttm[net]<0?'Loss':i===1&&valuationStocks[t].ttm[fcf]<0?'FCF < 0':'—':fmt(v,2)+(i===2?' %':'×')+(i===0&&m.filedEPS?' *':'')
 }
 function marketCell(t,i){
  const a=calc14(t);
- return '<button onclick="focusTicker=\''+t+'\';openView(\'valuation\')">'+(i<0?eur(a.price):multiple(t,i))+(manual[t]?' · manual':a.stale&&a.price?' †':'')+'</button>'
-}
-function setPrice(t){
- const s=$('eurPrice').value.trim().replace(',','.'),v=Number(s);
- if(!/^\d+(\.\d{1,6})?$/.test(s)||!(v>0&&v<1e6)){$('feedback14').textContent='Enter a positive price in EUR without thousands separators.';return}
- manual[t]=v;renderView()
+ return '<button onclick="focusTicker=\''+t+'\';openView(\'valuation\')">'+(i<0?eur(a.price):multiple(t,i))+(a.stale&&a.price?' †':'')+'</button>'
 }
 __ENGINE16__
 function growthPanel(t,d){
- const c=stocks[t],a=calc14(t),s=d.s,model=V16.expectations(t,c,s,a.rt,a.price,new Date().toISOString().slice(0,10));
- const head='<div class=market161><div class=cap><h3>Reverse DCF</h3><small>'+esc(c.name)+' · '+(manual[t]?'manual price':'Xetra')+' '+cash16(a.price)+'</small></div>';
+ const c=valuationStocks[t],a=calc14(t),s=d.s,model=V16.expectations(t,c,s,a.rt,a.price,new Date().toISOString().slice(0,10));
+ const head='<div class=market161><div class=cap><h3>Reverse DCF</h3><small>'+esc(c.name)+' · '+'Xetra'+' '+cash16(a.price)+'</small></div>';
  if(!model.id)return head+'<p class=note>Unavailable · '+esc(model.why)+'. '+esc(d.note)+'</p></div>';
  const {id,required,safe,sensitivity}=model;
  const unit=id==='N'?'normalized FCF':'revenue';
  const desc=x=>x==null?(a.price?'Outside range':'No price'):pct16(x);
  const diff=Number.isFinite(required)&&Number.isFinite(s.growth)?required-s.growth:null;
- const explanation=diff==null?'':Math.abs(diff)<.01?'The price matches this scenario.':(manual[t]?'This manual price requires ':'The market price requires ')+fmt(Math.abs(diff),2)+' percentage points '+(diff>0?'more':'less')+' annual growth than your scenario.';
+ const explanation=diff==null?'':Math.abs(diff)<.01?'The price matches this scenario.':'The market price requires '+fmt(Math.abs(diff),2)+' percentage points '+(diff>0?'more':'less')+' annual growth than this scenario.';
  function yoyCash(k){
   const last=c.Q.slice(4,8);
   if(last.length!==4||!last.every(r=>Number.isFinite(r.eligible[k]))||!Number.isFinite(c.ttm[k]))return null;
@@ -645,7 +631,7 @@ function growthPanel(t,d){
  return head+'<div class=reverse161>'+box('Growth to match price',desc(required),'Years 1–5 · '+unit)+
  box('With '+pct16(s.mos)+' margin of safety',s.mos==null||s.mos<0||s.mos>80?'—':desc(safe),'Price ÷ (1 − safety margin)')+
  box('Selected growth',pct16(s.growth),scenario16(s))+'</div>'+
- '<p>'+explanation+' '+esc(d.note)+'</p><small>'+V16.methods[id]+' · Required growth is a break-even calculation. The model holds your '+pct16(s.rate)+' return and '+pct16(s.term)+' terminal rate fixed. Search range −50% to 50%.</small>'+
+ '<p>'+explanation+' '+esc(d.note)+'</p><small>'+V16.methods[id]+' · Required growth is a break-even calculation. The model holds the '+pct16(s.rate)+' return and '+pct16(s.term)+' terminal rate fixed. Search range −50% to 50%.</small>'+
  '<details><summary>Growth sensitivity & business checks</summary>'+
  sheet(['Annual '+unit+' growth','Fair value','Entry price'],sensitivity.map(x=>[pct16(x.g),cash16(x.v),cash16(x.entry)]))+
  '<p>Illustrations only. Growth fades to the terminal rate in years 6–10. '+(id==='R'?'This uses the revenue model with a year-five FCF margin of '+pct16(d.target*100)+'.':'This uses normalized cash flow after the SBC charge.')+'</p>'+
@@ -662,11 +648,11 @@ function pegText(t,a){
 const sessions16={}, labels16=['Bear','Base','Bull'];
 const cash16=v=>Number.isFinite(v)?v.toLocaleString('de-DE',{style:'currency',currency:'EUR'}):'—';
 const pct16=v=>Number.isFinite(v)?fmt(v,2)+' %':'—';
-const scenario16=s=>labels16[s.scenario]+(s.edited?' · edited':'');
+const scenario16=s=>labels16[s.scenario];
 function result16(t){
  if(!V16.policy[t])return null;
  const a=calc14(t),s=sessions16[t]??=V16.preset(t,1,stocks[t]);
- return {...V16.calculate(t,stocks[t],a.rt,a.price,s,new Date().toISOString().slice(0,10)),s}
+ return {...V16.calculate(t,valuationStocks[t],a.rt,a.price,s,new Date().toISOString().slice(0,10)),s}
 }
 function choose16(i){
  const t=focusTicker,previous=sessions16[t];
@@ -675,115 +661,73 @@ function choose16(i){
  if(i!=null)sessions16[t].mos=previous.mos;
  $('models16').innerHTML=panel16(t);
 }
-function edit16(k,x){
- const s=sessions16[focusTicker];
- s[k]=x===''?null:Number(x);s.edited=true;
- if(k==='years')s.margin=null;
- if(k==='years'){
-  $('models16').innerHTML=panel16(focusTicker);$('controls16').open=true;return
- }
- $('numbers16').innerHTML=numbers16(focusTicker,result16(focusTicker));
-}
 const today17=()=>new Date().toISOString().slice(0,10);
-function signature17(t){
- const c=stocks[t];
- return JSON.stringify([c.cik,c.eventLinks17?.map(e=>e.url),c.reports['10-Q']?.acc,c.reports['10-K']?.acc,c.extra['Shares outstanding']?.[0]]);
+const ratio171=x=>Number.isFinite(x)?fmt(x,2)+'×':'—';
+const finviz171=t=>'https://finviz.com/stock?t='+t;
+function date171(){
+ return (age(V16.consensus.checked)>168?'Older estimates · ':'Estimates checked · ')+V16.consensus.checked
 }
-function references17(t){
- const links={S:V16.external[t],M:'https://www.morningstar.com/stocks/'+(['CRM','ORCL','NOW'].includes(t)?'xnys':'xnas')+'/'+t.toLowerCase()+'/quote',
-  F:'https://finance.yahoo.com/quote/'+t+'/analysis/',Z:'https://finviz.com/quote.ashx?t='+t};
- let saved={};
- try{saved=JSON.parse(localStorage.getItem('abiram.refs17.'+t))||{}}catch{}
- const a=calc14(t),values={},status={},names={S:'SWS',M:'Morningstar',F:'Consensus'};
- for(const k of ['S','M','F']){
-  const x=saved[k];
-  const valid=x&&x.signature===signature17(t)&&x.confirmed===true;
-  const r=valid?V16.reference(x,today17(),a.rt,a.price):{};
-  if(k==='F'){values.pe=r.pe;values.peg=r.peg}else values[k]=r[k];
-  const age=x?(Date.parse(today17())-Date.parse(x.day))/86400000:null;
-  status[k]=!x?'No local entry':!valid?'Filing changed':!(age>=0&&age<=7)?'Recheck date':!a.rt?'ECB unavailable':
-    k==='F'&&!r.pe?(a.price?'Check estimate period':'No price'):'Local';
- }
- return {links,saved,values,status,names}
-}
-function showReference17(t,k){
- const {links,saved,names}=references17(t),x=saved[k]||{},f=k==='F';
- const input=(key,title,kind='number',required=true)=>'<label>'+title+'<input name="'+key+'" type="'+kind+'" '+(required?'required ':'')+(kind==='number'?'min="0.000001" step="any" ':'')+'value="'+esc(x[key]??'')+'"></label>';
- const select=(key,title,opts)=>'<label>'+title+'<select name="'+key+'" required>'+opts.map(o=>'<option '+(x[key]==o?'selected':'')+' value="'+o+'">'+(o||'Choose')+'</option>').join('')+'</select></label>';
- modal('<h2>'+t+' · '+names[k]+'</h2><p>'+link(links[k],(f?'Yahoo Finance':names[k])+' ↗')+
- (f?' · '+link(links.Z,'Finviz ↗')+'<br>Use one provider, earnings basis and snapshot for both estimates. Leave growth empty if uncertain.':
- k==='S'?'<br>Company report DCF only. Exclude narratives and price targets.':'<br>Use the analyst fair value estimate for this listing. Exclude price targets and quantitative estimates.')+
- '</p><form class=refs17 id=refs17><small>Personal inputs in this browser only. Use information you are permitted to record. Recheck after seven days or a new filing.</small>'+
- input('day','Source checked on','date')+
- (f?select('provider','Source',['','Yahoo Finance','Finviz'])+select('basis','Diluted EPS basis',['','GAAP','Adjusted'])+
- input('period','Next fiscal year end','month')+input('eps','Consensus EPS · USD')+input('cagr','Projected annual EPS growth (%) · optional','number',false)+
- select('horizon','Growth horizon in years',[3,4,5]):input(k,'Fair value per US share · USD'))+
- '<label><input type=checkbox required> I checked the source, date, share basis and currency for '+t+'.</label>'+
- '<div class=hrow><button class=active>Save locally</button><button type=button id=clear17>Remove</button></div><small id=error17 role=alert></small></form>');
- const form=$('refs17');
- form.elements.day.max=today17();
- function save(item){
-  if(item)saved[k]=item;else delete saved[k];
-  try{localStorage.setItem('abiram.refs17.'+t,JSON.stringify(saved))}catch{$('error17').textContent='Browser storage unavailable.';return}
-  $('proof').close();renderView()
- }
- $('clear17').onclick=()=>save(null);
- form.onsubmit=e=>{
-  e.preventDefault();
-  const obj=Object.fromEntries(new FormData(form));
-  for(const field of ['eps','cagr','horizon','S','M'])if(obj[field])obj[field]=Number(obj[field]);
-  const check=V16.reference(obj,today17(),1,1);
-  if(!(f?check.pe&&(!obj.cagr||check.peg):check[k])){$('error17').textContent='Check the last seven days, positive inputs and a future fiscal year end within two years.';return}
-  save({...obj,confirmed:true,signature:signature17(t)})
- };
-}
-function refButton17(t,k,r){
- const v=r.saved[k];
- return '<button onclick="showReference17(\''+t+'\',\''+k+'\')">'+r.names[k]+' · '+r.status[k]+(v?' · '+esc(v.day):'')+' ↗</button>'
+function links171(t){
+ const market=['CRM','ORCL','NOW'].includes(t)?'xnys':'xnas';
+ return '<div class="hrow ext171"><small>External research · '+t+'</small>'+link(V16.external[t],'Simply Wall St ↗')+
+ ' '+link('https://www.morningstar.com/stocks/'+market+'/'+t.toLowerCase()+'/quote','Morningstar ↗')+'</div>'
 }
 function forward17(t){
- const r=references17(t),x=r.saved.F,v=r.values;
- const times=n=>Number.isFinite(n)?fmt(n,2)+'×':'—';
- return '<div class=forward17><div><small>Forward P/E</small><strong>'+times(v.pe)+'</strong></div><div><small>Forward PEG</small><strong>'+times(v.peg)+'</strong></div><div>'+
- refButton17(t,'F',r)+'<br><small>'+(v.pe?esc(x.provider+' · '+x.basis+' · FY '+x.period)+' · '+(manual[t]?'manual':'Xetra')+' price in USD ÷ $'+fmt(x.eps,4)+(v.peg?' ÷ '+pct16(x.cagr)+' annual EPS growth ('+x.horizon+'Y) for PEG':' · no comparable growth'):
- 'External estimates only · excluded from all valuation models')+'</small></div></div>'
+ const f=calc14(t).forward;
+ return '<div class=forward17><div><small>Forward P/E</small><strong>'+ratio171(f.pe)+'</strong></div>'+
+ '<div><small>Forward PEG</small><strong>'+ratio171(f.peg)+'</strong></div>'+
+ '<div>'+link(finviz171(t),'Finviz ↗')+' · '+date171()+'<br><small>Next FY EPS $'+fmt(f.eps,2)+' · Expected annual EPS growth over 5 years '+pct16(f.growth)+'</small></div></div>'+
+ '<small>Xetra price in USD ÷ next FY EPS. Forward PEG divides that P/E by expected growth in percentage points. Prices and FX refresh automatically. The estimate snapshot is fixed and may use adjusted earnings. Excluded from intrinsic value.</small>'
+}
+function best171(d){
+ return [...d.rank].find(k=>d.rows[k].v!=null)||d.rank[0]
+}
+function allCompanies171(){
+ const rows=tickers.map(t=>{
+  const m=calc14(t),s=V16.preset(t,1,stocks[t]),d=V16.calculate(t,valuationStocks[t],m.rt,m.price,s,today17()),id=best171(d);
+  return [jump16(t,t+' ↗'),eur(m.price),cash16(d.rows[id].v),cash16(d.rows[id].entry),multiple(t,0),ratio171(m.forward.pe),ratio171(m.forward.peg),
+   ...[1,2,3,4,5,6].map(i=>multiple(t,i)),m.p?localTime(m.p.time):'—',t==='INTC'?'Recovery':V16.methods[id],stocks[t].gate17.status+(valuationStocks[t].releaseBasis?' · release FCF':'')]
+ });
+ return '<details id=all171 class=surface><summary>All '+rows.length+' companies · Valuations & multiples</summary>'+
+ '<small>Base uses the highest-ranked available method. Intel assumes a recovery. Entry includes a 10% margin of safety. '+date171()+' · ECB '+(db.market.fx?.day||'—')+'. Select a ticker for details.</small>'+
+ sheet(['Ticker','Xetra','Base','Entry','Trailing P/E','Forward P/E','Forward PEG',...metrics14.slice(1),'Trade · Berlin','Base method','Filing basis'],rows)+
+ '<small>* uses year-end diluted EPS where consolidated profit includes other interests. — means the inputs are unavailable or the multiple has no meaningful positive denominator. Signed FCF yields are retained.</small></details>'
 }
 function all17(t,d){
- const a=calc14(t),c=stocks[t];
+ const a=calc14(t),c=valuationStocks[t];
  return labels16.map((label,i)=>{
   if(i===d.s.scenario)return d;
   const s={...V16.preset(t,i,c),mos:d.s.mos};
   return {...V16.calculate(t,c,a.rt,a.price,s,today17()),s}
  })
 }
-function plot17(t,d,cases,id,r){
+function plot17(t,d,cases,id){
  const a=calc14(t),v=cases.map(x=>x.rows[id].v),entry=cases[1].rows[id].entry;
  const dots=[],add=(label,value,color,below=false)=>{
   if(Number.isFinite(value))dots.push({label,value,color,below});
  };
- add(manual[t]?'Manual':'Price',a.price,'var(--ink)');
- add('MOS '+fmt(d.s.mos??0,1)+'%',entry,'var(--mint)');
- add('SWS',r.values.S,'var(--blue)');add('Morningstar',r.values.M,'#e5adff');
- v.forEach((value,i)=>add(labels16[i],value,i===1?'var(--mint)':'var(--dim)',true));
- const head='<div class=cap><h3>'+V16.methods[id]+'</h3><small>'+(id===d.rank[0]?'Primary method':'Cross-check')+' · EUR per share</small></div>';
- if(!v.some(Number.isFinite)&&!r.values.S&&!r.values.M)return head+'<p class=note>'+esc(cases[1].rows[id].why)+' · No range for this method.</p>';
+ add('Xetra',a.price,'#f8fbff');
+ add('Entry · '+fmt(d.s.mos,1)+'% MOS',entry,'#f7d387');
+ v.forEach((value,i)=>add(['🐻 Bear','Base','🐂 Bull'][i],value,['#ffab98','#94caff','#70efd0'][i],true));
+ const head='<div class=cap><h3>'+(t==='INTC'&&id==='E'?'Conditional recovery · ':'')+V16.methods[id]+'</h3><small>'+(id===d.rank[0]?'Primary method':id===best171(cases[1])?'Available alternative':'Cross-check')+' · EUR per share</small></div>';
+ if(!dots.length)return head+'<p class=note>'+esc(cases[1].rows[id].why||'No verified inputs')+'</p>';
  const low=Math.min(...dots.map(x=>x.value)),high=Math.max(...dots.map(x=>x.value));
  const pos=x=>low===high?50:9+82*(x-low)/(high-low);
  const ordered=v.every(Number.isFinite)&&v[0]<=v[1]&&v[1]<=v[2];
  const lanes=[[],[]],points=dots.sort((x,y)=>x.value-y.value).map(x=>{
   const side=lanes[+x.below],p=pos(x.value),label=Math.max(0,Math.min(100,p));
-  const pad=innerWidth<580?48:innerWidth<950?29:19;
+  const pad=Math.min(68,Math.max(14,12800/Math.max(175,innerWidth-135)));
   const left=Math.max(pad/2,Math.min(100-pad/2,label));
   let i=side.findIndex(last=>left-last>pad);
   if(i<0)i=side.length;
   side[i]=left;
-  const h=14+45*i;
-  return '<div class="point17 '+(x.below?'lower17':'')+'" style="--at:'+p+'%;--left:'+left+'%;--height:'+h+'px;--tone:'+x.color+'"><i></i><span>'+x.label+'<strong>'+cash16(x.value)+'</strong></span></div>'
+  const h=19+53*i;
+  return '<div class="point17 '+(x.below?'lower17 ':'')+(x.label==='Xetra'?'trade171':'')+'" style="--at:'+p+'%;--left:'+left+'%;--height:'+h+'px;--tone:'+x.color+'"><i></i><span>'+x.label+'<strong>'+cash16(x.value)+'</strong></span></div>'
  }).join('');
- const axis='<div class=axis17 style="margin-top:'+(lanes[0].length*45+25)+'px;margin-bottom:'+(lanes[1].length*45+25)+'px">'+
+ const axis='<div class=axis17 style="margin-top:'+(lanes[0].length*53+25)+'px;margin-bottom:'+(lanes[1].length*53+25)+'px">'+
   (ordered?'<div class=band17 style="left:'+pos(v[0])+'%;width:'+(pos(v[2])-pos(v[0]))+'%"></div>':'')+points+'</div>';
  const gap=a.price&&v[1]?100*(1-a.price/v[1]):null;
- return head+axis+'<small>'+(ordered?'Bear to Bull · ':v.every(Number.isFinite)?'Edited scenarios cross. Check assumptions · ':'Incomplete range · ')+
+ return head+axis+'<small>'+(ordered?'Bear to Bull · ':v.every(Number.isFinite)?'Check scenario order · ':(cases[1].rows[id].why?esc(cases[1].rows[id].why):'Partial scenario range')+' · ')+
   (entry?'MOS uses Base · ':'')+(gap==null?'':pct16(Math.abs(gap))+(gap>=0?' below':' above')+' Base')+'</small>'
 }
 function pick17(id){
@@ -792,22 +736,22 @@ function pick17(id){
  $('numbers16').innerHTML=numbers16(t,result16(t))
 }
 function summary17(t,d){
- const {s,rank}=d,id=s.method||rank[0],cases=all17(t,d),r=references17(t);
+ const {s,rank}=d,cases=all17(t,d),id=s.method||best171(cases[1]);
  const lines=[...rank].map((k,j)=>{
   const rows=cases.map(x=>x.rows[k]);
-  return '<div class="case17"><div><button aria-pressed="'+(id===k)+'" class="'+(id===k?'active':'')+'" onclick="pick17(\''+k+'\')">'+V16.methods[k]+'</button> <small class="rank16 light'+j+'">'+['Primary','Second','Third'][j]+'</small></div>'+
+  return '<div class="case17"><div><button aria-pressed="'+(id===k)+'" class="'+(id===k?'active':'')+'" onclick="pick17(\''+k+'\')">'+(t==='INTC'&&k==='E'?'Recovery earnings':V16.methods[k])+'</button> <small class="rank16 light'+j+'">'+['Primary','Second','Third'][j]+'</small></div>'+
   [...rows.map(x=>x.v),rows[1].entry].map((v,i)=>'<span><small>'+['Bear','Base','Bull','Base MOS'][i]+'</small>'+cash16(v)+'</span>').join('')+
   [...new Set(rows.map(x=>x.why).filter(Boolean))].map(x=>'<small class=reason17>'+esc(x)+'</small>').join('')+'</div>'
  }).join('');
  const info=cases.map(x=>[scenario16(x.s),pct16(x.s.growth),pct16(x.s.rate),x.s.pe==null?'—':fmt(x.s.pe,2)+'×',pct16(x.grossTarget==null?null:100*x.grossTarget)]);
- return '<div class=plot17>'+plot17(t,d,cases,id,r)+'</div><div class="case17 titles17"><small>Choose a method</small><small>Bear</small><small>Base</small><small>Bull</small><small>Base MOS</small></div>'+lines+
+ return '<div class=plot17>'+plot17(t,d,cases,id)+'</div><div class="case17 titles17"><small>Choose a method</small><small>Bear</small><small>Base</small><small>Bull</small><small>Base MOS</small></div>'+lines+
  '<p class=subhead>Colours rank method fit. The chart follows the selected row. No averaging. Unavailable inputs stay excluded.</p>'+
- '<div class=hrow>'+['S','M'].map(k=>refButton17(t,k,r)).join(' ')+'</div><small>Personal references · USD converted with ECB · seven-day validity · no automatic provider feed</small>'+
+ links171(t)+
  '<p>'+esc(d.note)+'</p><details><summary>What drives Bear, Base and Bull?</summary>'+
  sheet(['Case','Growth Y1–5','Required return','Exit P/E','Y5 FCF margin before SBC'],info)+
  '<p>Bear assumes slower growth and stresses the revenue model halfway toward the lowest observed margin. Base uses the pooled margin. Bull moves halfway toward the highest. The normalized model holds its margin fixed. The earnings model varies growth and the exit multiple.</p>'+
  '<p>Three-year revenue CAGR '+pct16(s.observed)+' · '+d.group+' group. Base averages the group midpoint and the observed rate clipped to its bounds. The group spread sets Bear and Bull. Growth applies to normalized cash flow, revenue or EPS according to the method. These are stress tests, not predictions.</p>'+
- '<small>Edit one case below. Selecting another case restores presets except for MOS and method. '+link('https://github.com/f6krbbctv9-rgb/Abiram/blob/main/METHOD.md','Rules and limitations ↗')+'</small></details>'
+ '<small>The safety margin is 10% of Base. '+link('https://github.com/f6krbbctv9-rgb/Abiram/blob/main/METHOD.md','Rules and limitations ↗')+'</small></details>'
 }
 
 function numbers16(t,d){
@@ -820,25 +764,17 @@ function numbers16(t,d){
  '<p>Deduct trailing SBC as a cash replacement cost of '+pct16(d.cost==null?null:100*d.cost)+' of revenue from both margins. No second future dilution charge. Shares used · '+(d.shares?fmt(d.shares,0):'—')+' (greater of current common including identified conversions and latest quarterly diluted shares). Growth fades in years 6–10. Terminal value uses year 11 cash flow divided by the return less terminal growth.</p>'+
  '<p>'+esc(stocks[t].gate17?.status||'No certification')+' · '+scenario16(s)+' · '+pct16(s.term)+' terminal growth. Negative early cash flows remain signed.</p>'+
  sheet(['Cash flow · $m',...Array.from({length:10},(_,i)=>'Y'+(i+1)),'PV terminal'],['N','R'].filter(id=>rows[id].series).map(id=>[V16.methods[id],...rows[id].series.map(money),money(rows[id].terminal)]))+
- '<p>Earnings · '+(group==='cycle'?s.years+'-year mean':'Last FY')+' diluted EPS '+(d.eps==null?'—':'$'+fmt(d.eps,4))+' grown for five years × '+(s.pe??'—')+' exit P/E, discounted to today. Price-only comparison excludes interim dividends for all companies. The preset exit multiple uses a stylized earnings yield with a 4% floor. Check its sensitivity.</p>'+
+ '<p>Earnings · '+(group==='cycle'?s.years+'-year mean':t==='INTC'?'Recovery at '+pct16(d.median==null?null:100*d.median)+' net margin × trailing sales ÷ shares, implied':'Last FY')+' diluted EPS '+(d.eps==null?'—':'$'+fmt(d.eps,4))+' grown for five years × '+(s.pe??'—')+' exit P/E, discounted to today. Price-only comparison excludes interim dividends for all companies. The preset exit multiple uses a stylized earnings yield with a 4% floor. Check its sensitivity.</p>'+
  link('https://github.com/f6krbbctv9-rgb/Abiram/blob/main/METHOD.md','Full methodology ↗')+'</details>'
 }
 function panel16(t){
  const d=result16(t),s=d.s;
- const fields=[['growth','Growth · years 1–5 (%)',-50,50],['rate','Required return (%)',1,30],['term','Terminal growth (%)',-2,5],['pe','Exit P/E (×)',1,80],['mos','Margin of safety (%)',0,80],['margin','Year 5 FCF margin before SBC (%)',0.01,100]];
  return '<div class=cap><h2>Intrinsic valuation</h2><div class=hrow>'+labels16.map((x,i)=>'<button aria-pressed="'+(s.scenario===i)+'" class="'+(s.scenario===i?'active':'')+'" onclick="choose16('+i+')">'+x+'</button>').join('')+'<button onclick="choose16()">Reset</button></div></div>'+
- '<div id=numbers16>'+numbers16(t,d)+'</div><details id=controls16><summary>Edit assumptions</summary><div class=trialFields>'+
- fields.map(([k,n,lo,hi])=>{
-  const hint=k==='margin'&&d.group!=='review'?'Historical margin':'Required';
-  const range=s[k]==null?'':'<input type=range aria-label="'+n+' slider" min="'+lo+'" max="'+hi+'" step="0.25" value="'+s[k]+'" oninput="this.previousElementSibling.value=this.value;edit16(\''+k+'\',this.value)">';
-  return '<div><label for="param16'+k+'">'+n+'</label><input id="param16'+k+'" type=number min="'+lo+'" max="'+hi+'" step="any" value="'+(s[k]??'')+'" placeholder="'+hint+'" oninput="if(this.nextElementSibling)this.nextElementSibling.value=this.value;edit16(\''+k+'\',this.value)">'+range+'</div>'
- }).join('')+
- '<label>Annual history<select onchange="edit16(\'years\',this.value)">'+[3,5].map(n=>'<option '+(s.years===n?'selected':'')+' value="'+n+'">'+n+' years</option>').join('')+'</select></label></div>'+
- '<small>Changes apply to this company across this tab. Changing scenarios resets assumptions except margin of safety. Changing history resets the target margin. Blank margin uses the historical scenario except for turnaround cases. These are illustrative scenarios, not forecasts.</small></details>'
+ '<div id=numbers16>'+numbers16(t,d)+'</div>'
 }
 function primary16(t){
  const d=result16(t);
- return d?d.rows[d.rank[0]]:null
+ return d?d.rows[best171(d)]:null
 }
 function jump16(t,label){
  return '<button onclick="focusTicker=\''+t+'\';openView(\'valuation\')">'+label+'</button>'
@@ -846,33 +782,33 @@ function jump16(t,label){
 function compare16(ts){
  const data=ts.map(result16);
  return '<div class=surface><h2>Intrinsic valuation · EUR</h2>'+sheet(['Measure',...ts.map(t=>jump16(t,t+' ↗'))],
- [['Scenario',...data.map(d=>d?scenario16(d.s):'—')],['Primary method',...data.map(d=>d?V16.methods[d.rank[0]]:'—')],
+ [['Scenario',...data.map(d=>d?scenario16(d.s):'—')],['Primary method',...data.map(d=>d?V16.methods[best171(d)]:'—')],
  ...['N','E','R'].map(id=>[V16.methods[id],...data.map(d=>cash16(d?.rows[id].v))]),
- ...['S','M'].map(k=>[k==='S'?'SWS · local':'Morningstar · local',...ts.map(t=>cash16(references17(t).values[k]))]),['Primary upside',...ts.map(t=>pct16(primary16(t)?.up))],
+ ['Basis',...ts.map(t=>t==='INTC'?'Conditional recovery':stocks[t].gate17.status)],['Primary upside',...ts.map(t=>pct16(primary16(t)?.up))],
  ['Primary entry',...ts.map(t=>cash16(primary16(t)?.entry))],['Margin of safety',...data.map(d=>pct16(d?.s.mos))]])+
- '<small>Company-specific assumptions. Open a ticker for evidence and unavailable inputs. External values are personal inputs.</small></div>'
+ '<small>Company-specific assumptions. Open a ticker for evidence and unavailable inputs. Estimates are excluded from intrinsic values.</small></div>'
 }
 
 function filingNotice17(t){
  const c=stocks[t],links=c.eventLinks17||[];
  if(!links.length)return '';
- const known=links.filter(x=>x.note),first=known[0]||links[0];
- return '<div class=note><strong>Valuation on hold</strong> · '+esc(first.note||'Check recent SEC filings for changes to the valuation basis.')+
-  ' '+link(first.url,first.form+' · '+first.day+' ↗')+
-  '<br><small>Trailing multiples use the last filed share count and can exclude more recent transactions.</small>'+
-  (links.length>1?'<details><summary>All flagged filings ('+links.length+')</summary>'+links.map(x=>link(x.url,x.form+' · '+x.day+' ↗')).join(' · ')+'</details>':'')+'</div>'
+ const standalone=c.gate17.status==='Standalone';
+ return '<details class=note><summary>'+(standalone?'Standalone · '+c.Q[0].end+' · Later transactions excluded':'Check filing basis · '+esc(c.gate17.status))+'</summary>'+
+ '<p>Share counts and financials use the filed period. Later changes may affect per-share values.</p>'+
+ links.map(x=>link(x.url,x.form+' · '+x.day+' ↗')).join(' · ')+'</details>'
 }
 function valuation(){
  let t=focusTicker,c=stocks[t],a=calc14(t),m=db.market,[symbol,isin]=m.listing[t],p=a.p;
  let h=intro(t,'Valuation · EUR')+filingNotice17(t);
- if(m.asof)h+='<small>Market check · '+esc(m.status||'Last snapshot')+' · '+Object.keys(m.prices).length+' of '+tickers.length+' listings with trades in the retention window. Check each trade time.</small>';
- if(p&&!a.price)h+='<p class=note>Last trade older than 96 hours. Price-based results are paused until a qualifying trade arrives.</p>';
- h+='<div class=kpi>'+box(manual[t]?'Manual scenario':'Xetra · delayed',eur(a.price),symbol+' · '+isin)+box('Market capitalization',bn(a.cap),a.sh?fmt(a.sh/1e6,3)+' m shares':'Shares unavailable')+box('Enterprise value',bn(a.ev),'Includes current securities offset')+box('ECB · USD per euro',a.rt?fmt(a.rt,5):'—',m.fx?.day||'Rate unavailable')+'</div>';
+ if(m.asof)h+='<small>Market check · '+esc(m.status||'Last snapshot')+' · '+Object.keys(m.prices).length+' of '+tickers.length+' listings with verified trades.</small>';
+
+ h+='<div class=kpi>'+box(a.stale?'Last verified · Xetra':'Xetra · delayed',eur(a.price),symbol+' · '+isin)+box('Market capitalization',bn(a.cap),a.sh?fmt(a.sh/1e6,3)+' m shares':'Shares unavailable')+box('Enterprise value',bn(a.ev),'Includes current securities offset')+box('ECB · USD per euro',a.rt?fmt(a.rt,5):'—',m.fx?.day||'Rate unavailable')+'</div>';
  h+='<div class=readout><div>'+link('https://mfs.deutsche-boerse.com/DETR-posttrade','Deutsche Börse')+' · '+(p?esc(p.venue)+' · '+eur(p.eur)+' on '+localTime(p.time)+' Berlin time'+(a.stale?' · Over 2h old †':''):'No verified Xetra trade')+'<br><small>15-minute feed delay · Hourly checks on weekdays · '+(m.asof?'Last check '+localTime(m.asof)+' Berlin':'Offline snapshot')+' · '+link('https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml','ECB rate')+'</small></div></div>';
- h+='<details '+(!a.price||manual[t]?'open':'')+'><summary>Try a manual EUR price</summary><div class=hrow><input aria-label="Price per share in EUR" inputmode=decimal id=eurPrice placeholder="EUR per share" value="'+(manual[t]||'')+'"><button onclick="setPrice(\''+t+'\')">Apply</button><button onclick="delete manual[focusTicker];renderView()">Reset</button><small id=feedback14>Only this browser tab. Compare will mark the scenario.</small></div></details>';
- let why=['Needs positive parent earnings','Needs positive eligible FCF','Needs eligible FCF','Needs positive revenue','Needs EV and positive operating profit','Needs EV and positive EBITDA',a.peg.why];
- let formulas=['Market cap ÷ net income','Market cap ÷ FCF','FCF ÷ market cap','Market cap ÷ revenue','EV ÷ operating income','EV ÷ (operating income + D&A)','P/E ÷ '+pct16(a.peg.growth)+' EPS CAGR'];
- h+='<div class=surface><div class=cap><h2>Valuation multiples</h2><small>Trailing 12 months to '+c.Q[0].end+'</small></div><div class="kpi mult14">'+metrics14.map((n,i)=>box(n,multiple(t,i),a.ratios[i]!=null?formulas[i]:!a.price?'Price unavailable':!a.rt?'FX unavailable':!a.sh?'No verified share count':(i===4||i===5)&&!a.ev?(!c.extra['Current securities']?'Separate current securities unconfirmed':'Debt or cash unavailable'):why[i])).join('')+'</div><p class=subhead>Market cap uses the last filed outstanding shares, with one price applied across share classes. EV adds debt and deducts cash and current securities. Operating profit approximates EBIT. Noncurrent investments, minority interests and separate lease adjustments are excluded.</p><small>USD financials use one ECB rate for comparison. Prices over 96 hours old are excluded. Multiples reflect the market price. Intrinsic value remains a separate calculation.</small>'+(c.secondary?'<p>Alphabet D&A · '+secondaryButton()+'</p>':'')+forward17(t)+pegText(t,a)+'</div>';
+ h+='<small>Weekends, holidays and feed gaps · The last verified Xetra trade stays visible with its original timestamp until replaced by a newer valid trade.</small>'+allCompanies171();
+ if(valuationStocks[t].releaseBasis)h+='<details><summary>FCF · Four company releases · $'+money(valuationStocks[t].ttm[fcf])+'m</summary>Valuation uses the four issuer-reported amounts. Quarterly inputs differ from filing calculations by up to $2m. Financials retains the review flags.<br>'+c.Q.slice(0,4).map(q=>link(q.release.url,q.end+' · $'+money(q.release.reported)+'m ↗')).join(' · ')+'</details>';
+ let why=[c.ttm[net]<0?'Loss over trailing 12 months':'Needs positive parent earnings',valuationStocks[t].ttm[fcf]<0?'Negative FCF · see signed yield':'Needs positive eligible FCF','Needs eligible FCF','Needs positive revenue','Needs EV and positive operating profit','Needs EV and positive EBITDA',a.peg.why];
+ let formulas=[a.filedEPS?'USD price ÷ filed FY diluted EPS':'Market cap ÷ net income','Market cap ÷ FCF','FCF ÷ market cap','Market cap ÷ revenue','EV ÷ operating income','EV ÷ (operating income + D&A)','P/E ÷ '+pct16(a.peg.growth)+' EPS CAGR'];
+ h+='<div class=surface><div class=cap><h2>Valuation multiples</h2><small>Trailing 12 months to '+c.Q[0].end+'</small></div><div class="kpi mult14">'+metrics14.map((n,i)=>box(n,multiple(t,i),a.ratios[i]!=null?formulas[i]:!a.price?'Price unavailable':!a.rt?'FX unavailable':!a.sh?'No verified share count':(i===4||i===5)&&!a.ev?(!c.extra['Current securities']?'Separate current securities unconfirmed':'Debt or cash unavailable'):why[i])).join('')+'</div><p class=subhead>Market cap uses the last filed outstanding shares, with one price applied across share classes. EV adds debt and deducts cash and current securities. Operating profit approximates EBIT. Noncurrent investments, minority interests and separate lease adjustments are excluded.</p><small>USD financials use one ECB rate for comparison. The last verified price remains in use. Multiples reflect the market price. Intrinsic value remains a separate calculation.</small>'+(c.secondary?'<p>Alphabet D&A · '+secondaryButton()+'</p>':'')+forward17(t)+pegText(t,a)+'</div>';
  if(V16.policy[t])h+='<div class=surface id=models16>'+panel16(t)+'</div>';
  $('research').innerHTML=h;
 

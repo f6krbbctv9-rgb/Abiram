@@ -81,5 +81,24 @@ const Reviews = (()=>{
   }
   return items
  }
- return {restore,candidate}
+ // A separate four-release series for valuation. Never change SEC eligibility or mark a review approved.
+ function releaseBasis(t,c){
+  if(!['NVDA','META'].includes(t)||Number.isFinite(c.ttm[F]))return c;
+  const four=c.Q.slice(0,4);
+  if(four.length!==4||!four.some(r=>candidate(t,c,r)))return c;
+  let total=0;
+  for(const [i,r] of four.entries()){
+   const b=r.release,days=(Date.parse(r.end)-Date.parse(r.start))/86400000+1;
+   if(!(days>=80&&days<=100)||i&&Date.parse(four[i-1].start)-Date.parse(r.end)!==86400000||
+    !b?.url?.startsWith('https://www.sec.gov/Archives/edgar/data/'+Number(c.cik)+'/')||
+    ![b.reported,b.ocf,b.cap,b.principal].every(Number.isSafeInteger)||b.cap<0||b.principal<0||
+    b.ocf-b.cap-b.principal!==b.reported||b.deduction||
+    !(r.eligible[F]===b.reported||candidate(t,c,r)))return c;
+   total+=b.reported
+  }
+  if(four[0].end===c.FY[0].end&&(!Number.isFinite(c.FY[0].eligible[F])||
+     Math.abs(c.FY[0].eligible[F]-total)>Math.min(2e6,Math.abs(total)*.001)))return c;
+  return {...c,ttm:{...c.ttm,[F]:total},releaseBasis:true}
+ }
+ return {restore,candidate,releaseBasis}
 })();

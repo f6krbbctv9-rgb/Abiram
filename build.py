@@ -64,6 +64,7 @@ def publish(data,stamp,extras=None,online=False):
     extend(result['stocks'],extras or {})
     prior,label=previous(online,comparison=True)
     compare(result,prior,label)
+    if online:check(label=='Previous Pages build' or bool(prior.get('market',{}).get('prices')),'Previous prices unavailable. Retain prior publication.')
     markets(result,prior,online)
 
 def markets(result,prior,online):
@@ -74,7 +75,7 @@ def markets(result,prior,online):
     write(result)
 def engine16():
     script=Path('valuation16.js').read_text(encoding='utf8')
-    for key,path in [('__POLICY16__','policy16.json'),('__SWS16__','sws16.json')]:
+    for key,path in [('__POLICY16__','policy16.json'),('__SWS16__','sws16.json'),('__CONSENSUS171__','consensus171.json')]:
         raw=json.loads(Path(path).read_text(encoding='utf8'))
         script=script.replace(key,json.dumps(raw,allow_nan=False).replace('<',r'\u003c'))
     return script
