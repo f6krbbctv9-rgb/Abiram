@@ -140,4 +140,4 @@ def certify(result,render):
             status='Standalone' if known else 'Review '+', '.join(c['events17'])
         c['gate17']={'status':status,'reports':{k:v['acc'] for k,v in c['reports'].items()}}
         if status not in ('Reviewed filing','Routine quarter'):print('::warning::',t,status)
-    result['release']='1.7.1'
+    result['release']='1.8'

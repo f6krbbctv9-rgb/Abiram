@@ -235,7 +235,7 @@ class Valuation(unittest.TestCase):
           if(a.p){
             if(!a.price||!document.querySelector('.trade171')||!$('research').textContent.includes(localTime(a.p.time)))throw Error(t+' trade');
             coverage.prices++;
-            if(!a.forward.pe||!a.forward.peg||[...document.querySelectorAll('.forward17 strong')].map(e=>e.textContent).join()!==[a.forward.pe,a.forward.peg].map(ratio171).join())throw Error(t+' forward');
+            if(!a.forward.pe||!a.forward.peg||[...document.querySelectorAll('.forecast18 strong')].map(e=>e.textContent).join()!==[a.forward.pe,a.forward.peg].map(ratio171).join())throw Error(t+' forward');
             coverage.forward++;
           }
           if(a.rt&&stocks[t].gate17.status==='Standalone'&&!d.rows[k].v)throw Error(t+' missing standalone range');

@@ -124,7 +124,7 @@ class Release17(unittest.TestCase):
         assert.equal(v.pe.toFixed(2),'18.59');
         assert.equal(v.peg.toFixed(2),'0.26');
         const db=JSON.parse(require('fs').readFileSync('public/data.json'));
-        assert.equal(db.release,'1.7.1');
+        assert.equal(db.release,'1.8');
         for(const [t,c] of Object.entries(db.stocks)){
           const vals=[0,1,2].map(i=>V16.calculate(t,c,1,1,V16.preset(t,i,c),'2026-12-28'));
           for(const k of 'NER'){

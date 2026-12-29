@@ -8,6 +8,7 @@ on:
       - '*.js'
       - '*.json'
       - 'template.html'
+      - 'style18.css'
       - 'inputs.json.gz'
       - 'baseline.json.gz'
       - 'companies.csv'

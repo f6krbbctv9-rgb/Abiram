@@ -16,6 +16,8 @@ def live(original,extras):
         from reconciliation import events
         anchor=max(d['day'] for d in extras[t]['docs'].values())
         rows=extract(data,c,t)
+        from overview18 import collect
+        rows['overview18']=collect(t,data,rows)
         rows['events17'],rows['eventLinks17']=events(rr,anchor,c)
         latest=max(rr['reportDate'][i] for i,m in enumerate(rr['form']) if m in ['10-Q','10-K'])
         check(rows['Q'][0]['end']==latest,t+' newer filing detected')
@@ -81,8 +83,11 @@ def engine16():
     return script
 
 def write(result):
+    insights=json.loads(Path('insights18.json').read_text())
+    check(set(insights)==set(result['stocks']) and all(len(v)==6 for v in insights.values()),'Overview coverage')
     payload=json.dumps(result,separators=(',',':'),allow_nan=False).replace('<',r'\u003c')
     doc=Path('template.html').read_text(encoding='utf8')
+    doc=doc.replace('__STYLE18__',Path('style18.css').read_text()).replace('__APP18__',Path('app18.js').read_text().replace('__NOTES18__',json.dumps(insights)))
     check(doc.count('__ENGINE16__')==doc.count('__REVIEWS161__')==1,'Valuation template error')
     doc=doc.replace('__ENGINE16__',engine16()).replace('__REVIEWS161__',Path('review161.js').read_text(encoding='utf8'))
     check(doc.count('__DATA__')==1,'Template error')

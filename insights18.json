@@ -1,0 +1,194 @@
+{
+  "MSFT": [
+    "Microsoft 365 renewals support recurring sales",
+    "Azure integrations raise switching costs",
+    "Windows attracts developers who keep applications available",
+    "Rival suites can put pressure on renewal prices",
+    "Portable workloads can move away from Azure",
+    "GPU spending could outpace paid cloud usage"
+  ],
+  "GOOGL": [
+    "Search attracts advertisers looking for buyers",
+    "YouTube connects creators to large audiences",
+    "Cloud integrations encourage repeat use",
+    "AI assistants could divert queries from Search",
+    "AI answers may cost more to serve per query",
+    "Creators can take audiences to competing platforms"
+  ],
+  "AMZN": [
+    "Prime encourages repeat orders",
+    "AWS customers build services around stored data",
+    "Dense delivery routes can lower fulfilment costs",
+    "Discount rivals could erode retail margins",
+    "Excess warehouse capacity raises costs per shipment",
+    "Open tools can reduce reliance on AWS"
+  ],
+  "NVDA": [
+    "CUDA training makes it costly to switch platforms",
+    "Shared libraries help developers adopt new GPUs",
+    "GPU design expertise supports premium pricing",
+    "Customers can design their own accelerators",
+    "Portability tools may weaken CUDA lock-in",
+    "A pause in data centre projects can delay large orders"
+  ],
+  "AVGO": [
+    "Networking designs can carry into repeat orders",
+    "VMware installations make replacement disruptive",
+    "Software renewals complement chip sales",
+    "Customers can redesign systems around rival chips",
+    "VMware customers may migrate at renewal",
+    "A spending cut by a large buyer can reduce chip orders"
+  ],
+  "META": [
+    "Instagram and Facebook attract repeat advertisers",
+    "Creators and audiences draw each other to the apps",
+    "Meta can reuse ad delivery systems across apps",
+    "Reliance on advertising exposes sales to budget cuts",
+    "Competing feeds can reduce attention and ad inventory",
+    "AI infrastructure spending can reduce free cash flow"
+  ],
+  "AAPL": [
+    "Device integration encourages repeat purchases",
+    "Services bring recurring revenue between upgrades",
+    "Developers help sustain demand for the App Store",
+    "Longer replacement cycles can slow iPhone sales",
+    "Interoperability rules could make switching easier",
+    "Alternative distribution could weaken App Store fees"
+  ],
+  "AMD": [
+    "Processor design expertise supports product differentiation",
+    "Validated platforms encourage repeat orders",
+    "Data centre sales broaden demand beyond personal computers",
+    "Fast product cycles can shorten a chip’s selling life",
+    "Compatible alternatives can displace an existing design",
+    "Weak PC demand can lead to inventory cuts"
+  ],
+  "MRVL": [
+    "Connectivity designs address demanding data transfers",
+    "Qualification makes a mid-cycle switch harder",
+    "Custom engineering can support pricing",
+    "New standards can displace existing designs",
+    "Customers can switch at the next design cycle",
+    "A pause in data centre deployment can delay orders"
+  ],
+  "MU": [
+    "Memory process expertise supports manufacturing yields",
+    "Large fabs can spread fixed costs over more chips",
+    "Customer qualification encourages repeat purchases",
+    "Excess memory supply can push prices down",
+    "Idle fabs raise per-chip costs",
+    "Technology transitions can reduce yields"
+  ],
+  "QCOM": [
+    "Wireless patents support royalties",
+    "Integrated modems simplify handset design",
+    "Chip sales and licensing provide separate revenue streams",
+    "Patent disputes can reduce licence income",
+    "Phone makers may bring modem designs in-house",
+    "Lower handset shipments can hurt both sales and royalties"
+  ],
+  "TXN": [
+    "Analog expertise supports specialist components",
+    "Long customer product lives can sustain repeat orders",
+    "Large wafers can reduce cost per chip",
+    "Compatible parts can weaken pricing",
+    "Idle factories raise unit costs",
+    "A customer redesign can end years of repeat orders"
+  ],
+  "INTC": [
+    "Processor expertise supports new chip designs",
+    "Existing PC software favours compatible processors",
+    "Server upgrades create repeat demand",
+    "Competing architectures may displace existing processors",
+    "Idle plants can prolong margin pressure",
+    "Slower PC replacements can delay recovery"
+  ],
+  "AMAT": [
+    "Process expertise helps customers improve fabrication",
+    "Qualified equipment is difficult to replace mid-process",
+    "Servicing installed tools supports repeat revenue",
+    "New fabrication methods can displace tools",
+    "Customers can change suppliers at a new node",
+    "Fab spending cuts can delay equipment shipments"
+  ],
+  "LRCX": [
+    "Etch expertise supports precise manufacturing",
+    "Qualified recipes make mid-cycle replacement costly",
+    "Installed tools generate recurring service demand",
+    "Process changes can reduce demand for a particular tool",
+    "Rivals can win qualification at a new node",
+    "Delayed fab projects can postpone deliveries"
+  ],
+  "KLAC": [
+    "Inspection tools help fabs detect defects",
+    "Yield improvements can justify premium pricing",
+    "Integrated process controls make replacement disruptive",
+    "Alternative inspection methods may reduce tool demand",
+    "Requalification creates openings for competitors",
+    "Fab owners can defer equipment purchases"
+  ],
+  "ORCL": [
+    "Database integrations make migration costly",
+    "Support renewals generate repeat revenue",
+    "Cloud usage can expand within existing accounts",
+    "Open database alternatives can weaken licence pricing",
+    "Cloud migration can displace existing applications",
+    "Delayed deployments can slow usage revenue"
+  ],
+  "CRM": [
+    "Customer records make migrations difficult",
+    "Subscriptions support recurring sales",
+    "Integrated workflows can expand account spending",
+    "Bundled rival products can pressure pricing",
+    "Migration tools can reduce switching costs",
+    "Slower hiring can limit new seat sales"
+  ],
+  "ADBE": [
+    "Creative file formats support collaboration",
+    "Trained teams face costs when switching tools",
+    "Subscriptions create recurring revenue",
+    "Generative tools could replace parts of paid workflows",
+    "Better file imports may ease switching",
+    "Cheaper creative apps can limit price increases"
+  ],
+  "NOW": [
+    "Configured workflows make replacement costly",
+    "Renewals support recurring sales",
+    "Additional workflows can expand existing contracts",
+    "Rival enterprise suites may bundle similar features",
+    "A replacement project could displace several workflows",
+    "Large rollout delays can slow expansion"
+  ],
+  "CRWD": [
+    "Threat expertise supports customer trust",
+    "Installed endpoint software makes switching disruptive",
+    "Additional modules can grow account revenue",
+    "An outage can weaken renewal confidence",
+    "Replacing the endpoint agent can displace multiple modules",
+    "Tighter security budgets can delay module adoption"
+  ],
+  "PANW": [
+    "Installed policies make migration complex",
+    "Security subscriptions encourage renewals",
+    "Multiple products can expand customer deployments",
+    "New threats can shorten the useful life of defences",
+    "Consolidation around a rival can displace several products",
+    "Bundle discounts can reduce realised prices"
+  ],
+  "FTNT": [
+    "Security processors can improve appliance performance",
+    "Deployed appliances support service renewals",
+    "Hardware performance can help defend prices",
+    "Rival architectures could narrow the performance advantage",
+    "Customers may change vendors at refresh",
+    "Extending appliance life can postpone sales"
+  ],
+  "ZS": [
+    "Embedded access policies complicate migration",
+    "Subscription renewals support repeat sales",
+    "Additional users can expand existing deployments",
+    "Bundled security products can pressure pricing",
+    "Policy migration projects can displace the platform",
+    "Hiring slowdowns can limit seat expansion"
+  ]
+}

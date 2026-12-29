@@ -4,7 +4,7 @@ Personal investment research and financial analysis dashboard
 
 [Open Abiram](https://f6krbbctv9-rgb.github.io/Abiram/) · [Methods and rebuilding](METHOD.md) · [Download the current JSON](https://f6krbbctv9-rgb.github.io/Abiram/data.json)
 
-Version 1.7.1 covers 24 US issuers. Company shows the business and manual research judgements. Performance shows trends. Financials retains filing evidence. Valuation compares delayed Xetra prices in EUR with eligible trailing financials. Compare shows up to three companies side by side. Data quality includes the exception queue and cash flow checks.
+Version 1.8 covers 24 US issuers. Business shows the business and manual research judgements. Performance shows trends. Financials retains filing evidence. Valuation compares delayed Xetra prices in EUR with eligible trailing financials. Compare shows up to three companies side by side. Data quality includes the exception queue and cash flow checks.
 
 ## V1.7.1 · 28 December 2026
 
@@ -16,7 +16,7 @@ The all-company table uses preset Base values. Delayed Xetra prices retain the t
 
 1. Inspect trade times, ECB date and filing periods separately. A recent build alone says nothing about trade age. In Actions, inspect Refresh Abiram for warnings or a failed run. A failed gate preserves the previous deployment.
 2. On a temporary outage retry the failed job or wait for the next scheduled check. If a financial review persists, inspect Data quality and the source filings. Never change an accession merely to clear a warning. Review policy, share basis, events and archived anchors together before accepting a new annual basis.
-3. Rebuild offline with Python 3.12, requirements.txt and Node. Run `python build.py`, `python verify.py` and `python test14.py`. The Pages runner also exercises Chrome. Live SEC retrieval uses SEC_EMAIL in Actions. The JSON financial schema stays at 1.4 with release 1.7.1 metadata.
+3. Rebuild offline with Python 3.12, requirements.txt and Node. Run `python build.py`, `python verify.py` and `python test14.py`. The Pages runner also exercises Chrome. Live SEC retrieval uses SEC_EMAIL in Actions. The JSON financial schema stays at 1.4 with release 1.8 metadata.
 
 ## V1.6.2 · 27 December 2026
 
@@ -40,4 +40,12 @@ Choose **Valuation** and select a company. For 24 issuers the three rows rank su
 
 Compare shows all three calculations and the external reference. Edit assumptions for each company in the current tab. The default margin of safety is 10%. See [methods, input restrictions and tests](METHOD.md#v16-valuation) before interpreting results.
 
-Financial inputs retain schema 1.4. The dashboard calculates model outputs at runtime. SEC, Xetra and ECB updates retain the existing schedule. External reference values are reviewed snapshots and expire after seven days. No analyst forecasts or price targets enter Abiram's own calculations. For personal non-commercial use.
+Financial inputs retain schema 1.4. The dashboard calculates model outputs at runtime. SEC, Xetra and ECB updates retain the existing schedule. The V1.8 private reference store supersedes the older expiry policy. No analyst forecasts or price targets enter Abiram's own calculations. For personal non-commercial use.
+
+## 1.8 · Overview and private references
+
+The lead valuation uses the highest-ranked eligible model, with the selected model driving the Valuation scale. FY ROIC uses operating income after tax over average equity plus debt minus cash. The tax rate uses same-year pre-tax earnings and tax expense, including benefits. Unusual rates appear with a warning. A missing ROIC can show separately labelled FY ROE. Five-year growth needs an additional comparable SEC endpoint. A 3Y label identifies the shorter period. Nonpositive growth endpoints stay unavailable. Strengths and risks are assessments based on Business and its linked filings.
+
+In Data Quality open Private fair values and select the original private 28 December 2026 HTML file once per browser. The browser stores USD figures locally. Keep a backup for cleared storage. Rebuilds and feed outages do not clear them. The original source links and dates remain accessible. Always verify splits and share classes.
+
+The separate Refresh External Values action needs an authorised private HTTPS JSON endpoint in the ABIRAM_PRIVATE_FEED secret and a strong random ABIRAM_SNAPSHOT_PASSPHRASE secret of at least 20 characters. No public scraping or credentials in the repository. The endpoint must return a ticker map with provider keys SWS and Morningstar. Each record requires numeric positive usd, ISO date, provider url and method (DCF for SWS, analyst fair value for Morningstar). Download the encrypted workflow artifact, unzip it and select private-refresh.json in Data Quality with the passphrase. The temporary transport artifact expires after seven days. The local values have no expiry. Only strictly newer provider records replace existing ones. No feed is included. No reference enters the valuation models.
